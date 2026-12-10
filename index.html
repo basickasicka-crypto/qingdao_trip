@@ -397,7 +397,7 @@
       position: absolute;
       right: 12px;
       bottom: 12px;
-      background-color: rgba(255, 255, 255, 0.94);
+      background-color: rgba(255, 255, 255, 0.95);
       color: var(--ink);
       border: 1px solid var(--hairline);
       border-radius: var(--r-full);
@@ -1211,25 +1211,83 @@
     }
 
     function renderIllustration(theme, label) {
-      const palettes = {
-        coast: { bg: "#f4f6f8", accent: "#222222", soft: "#dde3e8", mark: "#ff385c" },
-        arch: { bg: "#f7f5f2", accent: "#222222", soft: "#e2ddd5", mark: "#222222" },
-        food: { bg: "#fff6f7", accent: "#222222", soft: "#ffd9e0", mark: "#ff385c" },
-        cafe: { bg: "#f6f5f3", accent: "#222222", soft: "#dfd8cf", mark: "#222222" },
-        night: { bg: "#f2f3f7", accent: "#222222", soft: "#d5d9e6", mark: "#ff385c" },
-        hotel: { bg: "#f5f7f8", accent: "#222222", soft: "#dce2e6", mark: "#222222" }
-      };
-      const p = palettes[theme] || palettes.coast;
+      if (theme === "coast") {
+        return `
+          <svg class="photo-plate-svg" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${label}">
+            <rect width="400" height="300" fill="#eef4f8" />
+            <circle cx="310" cy="74" r="32" fill="#ffe4a3" />
+            <path d="M0 176 Q100 162 200 176 T400 176 L400 300 L0 300 Z" fill="#c7dceb" />
+            <path d="M0 212 Q100 196 200 212 T400 212 L400 300 L0 300 Z" fill="#a5c4da" />
+            <path d="M72 176 L72 114 L92 114 L92 176 Z" fill="#ffffff" stroke="#222222" stroke-width="1.5" />
+            <path d="M66 114 L82 94 L98 114 Z" fill="#ff385c" />
+            <path d="M180 92 Q192 84 204 92 M204 92 Q216 84 228 92" fill="none" stroke="#222222" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+        `;
+      }
+      if (theme === "arch") {
+        return `
+          <svg class="photo-plate-svg" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${label}">
+            <rect width="400" height="300" fill="#f6f3ee" />
+            <rect x="0" y="226" width="400" height="74" fill="#e6dfd3" />
+            <rect x="115" y="108" width="170" height="118" fill="#ffffff" stroke="#222222" stroke-width="1.5" />
+            <polygon points="105,108 200,52 295,108" fill="#d97b66" stroke="#222222" stroke-width="1.5" />
+            <path d="M182 226 L182 162 A18 18 0 0 1 218 162 L218 226 Z" fill="#f6f3ee" stroke="#222222" stroke-width="1.5" />
+            <circle cx="148" cy="144" r="12" fill="#f6f3ee" stroke="#222222" stroke-width="1.5" />
+            <circle cx="252" cy="144" r="12" fill="#f6f3ee" stroke="#222222" stroke-width="1.5" />
+          </svg>
+        `;
+      }
+      if (theme === "food") {
+        return `
+          <svg class="photo-plate-svg" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${label}">
+            <rect width="400" height="300" fill="#fff6f7" />
+            <rect x="0" y="218" width="400" height="82" fill="#f4e8ea" />
+            <ellipse cx="200" cy="184" rx="94" ry="26" fill="#ffffff" stroke="#222222" stroke-width="1.5" />
+            <path d="M126 184 C126 226 274 226 274 184 Z" fill="#ff385c" opacity="0.88" stroke="#222222" stroke-width="1.5" />
+            <path d="M168 134 Q162 114 170 96 M200 128 Q194 106 202 88 M232 134 Q226 114 234 96" fill="none" stroke="#6a6a6a" stroke-width="1.6" stroke-linecap="round" />
+            <line x1="276" y1="156" x2="328" y2="82" stroke="#222222" stroke-width="2" stroke-linecap="round" />
+            <line x1="288" y1="164" x2="340" y2="90" stroke="#222222" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        `;
+      }
+      if (theme === "cafe") {
+        return `
+          <svg class="photo-plate-svg" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${label}">
+            <rect width="400" height="300" fill="#f7f5f2" />
+            <rect x="0" y="220" width="400" height="80" fill="#e7e1d8" />
+            <ellipse cx="196" cy="218" rx="76" ry="12" fill="#ffffff" stroke="#222222" stroke-width="1.5" />
+            <path d="M142 136 L250 136 L242 214 L150 214 Z" fill="#ffffff" stroke="#222222" stroke-width="1.5" />
+            <path d="M250 150 C276 150 276 192 246 192" fill="none" stroke="#222222" stroke-width="1.5" />
+            <path d="M174 112 Q168 94 176 78 M198 108 Q192 90 200 74 M222 112 Q216 94 224 78" fill="none" stroke="#ff385c" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+        `;
+      }
+      if (theme === "night") {
+        return `
+          <svg class="photo-plate-svg" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${label}">
+            <rect width="400" height="300" fill="#1d2233" />
+            <path d="M200 68 C222 108 232 146 200 206 C168 146 178 108 200 68 Z" fill="#ff385c" stroke="#ffffff" stroke-width="1.5" />
+            <rect x="0" y="214" width="400" height="86" fill="#2b334b" />
+            <path d="M40 214 Q200 176 360 214" fill="none" stroke="#ffd1da" stroke-width="2" />
+            <circle cx="88" cy="84" r="2.5" fill="#ffffff" />
+            <circle cx="312" cy="72" r="2.5" fill="#ffffff" />
+            <circle cx="132" cy="118" r="2" fill="#ffffff" />
+            <circle cx="276" cy="124" r="2" fill="#ffffff" />
+          </svg>
+        `;
+      }
       return `
         <svg class="photo-plate-svg" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${label}">
-          <rect width="400" height="300" fill="${p.bg}" />
-          <circle cx="315" cy="76" r="36" fill="${p.soft}" />
-          <path d="M0 212 Q100 186 200 212 T400 212 L400 300 L0 300 Z" fill="${p.soft}" />
-          <rect x="64" y="96" width="272" height="120" rx="16" fill="#ffffff" stroke="#e5e5e5" stroke-width="1.5" />
-          <circle cx="106" cy="138" r="14" fill="${p.mark}" opacity="0.9" />
-          <rect x="134" y="126" width="168" height="10" rx="5" fill="${p.accent}" opacity="0.85" />
-          <rect x="134" y="146" width="118" height="8" rx="4" fill="#929292" opacity="0.55" />
-          <rect x="88" y="176" width="224" height="8" rx="4" fill="#ebebeb" />
+          <rect width="400" height="300" fill="#f3f5f7" />
+          <rect x="0" y="228" width="400" height="72" fill="#e2e6ea" />
+          <rect x="128" y="72" width="144" height="156" rx="6" fill="#ffffff" stroke="#222222" stroke-width="1.5" />
+          <rect x="148" y="96" width="24" height="18" rx="3" fill="#eef4f8" stroke="#222222" stroke-width="1.2" />
+          <rect x="188" y="96" width="24" height="18" rx="3" fill="#eef4f8" stroke="#222222" stroke-width="1.2" />
+          <rect x="228" y="96" width="24" height="18" rx="3" fill="#eef4f8" stroke="#222222" stroke-width="1.2" />
+          <rect x="148" y="132" width="24" height="18" rx="3" fill="#eef4f8" stroke="#222222" stroke-width="1.2" />
+          <rect x="188" y="132" width="24" height="18" rx="3" fill="#ff385c" opacity="0.25" stroke="#222222" stroke-width="1.2" />
+          <rect x="228" y="132" width="24" height="18" rx="3" fill="#eef4f8" stroke="#222222" stroke-width="1.2" />
+          <rect x="184" y="182" width="32" height="46" fill="#222222" />
         </svg>
       `;
     }
@@ -1241,7 +1299,7 @@
         label: "Day 1 · 12/31(목)",
         title: "12월 31일 (목) · 입국 및 연말 카운트다운",
         meta: "산둥항공 SC4616 · 5·4 광장 연말 야경",
-        mealSumCny: 235,
+        mealSumCny: 135,
         ticketSumCny: 0,
         items: [
           {
@@ -1298,7 +1356,7 @@
         day: "day2",
         label: "Day 2 · 1/1(금)",
         title: "1월 1일 (금) · 신년 구시가지 & 독일 건축",
-        meta: "성 미카엘 성당 · 독일 총독부 · 신호산 · 맥주거리",
+        meta: "성 미카엘 성당 · 독일 총독부 · 신호산 · 맥주펍",
         mealSumCny: 280,
         ticketSumCny: 25,
         items: [
@@ -1374,7 +1432,7 @@
             theme: "food",
             title: "TSINGTAO 1903 (덩저우루 56호)",
             cnName: "TSINGTAO 1903 啤酒吧 登州路56号",
-            sub: "생맥주·안주 · 맥주거리 대안 코스",
+            sub: "생맥주·안주 · 쾌적한 펍 코스",
             desc: "맥주박물관 인근에서 신선한 생맥주와 펍 안주를 쾌적하게 즐길 수 있는 저녁 일정입니다.",
             prevDist: "신호산에서 차 약 12분",
             hotelDist: "숙소에서 약 5.1km · 차 16분",
@@ -1868,13 +1926,21 @@
               </div>
             </div>
 
-            <div class="taxi-card">
-              <div class="spec-label">택시 기사님 제시용 중국어 주소</div>
-              <div class="taxi-cn-title">请带我去：青岛中心假日酒店</div>
-              <div class="taxi-cn-addr">地址：青岛市市南区徐州路1号</div>
-              <div style="display: flex; flex-direction: column; gap: 8px;">
-                <button type="button" class="btn-block-primary" onclick="openTaxiModal()">택시 기사님께 크게 보여주기</button>
-                <button type="button" class="btn-secondary" style="width: 100%; min-height: 44px;" onclick="copyText('请带我去：青岛中心假日酒店（青岛市市南区徐州路1号）')">중국어 주소 복사</button>
+            <div>
+              <a href="${hotelBlog}" target="_blank" rel="noopener noreferrer" class="photo-plate-wrap" title="홀리데이 인 칭다오 시티 센터 한국인 후기 보기">
+                ${renderIllustration("hotel", "홀리데이 인 칭다오 시티 센터")}
+                <span class="floating-badge">숙소 · 시티 센터</span>
+                <span class="blog-badge">블로그 후기 ↗</span>
+              </a>
+
+              <div class="taxi-card">
+                <div class="spec-label">택시 기사님 제시용 중국어 주소</div>
+                <div class="taxi-cn-title">请带我去：青岛中心假日酒店</div>
+                <div class="taxi-cn-addr">地址：青岛市市南区徐州路1号</div>
+                <div style="display: flex; flex-direction: column; gap: 8px;">
+                  <button type="button" class="btn-block-primary" onclick="openTaxiModal()">택시 기사님께 크게 보여주기</button>
+                  <button type="button" class="btn-secondary" style="width: 100%; min-height: 44px;" onclick="copyText('请带我去：青岛中心假日酒店（青岛市市南区徐州路1号）')">중국어 주소 복사</button>
+                </div>
               </div>
             </div>
           </div>
@@ -1884,8 +1950,8 @@
 
     function calculateBudgetTotals() {
       const rate = Number(state.budgetOpts.customRate) > 0 ? Number(state.budgetOpts.customRate) : EXCHANGE_RATE;
-      const mealCny = 1000; // 3박 4일 일정 식사·주류·카페 합산 기준
-      const baseTicketCny = 35; // 독일 총독부 25¥ + 잔교 회란각 선택 10¥ 기준
+      const mealCny = 900;
+      const baseTicketCny = 35;
       const yunshangCny = state.budgetOpts.includeYunshang ? 120 : 0;
       const didiCny = state.budgetOpts.includeDidi ? 300 : 0;
       const extraCny = Math.max(0, Number(state.budgetOpts.customCny) || 0);
