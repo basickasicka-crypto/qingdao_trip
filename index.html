@@ -1230,6 +1230,28 @@
     }
 
     function renderIllustration(theme, label) {
+      if (theme === "airport") {
+        return `
+          <svg class="photo-plate-svg" viewBox="0 0 400 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${label}">
+            <defs>
+              <linearGradient id="skyAir" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#e4eff8" />
+                <stop offset="100%" stop-color="#f7fbfe" />
+              </linearGradient>
+            </defs>
+            <rect width="400" height="225" fill="url(#skyAir)" />
+            <path d="M0 176 L400 176 L400 225 L0 225 Z" fill="#e5ebf0" />
+            <path d="M52 200 L348 200" stroke="#7c8792" stroke-width="2" stroke-dasharray="10 8" />
+            <!-- Aircraft climbing toward Qingdao -->
+            <path d="M98 118 L244 82 L276 74 C288 71 296 76 293 84 C290 90 280 94 268 97 L116 134 Z" fill="#ffffff" stroke="#222222" stroke-width="1.6" />
+            <polygon points="178,98 214,54 232,93" fill="#ff385c" stroke="#222222" stroke-width="1.5" />
+            <polygon points="154,122 192,138 206,112" fill="#dce7f0" stroke="#222222" stroke-width="1.5" />
+            <polygon points="98,118 76,94 92,92 114,114" fill="#222222" />
+            <!-- Route arc -->
+            <path d="M72 154 Q185 48 326 62" fill="none" stroke="#ff385c" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.75" />
+          </svg>
+        `;
+      }
       if (theme === "coast") {
         return `
           <svg class="photo-plate-svg" viewBox="0 0 400 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${label}">
@@ -1286,6 +1308,26 @@
             <line x1="188" y1="112" x2="212" y2="112" stroke="#222222" stroke-width="1.1" />
             <path d="M182 176 L182 138 A18 18 0 0 1 218 138 L218 176 Z" fill="#ff385c" opacity="0.16" stroke="#222222" stroke-width="1.5" />
             <path d="M191 176 L191 145 A9 9 0 0 1 209 145 L209 176 Z" fill="#ffffff" stroke="#222222" stroke-width="1.3" />
+          </svg>
+        `;
+      }
+      if (theme === "beer") {
+        return `
+          <svg class="photo-plate-svg" viewBox="0 0 400 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${label}">
+            <defs>
+              <linearGradient id="bgBeer" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fff8ea" />
+                <stop offset="100%" stop-color="#ffffff" />
+              </linearGradient>
+            </defs>
+            <rect width="400" height="225" fill="url(#bgBeer)" />
+            <rect x="0" y="172" width="400" height="53" fill="#efe6d5" />
+            <!-- Beer Mug & Foam -->
+            <rect x="150" y="76" width="84" height="96" rx="8" fill="#f6b93b" stroke="#222222" stroke-width="1.6" />
+            <path d="M234 94 C262 94 262 146 234 146" fill="none" stroke="#222222" stroke-width="2" />
+            <path d="M144 76 C144 58 168 54 182 62 C192 50 218 52 226 64 C236 62 240 70 238 78 Z" fill="#ffffff" stroke="#222222" stroke-width="1.5" />
+            <line x1="174" y1="92" x2="174" y2="156" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.55" />
+            <line x1="204" y1="92" x2="204" y2="156" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.55" />
           </svg>
         `;
       }
@@ -1410,7 +1452,7 @@
             time: "14:30",
             badge: "도착·이동",
             rating: "4.7",
-            theme: "coast",
+            theme: "airport",
             title: "자오둥 공항 → 시내 이동",
             cnName: "青岛胶东国际机场",
             sub: "공항 → 홀리데이 인 칭다오 시티 센터",
@@ -1532,7 +1574,7 @@
             time: "18:30",
             badge: "저녁·맥주펍",
             rating: "4.8",
-            theme: "food",
+            theme: "beer",
             title: "TSINGTAO 1903 (덩저우루 56호)",
             cnName: "TSINGTAO 1903 啤酒吧 登州路56号",
             sub: "생맥주·안주 · 쾌적한 펍 코스",
@@ -1664,7 +1706,7 @@
             time: "11:30",
             badge: "공항 이동·귀국",
             rating: "4.7",
-            theme: "coast",
+            theme: "airport",
             title: "자오둥 공항 이동 & SC4613 귀국",
             cnName: "青岛胶东国际机场",
             sub: "시내 → 공항 이동 · 인천 출국",
@@ -1717,7 +1759,7 @@
         tier: "main",
         badge: "맛집 · 펍/맥주",
         rating: "4.8",
-        theme: "food",
+        theme: "beer",
         title: "TSINGTAO 1903 (덩저우루 56호)",
         cnName: "TSINGTAO 1903 啤酒吧 登州路56号",
         sub: "생맥주 · 안주 · 쾌적한 펍",
@@ -2489,5 +2531,4 @@
   </script>
 </body>
 </html>
-
 
