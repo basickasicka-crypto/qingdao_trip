@@ -1145,7 +1145,7 @@
       </div>
       <div class="field-group">
         <label class="field-label" for="modalSearchInput">장소명·음식·지역 검색</label>
-        <input type="search" id="modalSearchInput" class="text-input" placeholder="예: 카이하이, 헌지우이치엔, 와이포지아, 팔대관" oninput="renderModalSearch()" />
+        <input type="search" id="modalSearchInput" class="text-input" placeholder="예: 카이하이, 솽허위안, 이베이창하이, 1907" oninput="renderModalSearch()" />
       </div>
       <div id="modalSearchResults" style="margin-bottom: 16px;"></div>
 
@@ -1236,9 +1236,8 @@
     /* =========================================================
        URL & Utility Helpers
        ========================================================= */
-    function blogUrl(koreanName, zhName) {
-      const q = encodeURIComponent(`칭다오 ${koreanName} ${zhName || ""} 후기`);
-      return `https://search.naver.com/search.naver?where=nexearch&query=${q}`;
+    function blogUrl(blogQuery) {
+      return `https://search.naver.com/search.naver?where=nexearch&query=${encodeURIComponent(blogQuery)}`;
     }
 
     function gmapUrl(query) {
@@ -1279,7 +1278,7 @@
     }
 
     /* =========================================================
-       17 Location-Accurate Wide Banner SVG Illustrations
+       21 Location-Accurate Wide Banner SVG Illustrations
        (Unique per-SVG gradient IDs via svgUid, viewBox 400x160)
        ========================================================= */
     function renderIllustration(theme, label) {
@@ -1425,6 +1424,46 @@
               <ellipse cx="284" cy="116" rx="9" ry="5.5" transform="rotate(18 284 116)" fill="#6f472b" stroke="#222222" stroke-width="1.2"/>
             </svg>`;
 
+        case "seaview_cafe":
+          return `
+            <svg ${base}>
+              <defs>
+                <linearGradient id="${id1}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#dceefa"/><stop offset="100%" stop-color="#f7fbfe"/></linearGradient>
+                <linearGradient id="${id2}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#8ab8d8"/><stop offset="100%" stop-color="#5c93ba"/></linearGradient>
+              </defs>
+              <rect width="400" height="160" fill="#f5f2ed"/>
+              <!-- Wide Sea Window -->
+              <rect x="44" y="16" width="312" height="96" rx="6" fill="url(#${id1})" stroke="#222222" stroke-width="1.6"/>
+              <rect x="45" y="72" width="310" height="40" fill="url(#${id2})"/>
+              <circle cx="312" cy="40" r="12" fill="#ffe194"/>
+              <path d="M84 90 Q116 84 148 90 M220 96 Q254 90 288 96" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity="0.8"/>
+              <line x1="200" y1="16" x2="200" y2="112" stroke="#222222" stroke-width="1.4"/>
+              <!-- Wooden Sill & Coffee Cup -->
+              <rect x="0" y="112" width="400" height="48" fill="#e5d9c8"/>
+              <line x1="0" y1="112" x2="400" y2="112" stroke="#222222" stroke-width="1.5"/>
+              <path d="M168 90 L216 90 L211 124 L173 124 Z" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+              <path d="M214 96 C228 96 228 114 212 115" fill="none" stroke="#222222" stroke-width="1.6"/>
+              <path d="M184 82 Q180 72 186 64 M198 80 Q194 70 200 62" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>`;
+
+        case "historic_cafe":
+          return `
+            <svg ${base}>
+              <defs><linearGradient id="${id1}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f3ece2"/><stop offset="100%" stop-color="#faf6f0"/></linearGradient></defs>
+              <rect width="400" height="160" fill="url(#${id1})"/>
+              <rect x="0" y="118" width="400" height="42" fill="#dfd4c5"/>
+              <!-- Arched German Brick Window -->
+              <path d="M126 118 L126 52 A74 44 0 0 1 274 52 L274 118 Z" fill="#fffaf0" stroke="#222222" stroke-width="1.6"/>
+              <path d="M142 118 L142 56 A58 34 0 0 1 258 56 L258 118 Z" fill="#fce8c5" opacity="0.55" stroke="#c96b4b" stroke-width="1.3"/>
+              <!-- Warm Pendant Lamp -->
+              <line x1="200" y1="22" x2="200" y2="48" stroke="#222222" stroke-width="1.5"/>
+              <path d="M186 58 Q200 44 214 58 Z" fill="#222222"/>
+              <circle cx="200" cy="61" r="4" fill="#ffcf56"/>
+              <!-- Coffee Cup -->
+              <path d="M174 88 L226 88 L220 118 L180 118 Z" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+              <path d="M224 94 C238 94 238 110 222 111" fill="none" stroke="#222222" stroke-width="1.6"/>
+            </svg>`;
+
         case "tea":
           return `
             <svg ${base}>
@@ -1437,6 +1476,20 @@
               <path d="M172 86 Q200 78 228 86 L224 124 L176 124 Z" fill="#d9b991" opacity="0.75"/>
               <path d="M126 118 Q138 98 156 106 Q142 122 126 118 Z" fill="#6b9e78" stroke="#222222" stroke-width="1.2"/>
               <path d="M274 116 Q262 96 244 104 Q258 120 274 116 Z" fill="#6b9e78" stroke="#222222" stroke-width="1.2"/>
+            </svg>`;
+
+        case "dessert":
+          return `
+            <svg ${base}>
+              <defs><linearGradient id="${id1}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fff6f8"/><stop offset="100%" stop-color="#ffffff"/></linearGradient></defs>
+              <rect width="400" height="160" fill="url(#${id1})"/>
+              <rect x="0" y="120" width="400" height="40" fill="#f5e9ec"/>
+              <rect x="116" y="64" width="92" height="58" rx="6" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+              <rect x="112" y="54" width="100" height="14" rx="4" fill="#ffd9e0" stroke="#222222" stroke-width="1.4"/>
+              <line x1="162" y1="54" x2="162" y2="122" stroke="#ff385c" stroke-width="3"/>
+              <ellipse cx="268" cy="118" rx="42" ry="10" fill="#ffffff" stroke="#222222" stroke-width="1.4"/>
+              <path d="M240 112 L292 112 L292 84 Q266 74 240 94 Z" fill="#f9d876" stroke="#222222" stroke-width="1.4"/>
+              <path d="M240 94 Q266 84 292 84" fill="none" stroke="#c98b32" stroke-width="2.5"/>
             </svg>`;
 
         case "park":
@@ -1513,6 +1566,22 @@
               <rect x="220" y="72" width="22" height="16" rx="4" fill="#c96e42" stroke="#222222" stroke-width="1.3"/>
             </svg>`;
 
+        case "fishpot":
+          return `
+            <svg ${base}>
+              <defs><linearGradient id="${id1}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fff7ee"/><stop offset="100%" stop-color="#ffffff"/></linearGradient></defs>
+              <rect width="400" height="160" fill="url(#${id1})"/>
+              <rect x="0" y="114" width="400" height="46" fill="#f2e8df"/>
+              <path d="M168 42 Q162 28 170 18 M200 38 Q194 24 202 14 M232 42 Q226 28 234 18" fill="none" stroke="#ff5a36" stroke-width="1.5" stroke-linecap="round"/>
+              <rect x="96" y="64" width="208" height="62" rx="18" fill="#2d2d2d" stroke="#222222" stroke-width="1.5"/>
+              <rect x="108" y="72" width="184" height="46" rx="14" fill="#f7b24d" opacity="0.92"/>
+              <path d="M138 95 Q190 74 246 95 Q190 116 138 95 Z" fill="#ffffff" stroke="#222222" stroke-width="1.4"/>
+              <polygon points="244,95 266,82 266,108" fill="#ffffff" stroke="#222222" stroke-width="1.4"/>
+              <circle cx="156" cy="92" r="2.2" fill="#222222"/>
+              <circle cx="182" cy="88" r="3" fill="#ff385c"/>
+              <circle cx="212" cy="100" r="3" fill="#ff385c"/>
+            </svg>`;
+
         case "pier":
           return `
             <svg ${base}>
@@ -1554,7 +1623,7 @@
     }
 
     /* =========================================================
-       Verified Trip Data (Itinerary + Dining/Cafes)
+       Verified Trip Data (Pure Korean blogQuery on Every Item)
        ========================================================= */
     const SCHEDULE_DAYS = [
       {
@@ -1572,6 +1641,7 @@
             rating: "4.7",
             theme: "airport",
             title: "자오둥 공항 → 시내 이동",
+            blogQuery: "칭다오 자오둥 공항 시내 이동 후기",
             cnName: "青岛胶东国际机场",
             sub: "공항 → 홀리데이 인 칭다오 시티 센터",
             desc: "입국 심사 후 디디 택시(약 55분) 또는 지하철 8호선→3호선 환승으로 시내 숙소로 이동합니다.",
@@ -1588,10 +1658,11 @@
             rating: "4.8",
             theme: "seafood",
             title: "카이하이 (개해)",
-            cnName: "开海 (万象城/闽江路店)",
+            blogQuery: "칭다오 카이하이 후기",
+            cnName: "开海",
             sub: "정갈한 해산물 요리 · 칭다오 맥주",
             desc: "깔끔한 실내 매장에서 해산물 요리와 볶음·탕 메뉴를 칭다오 맥주와 함께 곁들이는 저녁 식사입니다.",
-            prevDist: "숙소에서 차 10분",
+            prevDist: "숙소서 차 10분",
             hotelDist: "약 3.1km · 차 10분",
             costText: "예상 식비·주류: 135¥~ (약 26,325원~) · 게·새우 추가 시 180~230¥",
             gmapQuery: "Kaihai Seafood Qingdao",
@@ -1604,9 +1675,10 @@
             rating: "4.9",
             theme: "night",
             title: "5·4 광장 & 오월의 바람 야경",
+            blogQuery: "칭다오 54광장 야경 후기",
             cnName: "五四广场",
             sub: "해안 산책로 · 연말 카운트다운 스팟",
-            desc: "자정 전후 인파·교통 통제로 디디 호출이 어려울 수 있어 숙소까지 도보 복귀(약 20분)가 안전합니다.",
+            desc: "자정 전후 인파·교통 통제로 디디 호출이 어려울 수 있어 숙소까지 도보 복귀(약 20분)가 가장 안전합니다.",
             prevDist: "카이하이서 차 8분",
             hotelDist: "약 1.8km · 도보 20분",
             costText: "입장료: 무료 (0¥) · 한밤 해풍 대비 방풍 필수",
@@ -1630,12 +1702,13 @@
             rating: "4.8",
             theme: "cathedral",
             title: "성 미카엘 성당",
+            blogQuery: "칭다오 성 미카엘 성당 후기",
             cnName: "浙江路天主教堂",
             sub: "구시가지 랜드마크 · 광장 스냅",
             desc: "쌍탑 고딕 양식 외관과 성당 앞 광장 구도가 사진으로 남기기 좋은 대표 포인트입니다.",
-            prevDist: "숙소에서 차 18분",
+            prevDist: "숙소서 차 18분",
             hotelDist: "약 6.2km · 차 18분",
-            costText: "입장료: 무료 (0¥, 외관·광장 관람 기준)",
+            costText: "입장료: 무료 (0¥, 외관·광장 기준)",
             gmapQuery: "St. Michael's Cathedral Qingdao",
             amapQuery: "浙江路天主教堂"
           },
@@ -1646,6 +1719,7 @@
             rating: "4.7",
             theme: "mansion",
             title: "독일 총독부 옛터 박물관",
+            blogQuery: "칭다오 독일 총독부 옛터 박물관 후기",
             cnName: "青岛德国总督楼旧址博物馆",
             sub: "근대 건축 인테리어 · 역사 전시",
             desc: "고풍스러운 석조 건축과 실내 목공·장식 디테일을 차분하게 둘러볼 수 있는 실내 코스입니다.",
@@ -1662,12 +1736,13 @@
             rating: "4.7",
             theme: "dumpling",
             title: "추안거위수이자오",
+            blogQuery: "칭다오 추안거위수이자오 후기",
             cnName: "船歌鱼水饺",
             sub: "해물 물만두 전문점 · 깔끔한 식사",
             desc: "새우·고등어·오징어 등 해산물 소가 들어간 물만두를 깔끔한 매장에서 즐기는 점심 코스입니다.",
             prevDist: "총독부서 차 8분",
             hotelDist: "약 4.5km · 차 14분",
-            costText: "예상 식비: 95¥ (약 18,525원) · 해물 물만두 2접시 + 사이드",
+            costText: "예상 식비: 95¥ (약 18,525원)",
             gmapQuery: "Chuange Fish Dumplings Qingdao",
             amapQuery: "船歌鱼水饺"
           },
@@ -1678,12 +1753,13 @@
             rating: "4.9",
             theme: "hill",
             title: "신호산 공원 전망대",
+            blogQuery: "칭다오 신호산 공원 일몰 후기",
             cnName: "信号山公园",
             sub: "붉은 지붕과 바다 조망 · 겨울 조기 일몰",
             desc: "겨울 일몰(16:45 전후)에 맞춰 15:10 진입을 권장하며, 빨간 지붕 구시가지와 항구 전경을 조망합니다.",
             prevDist: "만두집서 차 7분",
             hotelDist: "약 4.9km · 차 15분",
-            costText: "공원 무료(0¥) · 선택: 꼭대기 회전 전망관 내부 약 10¥",
+            costText: "공원 무료(0¥) · 선택: 꼭대기 회전관 약 10¥",
             gmapQuery: "Signal Hill Park Qingdao",
             amapQuery: "信号山公园"
           },
@@ -1694,12 +1770,13 @@
             rating: "4.8",
             theme: "beer",
             title: "TSINGTAO 1903 (덩저우루 56호)",
+            blogQuery: "칭다오 TSINGTAO 1903 덩저우루 후기",
             cnName: "TSINGTAO 1903 啤酒吧 登州路56号",
             sub: "생맥주·안주 · 쾌적한 펍 코스",
             desc: "맥주박물관 인근에서 신선한 생맥주와 펍 안주를 쾌적하게 즐길 수 있는 저녁 일정입니다.",
             prevDist: "신호산서 차 12분",
             hotelDist: "약 5.1km · 차 16분",
-            costText: "예상 식비·주류: 185¥ (약 36,075원) · 생맥주 샘플러/잔 + 안주",
+            costText: "예상 식비·주류: 185¥ (약 36,075원)",
             gmapQuery: "TSINGTAO 1903 Dengzhou Road Qingdao",
             amapQuery: "TSINGTAO 1903 啤酒吧 登州路56号"
           }
@@ -1718,14 +1795,15 @@
             time: "10:30",
             badge: "오션뷰 카페",
             rating: "4.8",
-            theme: "cafe",
+            theme: "seaview_cafe",
             title: "바닐라 스페셜티 커피 (팔대관)",
+            blogQuery: "칭다오 팔대관 바닐라 커피 후기",
             cnName: "Vanilla Specialty Coffee 汇泉路18号",
             sub: "팔대관 해안 산책 연계 · 핸드드립",
             desc: "넓고 쾌적한 실내에서 바다를 바라보며 스페셜티 커피로 하루를 시작하기 좋습니다.",
-            prevDist: "숙소에서 차 10분",
+            prevDist: "숙소서 차 10분",
             hotelDist: "약 3.2km · 차 10분",
-            costText: "예상 카페비: 55¥ (약 10,725원) · 드립/라떼 1잔",
+            costText: "예상 카페비: 55¥ (약 10,725원)",
             gmapQuery: "Vanilla Specialty Coffee Qingdao",
             amapQuery: "Vanilla Specialty Coffee 汇泉路18号"
           },
@@ -1736,12 +1814,13 @@
             rating: "4.8",
             theme: "park",
             title: "팔대관 & 제2해수욕장 해안",
+            blogQuery: "칭다오 팔대관 산책 후기",
             cnName: "八大关",
             sub: "별장 건축 거리 · 겨울 해변 산책",
             desc: "유럽풍 별장 골목과 해안 산책로를 따라 걸으며 겨울 바다의 담백한 풍경을 담는 코스입니다.",
             prevDist: "카페서 도보 5분",
             hotelDist: "약 3.5km · 차 11분",
-            costText: "입장료: 무료 (0¥, 거리·해안 산책 기준)",
+            costText: "입장료: 무료 (0¥)",
             gmapQuery: "Badaguan Scenic Area Qingdao",
             amapQuery: "八大关"
           },
@@ -1751,13 +1830,14 @@
             badge: "점심·딤섬",
             rating: "4.8",
             theme: "dimsum",
-            title: "완샹청 명가딤섬",
+            title: "명가딤섬 (완샹청)",
+            blogQuery: "칭다오 명가딤섬 완샹청 후기",
             cnName: "名家点心 万象城",
-            sub: "쇼핑몰 입점 · 깔끔한 딤섬·중식",
-            desc: "쾌적한 쇼핑몰 동선 안에서 하가우·샤오롱바오 등 딤섬과 중식 메뉴를 편하게 즐깁니다.",
+            sub: "깔끔한 딤섬 · 광둥식 중식",
+            desc: "쾌적한 실내에서 하가우·샤오롱바오 등 딤섬과 중식 메뉴를 편하게 즐깁니다.",
             prevDist: "팔대관서 차 12분",
             hotelDist: "약 2.2km · 차 7분",
-            costText: "예상 식비: 135¥ (약 26,325원) · 딤섬 2~3종 + 차/음료",
+            costText: "예상 식비: 135¥ (약 26,325원)",
             gmapQuery: "The Mixc Qingdao",
             amapQuery: "青岛万象城 名家点心"
           },
@@ -1768,12 +1848,13 @@
             rating: "4.8",
             theme: "cafe",
             title: "완샹청 · 스타벅스 리저브 & 차지",
+            blogQuery: "칭다오 스타벅스 리저브 완샹청 후기",
             cnName: "星巴克臻选 青岛万象城店",
             sub: "실내 휴식 · 리저브 원두 & 밀크티",
-            desc: "완샹청 내 스타벅스 리저브(중국 5,000호점 기념 매장)와 M Stand·차지 중 취향에 맞게 들릅니다.",
+            desc: "중국 5,000호점 기념 스타벅스 리저브 매장과 차지·M Stand 중 취향에 맞게 들릅니다.",
             prevDist: "쇼핑몰 내 도보",
             hotelDist: "약 2.2km · 차 7분",
-            costText: "예상 카페비: 45¥ (약 8,775원) · 리저브/밀크티 1잔",
+            costText: "예상 카페비: 45¥ (약 8,775원)",
             gmapQuery: "Starbucks Reserve The Mixc Qingdao",
             amapQuery: "星巴克臻选 青岛万象城店"
           },
@@ -1784,12 +1865,13 @@
             rating: "4.9",
             theme: "hotpot",
             title: "하이디라오 (완샹청점)",
+            blogQuery: "칭다오 하이디라오 완샹청 후기",
             cnName: "海底捞火锅 青岛万象城店",
             sub: "쾌적한 서비스 · 훠궈 & 주류",
             desc: "위생과 서비스 응대가 안정적인 하이디라오에서 훠궈 재료와 맥주·음료를 곁들이는 저녁입니다.",
             prevDist: "쇼핑몰 내 도보",
             hotelDist: "약 2.2km · 차 7분",
-            costText: "예상 식비·주류: 185¥ (약 36,075원) · 탕 1~2종 + 고기·채소 + 주류",
+            costText: "예상 식비·주류: 185¥ (약 36,075원)",
             gmapQuery: "Haidilao Hot Pot Qingdao Mixc",
             amapQuery: "海底捞火锅 青岛万象城店"
           }
@@ -1809,11 +1891,12 @@
             badge: "선택·해안산책",
             rating: "4.7",
             theme: "pier",
-            title: "잔교 (잔차오) 해안 산책",
+            title: "잔교 (잔차오) 해안 산책 (선택)",
+            blogQuery: "칭다오 잔교 회란각 후기",
             cnName: "栈桥",
             sub: "바다 위 회란각 · 겨울 갈매기",
-            desc: "귀국편 출발 시각에 여유가 있을 때만 들르는 선택 동선이며, 촉박하면 숙소 체크아웃 후 바로 공항으로 이동합니다.",
-            prevDist: "숙소에서 차 18분",
+            desc: "귀국편 SC4613 출발 시각에 여유가 있을 때만 들르는 선택 동선이며, 촉박하면 체크아웃 후 바로 공항으로 이동합니다.",
+            prevDist: "숙소서 차 18분",
             hotelDist: "약 6.6km · 차 18분",
             costText: "산책 무료(0¥) · 선택: 회란각 상층 약 10¥",
             gmapQuery: "Zhanqiao Pier Qingdao",
@@ -1826,6 +1909,7 @@
             rating: "4.7",
             theme: "airport",
             title: "자오둥 공항 이동 & SC4613 귀국",
+            blogQuery: "칭다오 자오둥 공항 출국 후기",
             cnName: "青岛胶东国际机场",
             sub: "시내 → 공항 이동 · 인천 출국",
             desc: "디디 택시(약 55~65분) 또는 지하철로 자오둥 공항으로 이동해 귀국 수속을 진행합니다.",
@@ -1839,7 +1923,9 @@
       }
     ];
 
+    /* Balanced Mix: Mall + Standalone Clean Indoor Dining & Cafes */
     const PLACES_LIST = [
+      /* Main Food (7) */
       {
         id: "p-food-1",
         cat: "food",
@@ -1847,8 +1933,9 @@
         badge: "맛집 · 해산물",
         rating: "4.8",
         theme: "seafood",
-        title: "카이하이 (开海)",
-        cnName: "开海 青岛",
+        title: "카이하이 (开海 · 민장루/완샹청)",
+        blogQuery: "칭다오 카이하이 후기",
+        cnName: "开海",
         sub: "정갈한 해산물 요리 · 칭다오 맥주",
         desc: "매장이 깔끔하고 해산물 조리 완성도가 높아 첫날 저녁이나 해물 식사로 추천합니다.",
         costText: "예상 식비·주류: 135~230¥ (약 26,325~44,850원)",
@@ -1862,10 +1949,11 @@
         badge: "맛집 · 물만두",
         rating: "4.7",
         theme: "dumpling",
-        title: "추안거위수이자오",
+        title: "추안거위수이자오 (船歌鱼水饺)",
+        blogQuery: "칭다오 추안거위수이자오 후기",
         cnName: "船歌鱼水饺",
         sub: "해물 물만두 전문 · 깔끔한 매장",
-        desc: "다양한 해산물 소가 들어간 물만두를 깔끔한 좌석에서 편하게 맛볼 수 있는 곳입니다.",
+        desc: "새우·고등어·오징어 등 해산물 소가 들어간 물만두를 깔끔한 좌석에서 편하게 맛볼 수 있습니다.",
         costText: "예상 식비: 95¥ (약 18,525원)",
         gmapQuery: "Chuange Fish Dumplings Qingdao",
         amapQuery: "船歌鱼水饺"
@@ -1878,9 +1966,10 @@
         rating: "4.8",
         theme: "beer",
         title: "TSINGTAO 1903 (덩저우루 56호)",
+        blogQuery: "칭다오 TSINGTAO 1903 덩저우루 후기",
         cnName: "TSINGTAO 1903 啤酒吧 登州路56号",
-        sub: "생맥주 · 안주 · 쾌적한 펍",
-        desc: "신선한 생맥주와 펍 메뉴를 깔끔한 공간에서 즐기기 좋은 코스입니다.",
+        sub: "생맥주 · 펍 다이닝 · 쾌적한 공간",
+        desc: "신선한 칭다오 생맥주와 펍 메뉴를 깔끔한 공간에서 즐기기 좋은 코스입니다.",
         costText: "예상 식비·주류: 185¥ (약 36,075원)",
         gmapQuery: "TSINGTAO 1903 Dengzhou Road Qingdao",
         amapQuery: "TSINGTAO 1903 啤酒吧 登州路56号"
@@ -1892,10 +1981,11 @@
         badge: "맛집 · 딤섬",
         rating: "4.8",
         theme: "dimsum",
-        title: "완샹청 명가딤섬",
+        title: "명가딤섬 (名家点心)",
+        blogQuery: "칭다오 명가딤섬 완샹청 후기",
         cnName: "名家点心 万象城",
-        sub: "쇼핑몰 입점 · 딤섬 & 중식",
-        desc: "완샹청 쇼핑몰 내에 위치해 동선과 실내 쾌적도가 뛰어나며 딤섬 위주로 즐기기 좋습니다.",
+        sub: "깔끔한 딤섬 · 광둥식 중식",
+        desc: "동선과 실내 쾌적도가 뛰어나며 하가우·샤오롱바오 등 딤섬 위주로 즐기기 좋습니다.",
         costText: "예상 식비: 135¥ (약 26,325원)",
         gmapQuery: "The Mixc Qingdao",
         amapQuery: "青岛万象城 名家点心"
@@ -1907,9 +1997,10 @@
         badge: "맛집 · 훠궈",
         rating: "4.9",
         theme: "hotpot",
-        title: "하이디라오 (완샹청점)",
+        title: "하이디라오 (海底捞火锅)",
+        blogQuery: "칭다오 하이디라오 완샹청 후기",
         cnName: "海底捞火锅 青岛万象城店",
-        sub: "훠궈 · 깔끔한 서비스와 위생",
+        sub: "훠궈 · 최상급 서비스와 위생",
         desc: "안정적인 위생 관리와 응대 덕분에 저녁 식사 및 주류 곁들이기에 부담이 적습니다.",
         costText: "예상 식비·주류: 185¥ (약 36,075원)",
         gmapQuery: "Haidilao Hot Pot Qingdao Mixc",
@@ -1919,32 +2010,36 @@
         id: "p-food-6",
         cat: "food",
         tier: "main",
-        badge: "맛집 · 중식 다이닝",
-        rating: "4.7",
-        theme: "chinese",
-        title: "와이포지아 (外婆家 · 완샹청)",
-        cnName: "外婆家 青岛万象城店",
-        sub: "쇼핑몰 입점 · 깔끔한 가성비 중식",
-        desc: "완샹청 내 대표 체인 중식당으로 마파두부·동파육·볶음 요리를 쾌적한 실내에서 합리적으로 즐깁니다.",
-        costText: "예상 식비·주류: 110¥ (약 21,450원)",
-        gmapQuery: "Grandma's Home The Mixc Qingdao",
-        amapQuery: "外婆家 青岛万象城店"
-      },
-      {
-        id: "p-food-7",
-        cat: "food",
-        tier: "main",
         badge: "맛집 · 프리미엄 양꼬치",
         rating: "4.8",
         theme: "skewer",
         title: "헌지우이치엔 (很久以前羊肉串)",
+        blogQuery: "칭다오 헌지우이치엔 양꼬치 후기",
         cnName: "很久以前羊肉串 青岛",
-        sub: "자동회전 구이 · 쾌적한 실내 환기",
+        sub: "자동회전 양꼬치 · 쾌적한 실내 환기",
         desc: "연기·위생 부담이 적은 대형 브랜드 자동회전 양꼬치 매장으로, 깔끔한 환경에서 양꼬치와 맥주를 즐깁니다.",
         costText: "예상 식비·주류: 150¥ (약 29,250원)",
         gmapQuery: "很久以前羊肉串 青岛",
         amapQuery: "很久以前羊肉串 青岛"
       },
+      {
+        id: "p-food-7",
+        cat: "food",
+        tier: "main",
+        badge: "맛집 · 산둥·해물",
+        rating: "4.7",
+        theme: "seafood",
+        title: "솽허위안 (双合园 · 시난구)",
+        blogQuery: "칭다오 솽허위안 후기",
+        cnName: "双合园 青岛市南",
+        sub: "현지 인기 · 깔끔한 산둥·해물 요리",
+        desc: "현지 가족 외식 명소로 밝고 정갈한 홀에서 바지락 볶음·새우 요리·만두를 합리적으로 즐깁니다.",
+        costText: "예상 식비·주류: 120¥ (약 23,400원)",
+        gmapQuery: "Shuangheyuan Qingdao",
+        amapQuery: "双合园 青岛"
+      },
+
+      /* Backup Food (4) */
       {
         id: "p-food-sub-1",
         cat: "food",
@@ -1952,10 +2047,11 @@
         badge: "예비 맛집 · 베이징덕",
         rating: "4.8",
         theme: "chinese",
-        title: "시허야위안 (羲和雅苑 · 완샹청)",
+        title: "시허야위안 (羲和雅苑)",
+        blogQuery: "칭다오 시허야위안 베이징덕 후기",
         cnName: "羲和雅苑 青岛万象城店",
-        sub: "쇼핑몰 입점 · 모던 베이징덕 대표",
-        desc: "메인 식당 대기가 길거나 격식 있는 실내 식사를 원할 때 활용하기 좋은 완샹청 베이징덕 전문점입니다.",
+        sub: "모던 베이징덕 · 격식 있는 실내",
+        desc: "메인 식당 대기가 길거나 격식 있는 실내 식사를 원할 때 활용하기 좋은 베이징덕 전문점입니다.",
         costText: "예상 식비·주류: 170¥ (약 33,150원)",
         gmapQuery: "Xihe Yayuan Mixc Qingdao",
         amapQuery: "羲和雅苑 青岛万象城店"
@@ -1964,10 +2060,43 @@
         id: "p-food-sub-2",
         cat: "food",
         tier: "sub",
+        badge: "예비 맛집 · 카오위",
+        rating: "4.8",
+        theme: "fishpot",
+        title: "루위 (炉鱼)",
+        blogQuery: "칭다오 루위 카오위 후기",
+        cnName: "炉鱼 青岛万象城店",
+        sub: "카오위 · 생선 철판구이 전문",
+        desc: "세련된 실내 매장에서 마늘·마라 소스의 카오위(생선구이 찜)를 쾌적하게 즐기기 좋습니다.",
+        costText: "예상 식비·주류: 130¥ (약 25,350원)",
+        gmapQuery: "Luyu The Mixc Qingdao",
+        amapQuery: "炉鱼 青岛万象城店"
+      },
+      {
+        id: "p-food-sub-3",
+        cat: "food",
+        tier: "sub",
+        badge: "예비 맛집 · 정통 산둥요리",
+        rating: "4.7",
+        theme: "chinese",
+        title: "춘허러우 (春和楼 · 중산루)",
+        blogQuery: "칭다오 춘허러우 후기",
+        cnName: "春和楼 中山路",
+        sub: "100년 전통 산둥요리 · 향수계",
+        desc: "성 미카엘 성당 인근의 정돈된 다층 건물에서 바삭한 향수계와 정통 산둥 요리를 맛볼 수 있습니다.",
+        costText: "예상 식비·주류: 125¥ (약 24,375원)",
+        gmapQuery: "Chunhelou Qingdao",
+        amapQuery: "春和楼 中山路"
+      },
+      {
+        id: "p-food-sub-4",
+        cat: "food",
+        tier: "sub",
         badge: "예비 맛집 · 양꼬치",
         rating: "4.7",
         theme: "skewer",
         title: "무예슬거 (牧野牧歌)",
+        blogQuery: "칭다오 무예슬거 양꼬치 후기",
         cnName: "牧野牧歌 青岛",
         sub: "시내 동선 · 양꼬치·양갈비 대안",
         desc: "헌지우이치엔 대기가 길거나 시내 동선에서 양갈비를 곁들이고 싶을 때 선택하는 예비 양꼬치집입니다.",
@@ -1975,17 +2104,20 @@
         gmapQuery: "牧野牧歌 青岛",
         amapQuery: "牧野牧歌 青岛"
       },
+
+      /* Main Cafe & Tea (4) */
       {
         id: "p-cafe-1",
         cat: "cafe",
         tier: "main",
         badge: "카페 · 오션뷰",
         rating: "4.8",
-        theme: "cafe",
-        title: "바닐라 스페셜티 커피",
+        theme: "seaview_cafe",
+        title: "바닐라 스페셜티 커피 (팔대관)",
+        blogQuery: "칭다오 팔대관 바닐라 커피 후기",
         cnName: "Vanilla Specialty Coffee 汇泉路18号",
-        sub: "팔대관 해안 · 핸드드립 & 라떼",
-        desc: "팔대관 바다 풍경과 함께 깔끔한 실내에서 스페셜티 커피를 즐길 수 있는 로스터리입니다.",
+        sub: "오션뷰 스페셜티 로스터리",
+        desc: "팔대관 바다 풍경과 함께 깔끔한 실내에서 핸드드립과 라떼를 즐길 수 있는 로스터리입니다.",
         costText: "예상 음료비: 55¥ (약 10,725원)",
         gmapQuery: "Vanilla Specialty Coffee Qingdao",
         amapQuery: "Vanilla Specialty Coffee 汇泉路18号"
@@ -1994,16 +2126,17 @@
         id: "p-cafe-2",
         cat: "cafe",
         tier: "main",
-        badge: "카페 · 모던",
-        rating: "4.7",
-        theme: "cafe",
-        title: "M Stand",
-        cnName: "M Stand 万象城店",
-        sub: "완샹청 입점 · 오트 라떼 & 에스프레소",
-        desc: "미니멀한 인테리어와 깔끔한 오픈 바를 갖춘 스페셜티 커피 체인입니다.",
-        costText: "예상 음료비: 42¥ (약 8,190원)",
-        gmapQuery: "M Stand Mixc Qingdao",
-        amapQuery: "M Stand 万象城店"
+        badge: "카페 · 해안 통창",
+        rating: "4.8",
+        theme: "seaview_cafe",
+        title: "이베이창하이 (一杯沧海 · 타이핑자오)",
+        blogQuery: "칭다오 타이핑자오 이베이창하이 후기",
+        cnName: "一杯沧海 太平角",
+        sub: "해안 통창 오션뷰 · 별장 개조 카페",
+        desc: "팔대관 옆 타이핑자오 해안가에서 통창 너머 겨울 바다를 감상하며 쉬어가기 좋은 오션뷰 카페입니다.",
+        costText: "예상 음료비: 58¥ (약 11,310원)",
+        gmapQuery: "Taipingjiao Park Qingdao Cafe",
+        amapQuery: "一杯沧海 青岛"
       },
       {
         id: "p-cafe-3",
@@ -2013,6 +2146,7 @@
         rating: "4.8",
         theme: "tea",
         title: "차지 (霸王茶姬)",
+        blogQuery: "칭다오 차지 밀크티 후기",
         cnName: "霸王茶姬 万象城店",
         sub: "프리미엄 티 · 깔끔한 오픈 바",
         desc: "커피 대신 향긋한 찻잎 베이스 밀크티를 가볍게 마시기 좋은 인기 티 브랜드입니다.",
@@ -2027,43 +2161,80 @@
         badge: "카페 · 리저브",
         rating: "4.8",
         theme: "cafe",
-        title: "스타벅스 리저브 완샹청점",
+        title: "스타벅스 리저브 완샹청점 (星巴克臻选)",
+        blogQuery: "칭다오 스타벅스 리저브 완샹청 후기",
         cnName: "星巴克臻选 青岛万象城店",
-        sub: "완샹청 입점 · 리저브 원두 & 매장",
-        desc: "스타벅스는 완샹청 리저브 매장 한 곳만 선별해 쾌적한 실내 휴식과 커피를 즐기도록 구성했습니다.",
+        sub: "중국 5,000호점 기념 리저브 매장",
+        desc: "스타벅스는 완샹청 리저브 매장 한 곳만 선별해 쾌적한 실내 휴식과 원두 커피를 즐기도록 구성했습니다.",
         costText: "예상 음료비: 48¥ (약 9,360원)",
         gmapQuery: "Starbucks Reserve The Mixc Qingdao",
         amapQuery: "星巴克臻选 青岛万象城店"
       },
+
+      /* Backup Cafe, Tea & Dessert (4) */
       {
         id: "p-cafe-sub-1",
         cat: "cafe",
         tier: "sub",
-        badge: "예비 티 · 과일티",
-        rating: "4.6",
-        theme: "tea",
-        title: "헤이티 (喜茶 · 완샹청)",
-        cnName: "喜茶 青岛万象城店",
-        sub: "과일티·치즈티 예비 옵션",
-        desc: "완샹청이나 시난 상권 이동 중 가볍게 들를 수 있는 과일티·치즈티 선택지입니다.",
-        costText: "예상 음료비: 25¥ (약 4,875원)",
-        gmapQuery: "HEYTEA Mixc Qingdao",
-        amapQuery: "喜茶 青岛万象城店"
+        badge: "예비 카페 · 모던",
+        rating: "4.7",
+        theme: "cafe",
+        title: "M Stand",
+        blogQuery: "칭다오 M Stand 카페 후기",
+        cnName: "M Stand 万象城店",
+        sub: "모던 스페셜티 커피 · 오트 라떼",
+        desc: "미니멀한 인테리어와 깔끔한 오픈 바를 갖춘 인기 스페셜티 커피 체인입니다.",
+        costText: "예상 음료비: 42¥ (약 8,190원)",
+        gmapQuery: "M Stand Mixc Qingdao",
+        amapQuery: "M Stand 万象城店"
       },
       {
         id: "p-cafe-sub-2",
         cat: "cafe",
         tier: "sub",
-        badge: "예비 카페 · 테이크아웃",
+        badge: "예비 카페 · 근대건축",
         rating: "4.7",
-        theme: "cafe",
-        title: "루이싱 커피 (瑞幸咖啡)",
-        cnName: "瑞幸咖啡 青岛",
-        sub: "시내 전역 · 코코넛 라떼 간편 픽업",
-        desc: "오전 일정 출발 전이나 산책 중 빠르게 테이크아웃하기 좋은 실용적인 예비 커피 옵션입니다.",
-        costText: "예상 음료비: 18¥ (약 3,510원)",
-        gmapQuery: "Luckin Coffee Qingdao",
-        amapQuery: "瑞幸咖啡 青岛"
+        theme: "historic_cafe",
+        title: "1907 광잉클럽 (1907光影俱乐部)",
+        blogQuery: "칭다오 1907 광잉클럽 후기",
+        cnName: "1907光影俱乐部 青岛",
+        sub: "독일 근대 건축물 카페 · 구시가지 동선",
+        desc: "구시가지 관광 중 고풍스러운 독일 건축물 실내에서 차분하게 커피를 마시기 좋은 공간입니다.",
+        costText: "예상 음료비: 52¥ (약 10,140원)",
+        gmapQuery: "1907 Cinema Club Qingdao",
+        amapQuery: "1907光影俱乐部"
+      },
+      {
+        id: "p-cafe-sub-3",
+        cat: "cafe",
+        tier: "sub",
+        badge: "예비 티 · 과일티",
+        rating: "4.6",
+        theme: "tea",
+        title: "헤이티 (喜茶)",
+        blogQuery: "칭다오 헤이티 후기",
+        cnName: "喜茶 青岛万象城店",
+        sub: "과일티 · 치즈티 예비 옵션",
+        desc: "시내 이동 중 상큼한 과일티나 치즈폼 티를 가볍게 즐기기 좋은 선택지입니다.",
+        costText: "예상 음료비: 25¥ (약 4,875원)",
+        gmapQuery: "HEYTEA Mixc Qingdao",
+        amapQuery: "喜茶 青岛万象城店"
+      },
+      {
+        id: "p-cafe-sub-4",
+        cat: "cafe",
+        tier: "sub",
+        badge: "예비 디저트 · 베이커리",
+        rating: "4.8",
+        theme: "dessert",
+        title: "홀리랜드 (好利来 · Holiland)",
+        blogQuery: "칭다오 홀리랜드 반숙 치즈케이크 후기",
+        cnName: "好利来 青岛万象城店",
+        sub: "반숙 치즈케이크 · 디저트 선물",
+        desc: "부드러운 반숙 치즈케이크와 깔끔한 패키지로 간식이나 선물용으로 인기 높은 베이커리입니다.",
+        costText: "예상 디저트비: 45¥ (약 8,775원)",
+        gmapQuery: "Holiland The Mixc Qingdao",
+        amapQuery: "好利来 青岛万象城店"
       }
     ];
 
@@ -2132,7 +2303,7 @@
        Card & Tab Renderers
        ========================================================= */
     function renderPlaceCard(item, isScheduleItem) {
-      const blogHref = blogUrl(item.title, item.cnName);
+      const blogHref = blogUrl(item.blogQuery);
       const timeBadge = isScheduleItem ? `${item.time} · ${item.badge}` : item.badge;
       const metaBlock = isScheduleItem
         ? `
@@ -2215,14 +2386,14 @@
       const foodBlock = `
         <div class="section-head">
           <h2 class="section-title">메인 추천 맛집 (${mainFood.length}선)</h2>
-          <span class="section-meta">쾌적한 실내 · 쇼핑몰·로컬 검증</span>
+          <span class="section-meta">쾌적한 실내 · 시내·해안·몰 균형 선별</span>
         </div>
         <div class="cards-grid">
           ${mainFood.map((p) => renderPlaceCard(p, false)).join("")}
         </div>
         <div class="sub-group-head">
           <h3 class="sub-group-title">예비 맛집 (${subFood.length}곳)</h3>
-          <span class="section-meta">대기·동선 변경 시 대안</span>
+          <span class="section-meta">대기·동선·메뉴 취향에 따른 대안</span>
         </div>
         <div class="cards-grid">
           ${subFood.map((p) => renderPlaceCard(p, false)).join("")}
@@ -2232,14 +2403,14 @@
       const cafeBlock = `
         <div class="section-head">
           <h2 class="section-title">메인 카페·티 (${mainCafe.length}선)</h2>
-          <span class="section-meta">스타벅스 리저브 1곳 포함</span>
+          <span class="section-meta">오션뷰·프리미엄 티·리저브 1곳</span>
         </div>
         <div class="cards-grid">
           ${mainCafe.map((p) => renderPlaceCard(p, false)).join("")}
         </div>
         <div class="sub-group-head">
-          <h3 class="sub-group-title">예비 카페·티 (${subCafe.length}곳)</h3>
-          <span class="section-meta">산책·쇼핑 동선 내 추가 옵션</span>
+          <h3 class="sub-group-title">예비 카페·티·디저트 (${subCafe.length}곳)</h3>
+          <span class="section-meta">구시가지·쇼핑 동선 내 추가 옵션</span>
         </div>
         <div class="cards-grid">
           ${subCafe.map((p) => renderPlaceCard(p, false)).join("")}
@@ -2256,7 +2427,7 @@
     }
 
     function renderFlightHotelTab() {
-      const hotelBlog = blogUrl("홀리데이 인 칭다오 시티 센터", "青岛中心假日酒店");
+      const hotelBlog = blogUrl("칭다오 홀리데이 인 시티 센터 후기");
       return `
         <section aria-label="항공 및 숙소 안내">
           <div class="section-head">
@@ -2646,7 +2817,7 @@
       const pool = [...allSched, ...PLACES_LIST];
       const matches = q
         ? pool.filter((item) =>
-            [item.title, item.cnName, item.sub, item.desc]
+            [item.title, item.cnName, item.sub, item.desc, item.blogQuery]
               .filter(Boolean)
               .some((t) => t.toLowerCase().includes(q))
           )
@@ -2669,7 +2840,7 @@
           </div>
           <div style="display:flex; gap:6px; flex-shrink:0;">
             <a href="${gmapUrl(m.gmapQuery)}" target="_blank" rel="noopener noreferrer" class="btn-primary" style="min-height:34px; padding:5px 10px;">구글맵</a>
-            <a href="${blogUrl(m.title, m.cnName)}" target="_blank" rel="noopener noreferrer" class="btn-subtle" style="min-height:34px; padding:5px 10px;">후기</a>
+            <a href="${blogUrl(m.blogQuery)}" target="_blank" rel="noopener noreferrer" class="btn-subtle" style="min-height:34px; padding:5px 10px;">후기</a>
           </div>
         </div>
       `
@@ -2705,4 +2876,3 @@
   </script>
 </body>
 </html>
-```
