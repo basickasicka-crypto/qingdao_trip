@@ -7,12 +7,11 @@
   <meta name="theme-color" content="#ffffff" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="칭다오 3박4일" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <title>칭다오 3박 4일 (12/31–1/3) 여행 대시보드</title>
+  <meta name="apple-mobile-web-app-title" content="Qingdao 2026–27" />
+  <title>Qingdao 2026–27</title>
   <style>
     /* =========================================================
-       Airbnb Design System Tokens (Strict Implementation)
+       Airbnb Design System Tokens (2026)
        ========================================================= */
     :root {
       --canvas: #ffffff;
@@ -21,24 +20,30 @@
       --hairline: #dddddd;
       --hairline-soft: #ebebeb;
       --border-strong: #c1c1c1;
+
       --ink: #222222;
       --body: #3f3f3f;
       --muted: #6a6a6a;
       --muted-soft: #929292;
+
       --primary: #ff385c;
       --primary-active: #e00b41;
       --primary-disabled: #ffd1da;
       --error: #c13515;
       --on-primary: #ffffff;
+      --scrim: rgba(0, 0, 0, 0.5);
 
       --rounded-sm: 8px;
       --rounded-md: 14px;
+      --rounded-xl: 32px;
       --rounded-full: 9999px;
 
-      /* Single Shadow Tier */
-      --shadow-float: rgba(0, 0, 0, 0.02) 0 0 0 1px, rgba(0, 0, 0, 0.04) 0 2px 6px 0, rgba(0, 0, 0, 0.1) 0 4px 8px 0;
+      /* Strict Single Shadow Tier */
+      --shadow-airbnb: rgba(0, 0, 0, 0.02) 0px 0px 0px 1px,
+                       rgba(0, 0, 0, 0.04) 0px 2px 6px 0px,
+                       rgba(0, 0, 0, 0.1) 0px 4px 8px 0px;
 
-      --font-stack: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Inter", system-ui, Roboto, "Helvetica Neue", sans-serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "SF Pro Display", "Apple SD Gothic Neo", "Pretendard", sans-serif;
     }
 
     * {
@@ -48,17 +53,16 @@
 
     html {
       scroll-behavior: smooth;
-      overflow-x: clip;
       background: var(--canvas);
+      overflow-x: clip;
     }
 
     body {
       margin: 0;
-      width: 100%;
-      font-family: var(--font-stack);
       background: var(--canvas);
       color: var(--ink);
-      font-size: 15px;
+      font-family: var(--font-sans);
+      font-size: 16px;
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
     }
@@ -68,190 +72,270 @@
       text-decoration: none;
     }
 
-    button, input {
+    button, input, select {
       font-family: inherit;
     }
 
     .container {
       width: 100%;
-      max-width: 1120px;
+      max-width: 1280px;
       margin: 0 auto;
-      padding: 0 20px;
+      padding: 0 24px;
     }
 
-    /* Offline Detection Banner */
-    .offline-banner {
-      display: none;
+    .container-detail {
       width: 100%;
-      background: var(--surface-soft);
-      border-bottom: 1px solid var(--hairline);
-      color: var(--error);
-      font-size: 13px;
-      font-weight: 600;
-      text-align: center;
-      padding: 10px 16px;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 24px;
     }
 
     /* =========================================================
-       Sticky Top Navigation (Airbnb White Surface + Underline Tabs)
+       Top Navigation (Airbnb White Bar + 4 Illustrated Product Tabs)
        ========================================================= */
     .top-nav {
       position: sticky;
       top: 0;
       z-index: 50;
       background: var(--canvas);
-      border-bottom: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline-soft);
     }
 
     .top-nav-inner {
-      max-width: 1120px;
+      max-width: 1280px;
       margin: 0 auto;
-      padding: 0 20px;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .nav-header-row {
-      display: flex;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
       align-items: center;
-      justify-content: space-between;
-      height: 52px;
+      min-height: 80px;
+      gap: 16px;
     }
 
-    .brand {
+    .wordmark {
       display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 17px;
-      font-weight: 700;
-      color: var(--ink);
-      letter-spacing: -0.3px;
+      align-items: baseline;
+      gap: 5px;
+      font-size: 19px;
+      letter-spacing: -0.4px;
+      cursor: pointer;
+      justify-self: start;
+      user-select: none;
     }
 
-    .brand-icon {
-      width: 24px;
-      height: 24px;
+    .wordmark-brand {
       color: var(--primary);
-      flex-shrink: 0;
+      font-weight: 700;
     }
 
-    .nav-status {
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--muted);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+    .wordmark-year {
+      color: var(--ink);
+      font-weight: 600;
     }
 
-    .status-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--ink);
-    }
-
-    .nav-tabs {
+    .product-tabs {
       display: flex;
       align-items: center;
-      gap: 24px;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
+      justify-content: center;
+      gap: 28px;
     }
 
-    .nav-tabs::-webkit-scrollbar {
-      display: none;
-    }
-
-    .nav-tab {
+    .product-tab {
       position: relative;
       display: inline-flex;
+      flex-direction: column;
       align-items: center;
-      min-height: 44px;
+      justify-content: center;
+      gap: 5px;
+      min-height: 68px;
+      padding: 8px 4px;
+      border: none;
+      border-bottom: 2px solid transparent;
+      background: transparent;
+      color: var(--muted);
       font-size: 14px;
       font-weight: 600;
-      color: var(--muted);
+      cursor: pointer;
       white-space: nowrap;
-      padding: 0 2px;
-      border-bottom: 2px solid transparent;
       transition: color 0.15s ease, border-color 0.15s ease;
     }
 
-    .nav-tab:hover {
+    .product-tab:hover {
       color: var(--ink);
     }
 
-    .nav-tab.active {
+    .product-tab.active {
       color: var(--ink);
       border-bottom-color: var(--ink);
     }
 
+    .product-tab svg {
+      width: 24px;
+      height: 24px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .new-tag {
+      position: absolute;
+      top: 7px;
+      right: -14px;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-size: 8px;
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: 0.32px;
+      text-transform: uppercase;
+      padding: 2px 6px;
+      border-radius: var(--rounded-full);
+    }
+
+    .nav-utilities {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .offline-tag {
+      display: none;
+      padding: 5px 10px;
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--error);
+      color: var(--error);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .offline-tag.visible {
+      display: inline-flex;
+    }
+
+    .saved-pill-btn {
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--hairline);
+      background: var(--canvas);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+
+    .saved-pill-btn:hover {
+      box-shadow: var(--shadow-airbnb);
+    }
+
+    .saved-pill-btn.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--on-primary);
+    }
+
+    .saved-heart-icon {
+      color: var(--primary);
+      font-size: 15px;
+      line-height: 1;
+    }
+
     /* =========================================================
-       Hero & Airbnb Search Pill Summary Bar
+       Signature Airbnb Pill Bar (search-bar-pill + 48px Rausch Orb)
        ========================================================= */
-    .hero {
-      padding: 28px 0 32px;
-      border-bottom: 1px solid var(--hairline-soft);
+    .pill-bar-wrapper {
+      padding: 20px 0 8px;
+      display: flex;
+      justify-content: center;
     }
 
     .search-bar-pill {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+      width: 100%;
+      max-width: 820px;
+      min-height: 64px;
       background: var(--canvas);
       border: 1px solid var(--hairline);
       border-radius: var(--rounded-full);
-      box-shadow: var(--shadow-float);
-      padding: 8px 8px 8px 24px;
-      margin-bottom: 28px;
-      gap: 8px;
-    }
-
-    .search-segments {
+      box-shadow: var(--shadow-airbnb);
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      flex: 1;
+      grid-template-columns: 1.15fr 1px 1.1fr 1px 1fr auto;
       align-items: center;
+      padding: 6px 8px 6px 24px;
+      gap: 4px;
     }
 
-    .search-segment {
-      padding: 2px 16px;
-      border-right: 1px solid var(--hairline);
-      min-width: 0;
+    .pill-segment {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 48px;
+      padding: 4px 12px;
+      border-radius: var(--rounded-full);
+      cursor: pointer;
+      transition: background 0.15s ease;
+      position: relative;
     }
 
-    .search-segment:first-child {
-      padding-left: 0;
+    .pill-segment:hover {
+      background: var(--surface-soft);
     }
 
-    .search-segment:last-child {
-      border-right: none;
-    }
-
-    .seg-label {
-      font-size: 11px;
-      font-weight: 700;
+    .pill-seg-label {
+      font-size: 12px;
+      font-weight: 600;
       color: var(--ink);
-      letter-spacing: 0.2px;
+      line-height: 1.3;
     }
 
-    .seg-val {
+    .pill-seg-select {
+      appearance: none;
+      -webkit-appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--muted);
       font-size: 14px;
       font-weight: 400;
+      padding: 0;
+      margin-top: 1px;
+      cursor: pointer;
+      outline: none;
+      width: 100%;
+    }
+
+    .pill-seg-select.has-val {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .pill-seg-static {
+      font-size: 14px;
       color: var(--muted);
+      margin-top: 1px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
+    .pill-divider {
+      width: 1px;
+      height: 32px;
+      background: var(--hairline);
+    }
+
     .search-orb {
       width: 48px;
       height: 48px;
-      border-radius: 50%;
+      border-radius: var(--rounded-full);
+      border: none;
       background: var(--primary);
       color: var(--on-primary);
-      border: none;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -260,76 +344,76 @@
       transition: background 0.15s ease;
     }
 
-    .search-orb:active {
+    .search-orb:hover {
       background: var(--primary-active);
     }
 
-    .hero-h1 {
-      margin: 0 0 8px;
-      font-size: 28px;
-      font-weight: 700;
-      line-height: 1.35;
-      color: var(--ink);
-      letter-spacing: -0.3px;
+    .search-orb svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
 
-    .hero-sub {
-      margin: 0 0 20px;
-      font-size: 15px;
-      font-weight: 400;
-      color: var(--muted);
-    }
-
-    /* Compact Alert Strip (1px hairline card with #c13515 accents) */
-    .alert-strip {
-      border: 1px solid var(--hairline);
-      border-radius: var(--rounded-md);
-      background: var(--canvas);
-      padding: 16px 20px;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px 24px;
-    }
-
-    .alert-item {
+    /* Quick Day Strip under Pill Bar */
+    .category-strip {
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       gap: 10px;
-      font-size: 13.5px;
-      line-height: 1.45;
-      color: var(--body);
+      overflow-x: auto;
+      padding: 14px 0 6px;
+      scrollbar-width: none;
     }
 
-    .alert-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--error);
-      margin-top: 7px;
-      flex-shrink: 0;
+    .category-strip::-webkit-scrollbar {
+      display: none;
     }
 
-    .alert-item strong {
+    .cat-pill {
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: var(--rounded-xl);
+      border: 1px solid var(--hairline);
+      background: var(--canvas);
       color: var(--ink);
-      font-weight: 600;
+      font-size: 14px;
+      font-weight: 500;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
     }
 
-    .alert-warn {
-      color: var(--error);
-      font-weight: 600;
+    .cat-pill:hover {
+      border-color: var(--ink);
+    }
+
+    .cat-pill.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--on-primary);
     }
 
     /* =========================================================
-       Sections & Headings
+       Views & Editorial Section Headers
        ========================================================= */
-    .section {
-      padding: 44px 0;
-      border-bottom: 1px solid var(--hairline-soft);
-      scroll-margin-top: 104px;
+    .tab-view {
+      display: none;
+      padding-bottom: 64px;
     }
 
-    .section:last-of-type {
-      border-bottom: none;
+    .tab-view.active {
+      display: block;
+    }
+
+    .day-section {
+      padding-top: 28px;
+    }
+
+    .day-section.hidden {
+      display: none;
     }
 
     .section-head {
@@ -338,6 +422,8 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 8px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--hairline-soft);
       margin-bottom: 20px;
     }
 
@@ -347,387 +433,309 @@
       font-weight: 700;
       line-height: 1.35;
       color: var(--ink);
+      letter-spacing: -0.2px;
     }
 
-    .section-sub {
-      font-size: 14px;
-      color: var(--muted);
-    }
-
-    .sub-heading {
-      margin: 32px 0 16px;
-      font-size: 18px;
-      font-weight: 600;
-      letter-spacing: -0.18px;
-      color: var(--ink);
-      padding-top: 24px;
-      border-top: 1px solid var(--hairline-soft);
-    }
-
-    /* =========================================================
-       Day Filter Pills
-       ========================================================= */
-    .filter-row {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-      margin-bottom: 20px;
-      scrollbar-width: none;
-    }
-
-    .filter-row::-webkit-scrollbar {
-      display: none;
-    }
-
-    .filter-pill {
-      min-height: 40px;
-      padding: 0 18px;
-      border-radius: var(--rounded-full);
-      border: 1px solid var(--hairline);
-      background: var(--canvas);
-      color: var(--ink);
+    .section-subtotal {
       font-size: 14px;
       font-weight: 500;
-      white-space: nowrap;
-      cursor: pointer;
-      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
     }
 
-    .filter-pill:hover {
-      border-color: var(--ink);
-    }
-
-    .filter-pill.active {
-      background: var(--ink);
-      border-color: var(--ink);
-      color: var(--on-primary);
+    .section-subtotal strong {
+      color: var(--ink);
+      font-weight: 600;
     }
 
     /* =========================================================
-       Day Group & Itinerary Cards
+       Airbnb Property-Style Listing Cards (NO outer box border, NO resting shadow)
        ========================================================= */
-    .day-block {
-      margin-bottom: 28px;
+    .listing-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px 24px;
     }
 
-    .day-block.hidden {
+    .property-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--canvas);
+      transition: transform 0.15s ease;
+    }
+
+    .property-card.hidden {
       display: none;
     }
 
-    .day-banner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 12px 0;
-      margin-bottom: 12px;
-      border-bottom: 1px solid var(--hairline);
-    }
-
-    .day-banner-title {
-      margin: 0;
-      font-size: 18px;
-      font-weight: 600;
-      letter-spacing: -0.18px;
-      color: var(--ink);
-    }
-
-    .day-banner-count {
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    .card-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-    }
-
-    .card-grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-    }
-
-    /* Flat Baseline Card + Single Hover Shadow Tier */
-    .ab-card {
+    .property-photo-plate {
       position: relative;
-      background: var(--canvas);
-      border: 1px solid var(--hairline);
+      width: 100%;
+      height: 148px;
       border-radius: var(--rounded-md);
-      padding: 18px 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: box-shadow 0.2s ease;
+      overflow: hidden;
+      background: var(--surface-soft);
     }
 
-    .ab-card:hover {
-      box-shadow: var(--shadow-float);
+    .property-photo-plate svg.art-bg {
+      width: 100%;
+      height: 100%;
+      display: block;
     }
 
-    .card-top-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .card-badges {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    /* Floating White Pill Badge (Airbnb Guest Favorite style) */
-    .float-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
+    .guest-favorite-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
       background: var(--canvas);
       color: var(--ink);
       font-size: 11px;
       font-weight: 600;
       line-height: 1.18;
-      padding: 5px 10px;
+      padding: 6px 12px;
       border-radius: var(--rounded-full);
-      box-shadow: var(--shadow-float);
+      box-shadow: var(--shadow-airbnb);
     }
 
-    .soft-badge {
-      display: inline-flex;
-      align-items: center;
-      background: var(--surface-soft);
-      color: var(--body);
-      font-size: 11px;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: var(--rounded-full);
-    }
-
-    .warn-badge {
-      display: inline-flex;
-      align-items: center;
-      background: var(--surface-soft);
-      color: var(--error);
-      font-size: 11px;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: var(--rounded-full);
-      border: 1px solid var(--hairline);
-    }
-
-    /* Heart Save Button (36x36px circular, outline #222 -> filled #ff385c) */
-    .heart-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      border: 1px solid transparent;
+    .heart-target {
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      padding: 10px;
+      border: none;
       background: transparent;
-      color: var(--ink);
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      cursor: pointer;
-      flex-shrink: 0;
-      transition: background 0.15s ease;
     }
 
-    .heart-btn:hover {
-      background: var(--surface-soft);
+    .heart-circle {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--rounded-full);
+      background: rgba(255, 255, 255, 0.92);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-airbnb);
+      transition: transform 0.15s ease;
     }
 
-    .heart-btn svg {
-      width: 20px;
-      height: 20px;
-      fill: transparent;
-      stroke: var(--ink);
-      stroke-width: 2;
+    .heart-target:hover .heart-circle {
+      transform: scale(1.06);
+    }
+
+    .heart-circle svg {
+      width: 17px;
+      height: 17px;
+      fill: rgba(34, 34, 34, 0.45);
+      stroke: var(--canvas);
+      stroke-width: 1.8;
       transition: fill 0.15s ease, stroke 0.15s ease;
     }
 
-    .heart-btn.saved svg {
+    .heart-target.saved .heart-circle svg {
       fill: var(--primary);
       stroke: var(--primary);
     }
 
-    .card-time {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--muted);
-      margin-bottom: 4px;
+    /* Pure White Canvas Metadata Block Directly Below Photo Plate */
+    .property-meta {
+      padding: 12px 2px 4px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
     }
 
-    .card-title {
-      margin: 0 0 6px;
+    .meta-row-1 {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .property-title {
+      margin: 0;
       font-size: 16px;
       font-weight: 600;
-      line-height: 1.3;
+      line-height: 1.25;
       color: var(--ink);
     }
 
-    .card-cn {
+    .property-cn {
       font-size: 13px;
       font-weight: 400;
       color: var(--muted);
-      margin-left: 4px;
+      margin-top: 2px;
     }
 
-    .card-desc {
-      margin: 0 0 12px;
+    .ink-rating {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink);
+      white-space: nowrap;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .meta-time-cat {
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.43;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .meta-distances {
+      margin-top: 6px;
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    .meta-distances div + div {
+      margin-top: 2px;
+    }
+
+    .meta-tip {
+      margin: 8px 0 10px;
       font-size: 14px;
       line-height: 1.48;
       color: var(--body);
     }
 
-    .card-meta-line {
-      font-size: 13.5px;
-      color: var(--muted);
-      margin: 0 0 8px;
-    }
-
-    .card-meta-line strong {
-      color: var(--ink);
-      font-weight: 600;
-    }
-
-    /* Integrated 2-line Distance Box (#f7f7f7 soft surface, 8px radius) */
-    .dist-box {
-      background: var(--surface-soft);
-      border-radius: var(--rounded-sm);
-      padding: 10px 12px;
-      margin-bottom: 14px;
-      font-size: 13px;
-      line-height: 1.43;
-      color: var(--body);
-    }
-
-    .dist-line {
-      display: flex;
-      gap: 6px;
-    }
-
-    .dist-line + .dist-line {
-      margin-top: 4px;
-      padding-top: 4px;
-      border-top: 1px solid var(--hairline-soft);
-    }
-
-    .dist-tag {
-      font-weight: 600;
-      color: var(--ink);
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    /* Action Chips Row (8px gap, 40px+ touch targets) */
-    .action-row {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
+    .meta-price-line {
       margin-top: auto;
+      padding-top: 4px;
+      font-size: 14px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
     }
 
-    .btn-amap {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 40px;
-      padding: 0 14px;
-      border-radius: var(--rounded-sm);
-      background: var(--ink);
-      color: var(--on-primary);
-      font-size: 13px;
-      font-weight: 500;
-      border: 1px solid var(--ink);
-      cursor: pointer;
-    }
-
-    .btn-outline {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 40px;
-      padding: 0 14px;
-      border-radius: var(--rounded-sm);
-      background: var(--canvas);
+    .meta-price-strong {
+      font-size: 15px;
+      font-weight: 600;
       color: var(--ink);
-      font-size: 13px;
-      font-weight: 500;
-      border: 1px solid var(--hairline);
-      cursor: pointer;
-      transition: border-color 0.15s ease, background 0.15s ease;
     }
 
-    .btn-outline:hover {
-      border-color: var(--ink);
-      background: var(--surface-soft);
+    /* Action Buttons Row (48px Touch Targets, 8px Radius) */
+    .card-cta-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 8px;
+      margin-top: 12px;
     }
 
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+    .btn-primary-rausch {
       min-height: 48px;
-      padding: 0 24px;
+      padding: 0 14px;
       border-radius: var(--rounded-sm);
       background: var(--primary);
       color: var(--on-primary);
+      border: none;
       font-size: 15px;
       font-weight: 500;
-      border: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
       transition: background 0.15s ease;
     }
 
-    .btn-primary:active {
+    .btn-primary-rausch:active {
       background: var(--primary-active);
     }
 
-    .btn-tertiary {
-      background: transparent;
-      border: none;
+    .btn-secondary-ink {
+      min-height: 48px;
+      padding: 0 14px;
+      border-radius: var(--rounded-sm);
+      background: var(--canvas);
       color: var(--ink);
-      font-size: 14px;
-      font-weight: 600;
-      text-decoration: underline;
+      border: 1px solid var(--ink);
+      font-size: 15px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
-      padding: 8px 4px;
-      min-height: 40px;
+      transition: background 0.15s ease;
+    }
+
+    .btn-secondary-ink:hover {
+      background: var(--surface-soft);
+    }
+
+    .btn-copy-soft {
+      min-height: 48px;
+      padding: 0 14px;
+      border-radius: var(--rounded-sm);
+      background: var(--surface-soft);
+      color: var(--ink);
+      border: 1px solid var(--hairline);
+      font-size: 14px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: border-color 0.15s ease;
+    }
+
+    .btn-copy-soft:hover {
+      border-color: var(--ink);
+    }
+
+    .empty-banner {
+      display: none;
+      padding: 40px 20px;
+      text-align: center;
+      border-bottom: 1px solid var(--hairline-soft);
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .empty-banner.show {
+      display: block;
     }
 
     /* =========================================================
-       Budget Hero (Airbnb rating-display-card inspired) & Calculator
+       Tab 3: Budget & FX (Airbnb Listing Detail 2-Column + 64px Laurel Hero)
        ========================================================= */
-    .budget-hero {
-      text-align: center;
-      padding: 28px 16px 32px;
-      border: 1px solid var(--hairline);
-      border-radius: var(--rounded-md);
-      background: var(--canvas);
-      margin-bottom: 20px;
+    .detail-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.85fr) minmax(300px, 1fr);
+      gap: 48px;
+      padding-top: 32px;
+      align-items: start;
     }
 
-    .budget-hero-row {
+    .laurel-hero {
+      text-align: center;
+      padding: 20px 12px 32px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .laurel-number-row {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 16px;
-      margin-bottom: 8px;
     }
 
-    .laurel-svg {
-      width: 32px;
-      height: 48px;
+    .laurel-ornament {
+      width: 36px;
+      height: 58px;
       color: var(--ink);
       flex-shrink: 0;
     }
 
-    .rating-display {
-      font-size: 52px;
+    .rating-display-64 {
+      font-size: 56px;
       font-weight: 700;
       line-height: 1.1;
       letter-spacing: -1px;
@@ -735,92 +743,204 @@
       font-variant-numeric: tabular-nums;
     }
 
-    .budget-hero-tagline {
-      font-size: 16px;
+    .laurel-tagline {
+      margin-top: 8px;
+      font-size: 18px;
       font-weight: 600;
       color: var(--ink);
-      margin-bottom: 6px;
     }
 
-    .budget-substats {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 16px;
+    .laurel-subcopy {
+      margin-top: 4px;
       font-size: 14px;
       color: var(--muted);
     }
 
-    .budget-substats strong {
-      color: var(--ink);
-      font-weight: 600;
-    }
-
-    .budget-grid {
+    .ink-stat-columns {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--hairline-soft);
     }
 
-    .panel-card {
-      border: 1px solid var(--hairline);
-      border-radius: var(--rounded-md);
-      background: var(--canvas);
-      padding: 22px;
+    .ink-stat-item {
+      text-align: center;
     }
 
-    .panel-title {
-      margin: 0 0 16px;
+    .ink-stat-label {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .ink-stat-val {
       font-size: 16px;
       font-weight: 600;
       color: var(--ink);
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
     }
 
-    .control-group {
+    /* Airbnb Amenity-Row Breakdown */
+    .amenity-section {
+      padding: 28px 0;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .amenity-heading {
+      margin: 0 0 12px;
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .amenity-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 13px 0;
+    }
+
+    .amenity-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .amenity-left svg {
+      width: 24px;
+      height: 24px;
+      stroke: var(--ink);
+      fill: none;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    .amenity-name {
+      font-size: 16px;
+      font-weight: 400;
+      color: var(--ink);
+    }
+
+    .amenity-sub {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .amenity-amount {
+      text-align: right;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .amenity-cny {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .amenity-krw {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Sticky Right-Rail Reservation Card */
+    .reservation-card {
+      position: sticky;
+      top: 100px;
+      background: var(--canvas);
+      border: 1px solid var(--hairline);
+      border-radius: var(--rounded-md);
+      box-shadow: var(--shadow-airbnb);
+      padding: 24px;
+    }
+
+    .res-price-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
       margin-bottom: 16px;
     }
 
-    .control-label {
-      display: block;
-      font-size: 13px;
-      font-weight: 600;
+    .res-price-main {
+      font-size: 21px;
+      font-weight: 700;
       color: var(--ink);
-      margin-bottom: 8px;
+      font-variant-numeric: tabular-nums;
     }
 
-    .seg-toggle {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
+    .res-price-unit {
+      font-size: 14px;
+      color: var(--muted);
     }
 
-    .toggle-btn {
-      min-height: 48px;
-      padding: 0 12px;
+    .res-toggle-box {
+      border: 1px solid var(--border-strong);
       border-radius: var(--rounded-sm);
-      border: 1px solid var(--hairline);
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .res-toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      min-height: 52px;
+      cursor: pointer;
       background: var(--canvas);
-      color: var(--ink);
+    }
+
+    .res-toggle-row + .res-toggle-row {
+      border-top: 1px solid var(--hairline);
+    }
+
+    .res-toggle-label {
       font-size: 13.5px;
       font-weight: 500;
+      color: var(--ink);
+    }
+
+    .res-toggle-label small {
+      display: block;
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--muted);
+    }
+
+    .res-toggle-row input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--primary);
       cursor: pointer;
-      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      flex-shrink: 0;
     }
 
-    .toggle-btn.active {
-      background: var(--ink);
-      border-color: var(--ink);
-      color: var(--on-primary);
+    .ab-field {
+      margin-bottom: 14px;
     }
 
-    /* Airbnb Text Input (56px height, 8px radius, 2px ink focus, NO glow) */
-    .ab-input {
+    .ab-field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .ab-text-input {
       width: 100%;
-      height: 56px;
+      height: 52px;
       padding: 0 14px;
       border-radius: var(--rounded-sm);
-      border: 1px solid var(--border-strong);
+      border: 1px solid var(--hairline);
       background: var(--canvas);
       color: var(--ink);
       font-size: 16px;
@@ -828,181 +948,350 @@
       outline: none;
     }
 
-    .ab-input:focus {
+    .ab-text-input:focus {
       border: 2px solid var(--ink);
       padding: 0 13px;
     }
 
-    .preset-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin: 12px 0 16px;
+    .fx-divider {
+      height: 1px;
+      background: var(--hairline-soft);
+      margin: 18px 0;
     }
 
-    .preset-chip {
-      min-height: 36px;
-      padding: 0 14px;
+    .fx-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+      margin: 0 0 10px;
+    }
+
+    .fx-dual-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .fx-presets {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .fx-preset-btn {
+      min-height: 40px;
+      padding: 0 12px;
       border-radius: var(--rounded-full);
       border: 1px solid var(--hairline);
-      background: var(--surface-soft);
+      background: var(--canvas);
       color: var(--ink);
       font-size: 13px;
       font-weight: 500;
       cursor: pointer;
     }
 
-    .preset-chip:hover {
+    .fx-preset-btn:hover {
       border-color: var(--ink);
     }
 
-    .conv-result {
-      padding: 16px;
+    .fee-alert-line {
+      padding: 10px 12px;
       border-radius: var(--rounded-sm);
       background: var(--surface-soft);
-      margin-bottom: 12px;
-    }
-
-    .conv-krw {
-      font-size: 24px;
-      font-weight: 700;
-      color: var(--ink);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .conv-sub {
       font-size: 13px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .fee-warning {
-      display: none;
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--error);
+      font-weight: 500;
+      color: var(--ink);
       line-height: 1.45;
-      padding: 12px 14px;
-      border-radius: var(--rounded-sm);
-      border: 1px solid var(--hairline);
-      background: var(--canvas);
     }
 
-    .fee-warning.show {
-      display: block;
+    .fee-alert-line.warning {
+      color: var(--error);
+      background: #fff8f6;
+      border: 1px solid #f3d2ca;
     }
 
     /* =========================================================
-       Checklist (Airbnb amenity-row style)
+       Tab 4: Checklist (Clean Editorial Amenity Rows)
        ========================================================= */
-    .progress-bar-track {
+    .checklist-wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      padding-top: 28px;
+    }
+
+    .check-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .check-status-text {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .btn-tertiary-link {
+      background: transparent;
+      border: none;
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: underline;
+      cursor: pointer;
+      min-height: 44px;
+      padding: 0 6px;
+    }
+
+    .check-track {
       width: 100%;
       height: 6px;
       border-radius: var(--rounded-full);
       background: var(--surface-strong);
       overflow: hidden;
-      margin-bottom: 16px;
+      margin-bottom: 20px;
     }
 
-    .progress-bar-fill {
+    .check-fill {
       height: 100%;
       width: 0%;
-      background: var(--primary);
-      transition: width 0.2s ease;
+      background: var(--ink);
+      transition: width 0.2s ease, background 0.2s ease;
     }
 
-    .amenity-list {
+    .check-fill.done-all {
+      background: var(--primary);
+    }
+
+    .add-row-form {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .check-cat-block {
+      margin-bottom: 26px;
+    }
+
+    .check-cat-title {
+      margin: 0 0 8px;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .check-list-rows {
       border-top: 1px solid var(--hairline);
       border-bottom: 1px solid var(--hairline);
     }
 
-    .amenity-row {
+    .check-item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 52px;
+      padding: 12px 2px;
+    }
+
+    .check-item-row + .check-item-row {
+      border-top: 1px solid var(--hairline-soft);
+    }
+
+    .check-item-label {
       display: flex;
       align-items: center;
       gap: 14px;
-      min-height: 52px;
-      padding: 12px 4px;
-      border-bottom: 1px solid var(--hairline-soft);
+      flex: 1;
       cursor: pointer;
       font-size: 15px;
       color: var(--ink);
     }
 
-    .amenity-row:last-child {
-      border-bottom: none;
-    }
-
-    .amenity-row input[type="checkbox"] {
-      width: 22px;
-      height: 22px;
+    .check-item-label input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
       accent-color: var(--ink);
-      flex-shrink: 0;
       cursor: pointer;
+      flex-shrink: 0;
     }
 
-    .amenity-row.done span {
+    .check-item-row.checked .check-item-text {
       text-decoration: line-through;
       color: var(--muted);
     }
 
+    .check-del-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--rounded-full);
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .check-del-btn:hover {
+      background: var(--surface-strong);
+      color: var(--error);
+    }
+
     /* =========================================================
-       Footer, Floating Top Button & Copy Toast
+       Airbnb Light Footer (White Floor, 3 Columns + Legal Band)
        ========================================================= */
     .footer-light {
       background: var(--canvas);
       border-top: 1px solid var(--hairline);
-      padding: 36px 20px 64px;
-      text-align: center;
+      padding: 48px 0 36px;
+      margin-top: 32px;
+    }
+
+    .footer-cols {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--hairline-soft);
+    }
+
+    .footer-col-head {
+      margin: 0 0 12px;
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .footer-col-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    .footer-col-list span {
+      color: var(--muted);
+    }
+
+    .legal-band {
+      padding-top: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
       font-size: 13px;
       color: var(--muted);
     }
 
-    .scroll-top-btn {
+    /* =========================================================
+       Airbnb Modal (Scrim rgba(0,0,0,0.5) + 14px Card + Single Shadow)
+       ========================================================= */
+    .modal-scrim {
       position: fixed;
-      right: 20px;
-      bottom: calc(20px + env(safe-area-inset-bottom));
-      z-index: 45;
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      background: var(--canvas);
-      color: var(--ink);
-      border: 1px solid var(--hairline);
-      box-shadow: var(--shadow-float);
-      display: inline-flex;
+      inset: 0;
+      z-index: 80;
+      background: var(--scrim);
+      display: none;
       align-items: center;
       justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-scrim.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 520px;
+      max-height: 86vh;
+      overflow-y: auto;
+      background: var(--canvas);
+      border-radius: var(--rounded-md);
+      box-shadow: var(--shadow-airbnb);
+      padding: 24px;
+    }
+
+    .modal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--hairline-soft);
+      margin-bottom: 16px;
+    }
+
+    .modal-title {
+      margin: 0;
       font-size: 18px;
-      font-weight: 700;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .modal-close {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--rounded-full);
+      border: none;
+      background: var(--surface-strong);
+      color: var(--ink);
+      font-size: 18px;
       cursor: pointer;
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(8px);
-      transition: opacity 0.2s ease, transform 0.2s ease;
     }
 
-    .scroll-top-btn.visible {
-      opacity: 1;
-      pointer-events: auto;
-      transform: translateY(0);
+    .search-result-list {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
 
+    .search-hit {
+      padding: 12px;
+      border-radius: var(--rounded-sm);
+      border: 1px solid var(--hairline-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .search-hit-title {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .search-hit-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    /* Toast */
     .toast {
       position: fixed;
       left: 50%;
       bottom: calc(24px + env(safe-area-inset-bottom));
-      transform: translate(-50%, 14px);
+      transform: translate(-50%, 16px);
       background: var(--ink);
       color: var(--on-primary);
       padding: 10px 18px;
       border-radius: var(--rounded-full);
-      font-size: 13.5px;
+      font-size: 14px;
       font-weight: 500;
-      box-shadow: var(--shadow-float);
+      box-shadow: var(--shadow-airbnb);
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s ease, transform 0.2s ease;
-      z-index: 60;
+      z-index: 95;
       white-space: nowrap;
     }
 
@@ -1012,785 +1301,1144 @@
     }
 
     /* =========================================================
-       Responsive Breakpoints (< 744px Mobile)
+       Responsive Breakpoints (< 744px Mobile, 744–1128px Tablet, > 1128px Desktop)
        ========================================================= */
+    @media (max-width: 1128px) {
+      .detail-layout {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .reservation-card {
+        position: static;
+      }
+    }
+
     @media (max-width: 744px) {
-      .container, .top-nav-inner {
+      .container,
+      .container-detail {
         padding: 0 16px;
       }
 
-      .hero-h1 {
-        font-size: 24px;
+      .top-nav-inner {
+        padding: 0 16px;
+        grid-template-columns: 1fr auto;
+        min-height: 60px;
+        padding-top: 8px;
+      }
+
+      .product-tabs {
+        grid-column: 1 / -1;
+        order: 3;
+        justify-content: space-between;
+        gap: 8px;
+        border-top: 1px solid var(--hairline-soft);
+        margin: 6px -16px 0;
+        padding: 0 16px;
+        overflow-x: auto;
+      }
+
+      .product-tab {
+        flex-direction: row;
+        min-height: 48px;
+        padding: 0 6px;
+        gap: 6px;
+      }
+
+      .new-tag {
+        position: static;
+        margin-left: 2px;
       }
 
       .search-bar-pill {
-        padding: 6px 6px 6px 16px;
+        grid-template-columns: 1fr 1px 1fr auto;
+        padding: 6px 6px 6px 14px;
       }
 
-      .search-segments {
-        grid-template-columns: 1fr;
-        gap: 2px;
-      }
-
-      .search-segment {
-        border-right: none;
-        padding: 0;
-      }
-
-      .search-segment:nth-child(2),
-      .search-segment:nth-child(3) {
+      .pill-hide-mobile {
         display: none;
       }
 
-      .alert-strip,
-      .card-grid,
-      .card-grid-3,
-      .budget-grid {
+      .listing-grid {
         grid-template-columns: 1fr;
+        gap: 0;
       }
 
-      .rating-display {
-        font-size: 42px;
+      .property-card {
+        padding: 20px 0;
+        border-bottom: 1px solid var(--hairline-soft);
       }
 
-      .laurel-svg {
-        width: 24px;
-        height: 36px;
+      .property-card:first-child {
+        padding-top: 4px;
+      }
+
+      .rating-display-64 {
+        font-size: 44px;
+      }
+
+      .footer-cols {
+        grid-template-columns: 1fr;
       }
     }
   </style>
 </head>
 <body>
-  <!-- Offline Detection Banner -->
-  <div id="offline-banner" class="offline-banner" role="status">
-    오프라인 상태 · 저장된 일정 및 체크리스트 열람 가능
-  </div>
-
-  <!-- Sticky Top Navigation -->
+  <!-- Top Navigation (Pure Wordmark + 4 Airbnb Product Tabs + Saved Pill) -->
   <header class="top-nav">
     <div class="top-nav-inner">
-      <div class="nav-header-row">
-        <a href="#top" class="brand">
-          <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z"></path>
-            <circle cx="12" cy="11" r="2.2" fill="currentColor"></circle>
-          </svg>
-          <span>Qingdao '26</span>
-        </a>
-        <div class="nav-status" id="net-status">
-          <span class="status-dot"></span>
-          <span>12/31–1/3 · 3박 4일</span>
-        </div>
+      <div class="wordmark" id="brand-reset" role="button" tabindex="0">
+        <span class="wordmark-brand">Qingdao</span>
+        <span class="wordmark-year">2026–27</span>
       </div>
-      <nav class="nav-tabs" aria-label="대시보드 섹션">
-        <a href="#itinerary" class="nav-tab active" data-sec="itinerary">일정</a>
-        <a href="#dining" class="nav-tab" data-sec="dining">맛집 6선</a>
-        <a href="#cafes" class="nav-tab" data-sec="cafes">카페·바</a>
-        <a href="#budget" class="nav-tab" data-sec="budget">예산</a>
-        <a href="#checklist" class="nav-tab" data-sec="checklist">체크리스트</a>
+
+      <nav class="product-tabs" role="tablist" aria-label="여행 섹션">
+        <button type="button" class="product-tab active" data-tab="view-itinerary" role="tab" aria-selected="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="3"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+          <span>일정</span>
+        </button>
+
+        <button type="button" class="product-tab" data-tab="view-dining" role="tab" aria-selected="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8h1a4 4 0 0 1 0 8h-1"></path><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path><line x1="6" y1="1" x2="6" y2="4"></line><line x1="10" y1="1" x2="10" y2="4"></line><line x1="14" y1="1" x2="14" y2="4"></line></svg>
+          <span>맛집·카페</span>
+        </button>
+
+        <button type="button" class="product-tab" data-tab="view-budget" role="tab" aria-selected="false">
+          <span class="new-tag">LIVE</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9 8l3 4 3-4"></path><line x1="8" y1="12" x2="16" y2="12"></line><line x1="8" y1="15" x2="16" y2="15"></line><line x1="12" y1="12" x2="12" y2="18"></line></svg>
+          <span>예산·환율</span>
+        </button>
+
+        <button type="button" class="product-tab" data-tab="view-checklist" role="tab" aria-selected="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+          <span>체크리스트</span>
+        </button>
       </nav>
+
+      <div class="nav-utilities">
+        <span id="offline-indicator" class="offline-tag">오프라인</span>
+        <button type="button" id="saved-filter-btn" class="saved-pill-btn" aria-pressed="false">
+          <span class="saved-heart-icon">♥</span>
+          <span>저장됨</span>
+          <strong id="saved-count">0</strong>
+        </button>
+      </div>
     </div>
   </header>
 
-  <main id="top" class="container">
-    <!-- Hero & Airbnb Search Pill Summary Bar -->
-    <section class="hero">
-      <div class="search-bar-pill" role="region" aria-label="여행 요약 및 빠른 환율 계산기 이동">
-        <div class="search-segments">
-          <div class="search-segment">
-            <div class="seg-label">어디로</div>
-            <div class="seg-val">칭다오 스난구 · 12/31–1/3</div>
+  <!-- =========================================================
+       TAB 1: 일정 (Itinerary)
+       ========================================================= -->
+  <section id="view-itinerary" class="tab-view active" role="tabpanel">
+    <div class="container">
+      <!-- Signature Airbnb Pill Bar -->
+      <div class="pill-bar-wrapper">
+        <div class="search-bar-pill" role="region" aria-label="일정 필터 바">
+          <label class="pill-segment">
+            <span class="pill-seg-label">날짜</span>
+            <select id="pill-day-select" class="pill-seg-select" aria-label="날짜 선택">
+              <option value="all">전체 4일 (12/31–1/3)</option>
+              <option value="day1">12/31 (목) 도착·카운트다운</option>
+              <option value="day2">1/1 (금) 구시가지·생맥주</option>
+              <option value="day3">1/2 (토) 팔대관·완샹청</option>
+              <option value="day4">1/3 (일) 체크아웃·귀국</option>
+            </select>
+          </label>
+
+          <div class="pill-divider"></div>
+
+          <label class="pill-segment">
+            <span class="pill-seg-label">유형</span>
+            <select id="pill-cat-select" class="pill-seg-select" aria-label="일정 유형 선택">
+              <option value="all">전체</option>
+              <option value="관광·포토">관광·포토</option>
+              <option value="식사·주류">식사·주류</option>
+              <option value="카페·티">카페·티</option>
+            </select>
+          </label>
+
+          <div class="pill-divider pill-hide-mobile"></div>
+
+          <div class="pill-segment pill-hide-mobile" id="open-modal-from-base" role="button" tabindex="0">
+            <span class="pill-seg-label">거점</span>
+            <span class="pill-seg-static">스난구 · 홀리데이 인</span>
           </div>
-          <div class="search-segment">
-            <div class="seg-label">언제</div>
-            <div class="seg-val">12/31(목) – 1/3(일) · 3박 4일</div>
-          </div>
-          <div class="search-segment">
-            <div class="seg-label">숙소</div>
-            <div class="seg-val">홀리데이 인 칭다오 시티 센터</div>
-          </div>
-        </div>
-        <button type="button" class="search-orb" id="orb-converter" title="알리페이 200¥ 환산기로 바로 이동" aria-label="알리페이 환율 계산기로 이동">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="12" y1="1" x2="12" y2="23"></line>
-            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
-          </svg>
-        </button>
-      </div>
 
-      <h1 class="hero-h1">칭다오 3박 4일 (12/31–1/3) 여행 대시보드</h1>
-      <p class="hero-sub">성인 남성 기준 · 항공 SC4616(12/31 출발) / SC4613(1/3 귀국) · 거점: 홀리데이 인 칭다오 시티 센터</p>
-
-      <div class="alert-strip">
-        <div class="alert-item">
-          <span class="alert-dot"></span>
-          <span>현지 Wi-Fi 접속 시 구글맵 차단 → 길찾기·당일 영업(<strong>营业中</strong>) 확인은 <span class="alert-warn">고덕지도(Amap)</span> 필수</span>
-        </div>
-        <div class="alert-item">
-          <span class="alert-dot"></span>
-          <span>맥주박물관 휴관 대체 → 덩저우루 56호 직영 <strong>TSINGTAO 1903 바</strong> (<span class="alert-warn">69호 임시휴업 주의</span>)</span>
-        </div>
-        <div class="alert-item">
-          <span class="alert-dot"></span>
-          <span>겨울 조기 일몰(16:45~16:55) → 신호산 공원 <span class="alert-warn">15:40~16:00 이전 입장</span> 필수</span>
-        </div>
-        <div class="alert-item">
-          <span class="alert-dot"></span>
-          <span>알리페이 해외카드 <span class="alert-warn">건당 200¥ 초과 시 3% 수수료</span> 발생 (분할 결제 권장)</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================================
-         Section 1: 3박 4일 상세 일정
-         ========================================================= -->
-    <section id="itinerary" class="section">
-      <div class="section-head">
-        <h2 class="section-title">3박 4일 상세 일정</h2>
-        <span class="section-sub">직전 장소 · 숙소 기준 거리(대중교통·도보) 통합 표기</span>
-      </div>
-
-      <div class="filter-row" role="tablist" aria-label="날짜 필터">
-        <button type="button" class="filter-pill active" data-day-filter="all">전체 일정</button>
-        <button type="button" class="filter-pill" data-day-filter="day1">Day 1 (12/31 목)</button>
-        <button type="button" class="filter-pill" data-day-filter="day2">Day 2 (1/1 금)</button>
-        <button type="button" class="filter-pill" data-day-filter="day3">Day 3 (1/2 토)</button>
-        <button type="button" class="filter-pill" data-day-filter="day4">Day 4 (1/3 일)</button>
-      </div>
-
-      <div id="itinerary-container"></div>
-    </section>
-
-    <!-- =========================================================
-         Section 2: 클린 검증 맛집 6선
-         ========================================================= -->
-    <section id="dining" class="section">
-      <div class="section-head">
-        <h2 class="section-title">클린 검증 맛집 6선</h2>
-        <span class="section-sub">실내 위생·정찰제·실제 평점 교차 검증 완료</span>
-      </div>
-      <div id="dining-container" class="card-grid"></div>
-    </section>
-
-    <!-- =========================================================
-         Section 3: 클린 카페 · 티 4선 + 나이트라이프(선택)
-         ========================================================= -->
-    <section id="cafes" class="section">
-      <div class="section-head">
-        <h2 class="section-title">클린 카페 · 티 4선</h2>
-        <span class="section-sub">스타벅스는 중국 5,000호점 리저브 딱 1곳만 엄선</span>
-      </div>
-      <div id="cafes-container" class="card-grid"></div>
-
-      <h3 class="sub-heading">나이트라이프 · 라운지 바 (선택 코스)</h3>
-      <div id="nightlife-container" class="card-grid-3"></div>
-      <p class="card-meta-line" style="margin-top: 14px;">
-        <strong>방문 참고:</strong> 여권 실물 지참 필수 · 12/31 연말 특수(대기·테이블 최소주문 급등) 주의 → <strong>1/1~1/2 밤 방문 권장</strong> · 출발 전 고덕지도 <strong>营业中</strong> 확인 필수.
-      </p>
-    </section>
-
-    <!-- =========================================================
-         Section 4: 통합 예산 & 알리페이 200¥ 실시간 계산기
-         ========================================================= -->
-    <section id="budget" class="section">
-      <div class="section-head">
-        <h2 class="section-title">통합 예산 &amp; 알리페이 200¥ 계산기</h2>
-        <span class="section-sub">국내 사전 결제 + 현지 지출 실시간 연동</span>
-      </div>
-
-      <!-- Airbnb rating-display-card inspired Budget Hero -->
-      <div class="budget-hero">
-        <div class="budget-hero-row">
-          <svg class="laurel-svg" viewBox="0 0 32 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-            <path d="M22 6C12 12 8 22 10 34c1 4 4 7 8 9"></path>
-            <path d="M16 12c-3 0-5 2-6 4M12 20c-3 0-5 2-6 4M11 28c-3 1-4 3-5 5M14 36c-2 2-3 4-3 6"></path>
-          </svg>
-          <div class="rating-display" id="hero-total-krw">1,009,800원</div>
-          <svg class="laurel-svg" viewBox="0 0 32 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" style="transform: scaleX(-1);">
-            <path d="M22 6C12 12 8 22 10 34c1 4 4 7 8 9"></path>
-            <path d="M16 12c-3 0-5 2-6 4M12 20c-3 0-5 2-6 4M11 28c-3 1-4 3-5 5M14 36c-2 2-3 4-3 6"></path>
-          </svg>
-        </div>
-        <div class="budget-hero-tagline">3박 4일 성인 남성 1인 총 예상 경비</div>
-        <div class="budget-substats">
-          <span>국내 사전 결제 <strong>690,000원</strong> (항공·숙소·eSIM·보험)</span>
-          <span>·</span>
-          <span>현지 지출 <strong id="hero-local-cny">1,640¥</strong> (<span id="hero-local-krw">319,800원</span>)</span>
+          <button type="button" id="open-search-orb" class="search-orb" aria-label="장소 검색 및 빠른 환율 계산">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.2" y2="16.2"></line></svg>
+          </button>
         </div>
       </div>
 
-      <div class="budget-grid">
-        <!-- Budget Options -->
-        <div class="panel-card">
-          <h3 class="panel-title">현지 지출 옵션 조절</h3>
-
-          <div class="control-group">
-            <span class="control-label">식사 · 카페 스타일</span>
-            <div class="seg-toggle">
-              <button type="button" class="toggle-btn active" data-opt="food" data-val="1100">기본 (1,100¥)</button>
-              <button type="button" class="toggle-btn" data-opt="food" data-val="1300">넉넉하게 (1,300¥)</button>
-            </div>
-          </div>
-
-          <div class="control-group">
-            <span class="control-label">공항 왕복 · 현지 교통</span>
-            <div class="seg-toggle">
-              <button type="button" class="toggle-btn active" data-opt="transit" data-val="420">지하철 중심 (420¥)</button>
-              <button type="button" class="toggle-btn" data-opt="transit" data-val="620">디디 택시 중심 (620¥)</button>
-            </div>
-          </div>
-
-          <div class="control-group">
-            <span class="control-label">운상해천 전망대 (선택)</span>
-            <div class="seg-toggle">
-              <button type="button" class="toggle-btn active" data-opt="sky" data-val="0">미포함 (+0¥)</button>
-              <button type="button" class="toggle-btn" data-opt="sky" data-val="120">포함 (+120¥)</button>
-            </div>
-          </div>
-
-          <div class="control-group" style="margin-bottom: 0;">
-            <label for="rate-input" class="control-label">적용 환율 (1¥ 당 원화 · 예비비 120¥ 기본 포함)</label>
-            <input id="rate-input" class="ab-input" type="number" min="140" max="260" step="1" value="195" />
-          </div>
-        </div>
-
-        <!-- Quick Alipay 200¥ Converter -->
-        <div class="panel-card" id="quick-converter" style="scroll-margin-top: 112px;">
-          <h3 class="panel-title">알리페이 200¥ 수수료 실시간 환산기</h3>
-
-          <div class="control-group">
-            <label for="cny-input" class="control-label">결제 예정 금액 (위안화 ¥)</label>
-            <input id="cny-input" class="ab-input" type="number" min="0" step="10" value="180" placeholder="위안화 입력" />
-          </div>
-
-          <div class="preset-row">
-            <button type="button" class="preset-chip" data-preset="50">50¥</button>
-            <button type="button" class="preset-chip" data-preset="120">120¥</button>
-            <button type="button" class="preset-chip" data-preset="199">199¥</button>
-            <button type="button" class="preset-chip" data-preset="250">250¥</button>
-          </div>
-
-          <div class="conv-result">
-            <div class="conv-krw" id="conv-krw-out">35,100원</div>
-            <div class="conv-sub" id="conv-sub-out">적용 환율 1¥ = 195원 기준</div>
-          </div>
-
-          <div id="fee-warning" class="fee-warning"></div>
-        </div>
+      <!-- Category Pill Strip -->
+      <div class="category-strip" role="tablist" aria-label="일차 빠른 이동">
+        <button type="button" class="cat-pill active" data-day-pill="all">전체 일정</button>
+        <button type="button" class="cat-pill" data-day-pill="day1">Day 1 · 12/31 (목)</button>
+        <button type="button" class="cat-pill" data-day-pill="day2">Day 2 · 1/1 (금)</button>
+        <button type="button" class="cat-pill" data-day-pill="day3">Day 3 · 1/2 (토)</button>
+        <button type="button" class="cat-pill" data-day-pill="day4">Day 4 · 1/3 (일)</button>
       </div>
-    </section>
 
-    <!-- =========================================================
-         Section 5: 출발 전 & 현지 실전 체크리스트
-         ========================================================= -->
-    <section id="checklist" class="section">
-      <div class="section-head">
+      <div id="itinerary-empty" class="empty-banner">
+        조건에 맞는 일정이 없습니다. 필터를 변경하거나 하트(♡)를 눌러 관심 일정을 저장해 보세요.
+      </div>
+
+      <div id="itinerary-mount"></div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       TAB 2: 맛집·카페 (Dining, Cafes & Bars)
+       ========================================================= -->
+  <section id="view-dining" class="tab-view" role="tabpanel">
+    <div class="container">
+      <div class="category-strip" style="padding-top: 22px;" role="tablist" aria-label="맛집·카페 카테고리">
+        <button type="button" class="cat-pill active" data-dining-pill="all">전체 (13)</button>
+        <button type="button" class="cat-pill" data-dining-pill="food">추천 맛집 (6)</button>
+        <button type="button" class="cat-pill" data-dining-pill="cafe">카페·티 (4)</button>
+        <button type="button" class="cat-pill" data-dining-pill="night">나이트라이프 (3)</button>
+      </div>
+
+      <div id="dining-empty" class="empty-banner">
+        저장된 맛집·카페가 없습니다. 카드 우측 상단 하트를 눌러 저장해 보세요.
+      </div>
+
+      <div id="dining-mount"></div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       TAB 3: 예산·환율 (Airbnb Listing Detail 2-Column + Laurel Hero)
+       ========================================================= -->
+  <section id="view-budget" class="tab-view" role="tabpanel">
+    <div class="container-detail">
+      <div class="detail-layout">
+        <!-- Left Column: 64px Laurel Hero + Amenity-Row Cost Breakdown -->
         <div>
-          <h2 class="section-title">출발 전 &amp; 현지 실전 체크리스트</h2>
-          <span class="section-sub" id="check-progress-text">0 / 8 완료</span>
+          <div class="laurel-hero">
+            <div class="laurel-number-row">
+              <svg class="laurel-ornament" viewBox="0 0 36 58" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                <path d="M26 6C13 14 9 27 12 42c1.5 6 5 10 10 13"></path>
+                <path d="M19 14c-4 0-6 2.5-7 5M14 24c-4 0-6 2.5-7 5M13 34c-4 1-5.5 3.5-6.5 6M17 44c-3 2.5-4 5-4 7.5"></path>
+              </svg>
+              <div class="rating-display-64" id="hero-grand-total">999,075원</div>
+              <svg class="laurel-ornament" viewBox="0 0 36 58" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" style="transform: scaleX(-1);">
+                <path d="M26 6C13 14 9 27 12 42c1.5 6 5 10 10 13"></path>
+                <path d="M19 14c-4 0-6 2.5-7 5M14 24c-4 0-6 2.5-7 5M13 34c-4 1-5.5 3.5-6.5 6M17 44c-3 2.5-4 5-4 7.5"></path>
+              </svg>
+            </div>
+            <div class="laurel-tagline">예상 총 경비 · 성인 1인 3박 4일</div>
+            <div class="laurel-subcopy">기준 환율 1¥ = <span id="hero-rate-disp">195</span>원 반영 · 실시간 연동</div>
+
+            <div class="ink-stat-columns">
+              <div class="ink-stat-item">
+                <div class="ink-stat-label">현지 지출</div>
+                <div class="ink-stat-val" id="stat-local-cny">1,585¥</div>
+              </div>
+              <div class="ink-stat-item">
+                <div class="ink-stat-label">국내 사전</div>
+                <div class="ink-stat-val">690,000원</div>
+              </div>
+              <div class="ink-stat-item">
+                <div class="ink-stat-label">1일 평균</div>
+                <div class="ink-stat-val" id="stat-daily-avg">249,769원</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="amenity-section">
+            <h2 class="amenity-heading">경비 상세 구성</h2>
+            <div id="amenity-breakdown-list"></div>
+          </div>
         </div>
-        <button type="button" id="reset-check-btn" class="btn-tertiary">초기화</button>
+
+        <!-- Right Column: Sticky Airbnb Reservation Card -->
+        <aside class="reservation-card" aria-label="예산 및 환율 설정 카드">
+          <div class="res-price-head">
+            <div>
+              <span class="res-price-main" id="card-local-krw">309,075원</span>
+              <span class="res-price-unit"> / 현지 지출</span>
+            </div>
+            <span class="ink-rating" id="card-local-cny-badge">1,585¥</span>
+          </div>
+
+          <div class="res-toggle-box">
+            <label class="res-toggle-row">
+              <span class="res-toggle-label">
+                운상해천 81층 전망대 추가
+                <small>소청도 대신 실내 전망대 선택 시 (+60¥)</small>
+              </span>
+              <input type="checkbox" id="toggle-sky" />
+            </label>
+            <label class="res-toggle-row">
+              <span class="res-toggle-label">
+                공항 왕복 디디 택시 이용
+                <small>공항철도 대신 전 구간 디디 이용 시 (+204¥)</small>
+              </span>
+              <input type="checkbox" id="toggle-didi" />
+            </label>
+          </div>
+
+          <div class="ab-field">
+            <label for="input-fx-rate" class="ab-field-label">적용 환율 (1¥ = KRW)</label>
+            <input id="input-fx-rate" class="ab-text-input" type="number" min="140" max="260" step="1" value="195" />
+          </div>
+
+          <div class="fx-divider"></div>
+
+          <h3 class="fx-title">알리페이 200¥ 수수료 실시간 판독기</h3>
+          <div class="fx-dual-grid">
+            <div>
+              <label for="fx-cny-box" class="ab-field-label">결제 금액 (¥)</label>
+              <input id="fx-cny-box" class="ab-text-input" type="number" min="0" step="5" value="190" />
+            </div>
+            <div>
+              <label for="fx-krw-box" class="ab-field-label">원화 환산 (원)</label>
+              <input id="fx-krw-box" class="ab-text-input" type="number" min="0" step="1000" value="37050" />
+            </div>
+          </div>
+
+          <div class="fx-presets">
+            <button type="button" class="fx-preset-btn" data-fx-preset="60">60¥</button>
+            <button type="button" class="fx-preset-btn" data-fx-preset="135">135¥</button>
+            <button type="button" class="fx-preset-btn" data-fx-preset="190">190¥</button>
+            <button type="button" class="fx-preset-btn" data-fx-preset="250">250¥</button>
+          </div>
+
+          <div id="fee-verdict-box" class="fee-alert-line">
+            200¥ 이하 · 카드 수수료 0% (약 37,050원)
+          </div>
+        </aside>
       </div>
+    </div>
+  </section>
 
-      <div class="progress-bar-track">
-        <div class="progress-bar-fill" id="check-progress-bar"></div>
+  <!-- =========================================================
+       TAB 4: 체크리스트 (Checklist)
+       ========================================================= -->
+  <section id="view-checklist" class="tab-view" role="tabpanel">
+    <div class="container">
+      <div class="checklist-wrap">
+        <div class="check-header-bar">
+          <span class="check-status-text" id="check-summary-label">0 / 8 완료 (0%)</span>
+          <button type="button" id="check-reset-btn" class="btn-tertiary-link">초기화</button>
+        </div>
+
+        <div class="check-track">
+          <div class="check-fill" id="check-progress-fill"></div>
+        </div>
+
+        <form id="check-add-form" class="add-row-form">
+          <input id="check-new-input" class="ab-text-input" type="text" placeholder="준비물 또는 확인 사항 추가..." aria-label="새 체크리스트 항목" />
+          <button type="submit" class="btn-primary-rausch" style="padding: 0 22px; flex-shrink: 0;">추가</button>
+        </form>
+
+        <div id="checklist-mount"></div>
       </div>
+    </div>
+  </section>
 
-      <div id="checklist-container" class="amenity-list"></div>
-    </section>
-  </main>
-
-  <!-- Footer (Airbnb light canvas) -->
+  <!-- =========================================================
+       Airbnb Light Footer (White Surface, 3 Columns + Legal Band)
+       ========================================================= -->
   <footer class="footer-light">
-    Qingdao 3N4D Personal Travel Dashboard · 2026.12.31–2027.01.03 · 오프라인 지원 단일 HTML
+    <div class="container">
+      <div class="footer-cols">
+        <div>
+          <h3 class="footer-col-head">항공 · 숙소</h3>
+          <ul class="footer-col-list">
+            <li>출국편 SC4616 <span>· 12/31 (목) 도착</span></li>
+            <li>귀국편 SC4613 <span>· 1/3 (일) 출발</span></li>
+            <li>홀리데이 인 칭다오 시티 센터 <span>· 스난구 샹강중루 76호</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-col-head">결제 · 수수료 팁</h3>
+          <ul class="footer-col-list">
+            <li>알리페이·위챗페이 <span>· 건당 200¥ 이하 수수료 0%</span></li>
+            <li>200¥ 초과 시 3% 부과 <span>· 테이블별 분할 결제 활용</span></li>
+            <li>디디(DiDi) 호출 <span>· 알리페이 내 미니프로그램 연동</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-col-head">현지 지도 · 긴급연락처</h3>
+          <ul class="footer-col-list">
+            <li>구글맵 · 고덕지도(Amap) <span>· 당일 营业中 여부 확인</span></li>
+            <li>주칭다오 대한민국 총영사관 <span>· +86-532-8897-6001</span></li>
+            <li>영사콜센터 24시간 <span>· +82-2-3210-0404</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="legal-band">
+        <span>Qingdao 2026–27 · 12/31–1/3 Personal Travel Guide</span>
+        <span>KRW (₩) · CNY (¥) · Asia/Shanghai (CST)</span>
+      </div>
+    </div>
   </footer>
 
-  <!-- Floating Scroll-Top Button & Copy Toast -->
-  <button type="button" id="scroll-top-btn" class="scroll-top-btn" aria-label="맨 위로 이동">↑</button>
+  <!-- =========================================================
+       Airbnb Search & Quick FX Modal
+       ========================================================= -->
+  <div id="search-modal" class="modal-scrim" role="dialog" aria-modal="true" aria-labelledby="modal-heading">
+    <div class="modal-dialog">
+      <div class="modal-top">
+        <h3 class="modal-title" id="modal-heading">장소 검색 · 빠른 환율 계산</h3>
+        <button type="button" id="close-search-modal" class="modal-close" aria-label="닫기">×</button>
+      </div>
+
+      <div class="ab-field">
+        <label for="modal-keyword-input" class="ab-field-label">일정 · 맛집 · 카페 키워드 검색</label>
+        <input id="modal-keyword-input" class="ab-text-input" type="search" placeholder="예: 카이하이, 신호산, 스타벅스, 딤섬..." />
+      </div>
+
+      <div id="modal-search-hits" class="search-result-list"></div>
+
+      <div class="fx-divider"></div>
+
+      <div class="fx-dual-grid" style="margin-bottom: 0;">
+        <div>
+          <label for="modal-cny" class="ab-field-label">빠른 위안화 (¥)</label>
+          <input id="modal-cny" class="ab-text-input" type="number" min="0" step="10" value="100" />
+        </div>
+        <div>
+          <label for="modal-krw" class="ab-field-label">원화 환산 (원)</label>
+          <input id="modal-krw" class="ab-text-input" type="number" min="0" step="1000" value="19500" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script>
     /* =========================================================
-       1. Verified Qingdao 3N4D Data
+       1. Bespoke Minimalist Editorial SVG Illustrations (Per Category)
+       ========================================================= */
+    function getCategoryIllustration(artType) {
+      const svgs = {
+        coastal: `
+          <svg class="art-bg" viewBox="0 0 600 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="g-coast" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#f5efe9"/>
+                <stop offset="100%" stop-color="#e3ebf2"/>
+              </linearGradient>
+            </defs>
+            <rect width="600" height="220" fill="url(#g-coast)"/>
+            <circle cx="460" cy="68" r="34" fill="#ff385c" opacity="0.14"/>
+            <circle cx="460" cy="68" r="18" fill="#ff385c" opacity="0.24"/>
+            <path d="M0 148 Q150 132 300 148 T600 144 L600 220 L0 220 Z" fill="#d3e0ea"/>
+            <path d="M0 168 Q160 156 320 170 T600 166 L600 220 L0 220 Z" fill="#bfd1df"/>
+            <path d="M120 148 L120 112 L134 112 L134 148" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+            <polygon points="116,112 127,98 138,112" fill="#ff385c"/>
+            <path d="M134 128 L270 128" stroke="#222222" stroke-width="1.5"/>
+            <path d="M155 128 L155 148 M185 128 L185 148 M215 128 L215 148 M245 128 L245 148" stroke="#222222" stroke-width="1.2"/>
+            <path d="M360 66 Q368 58 376 66 Q384 58 392 66" fill="none" stroke="#222222" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M398 52 Q404 46 410 52 Q416 46 422 52" fill="none" stroke="#222222" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>`,
+        architecture: `
+          <svg class="art-bg" viewBox="0 0 600 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="g-arch" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#f7f2ec"/>
+                <stop offset="100%" stop-color="#ede3d8"/>
+              </linearGradient>
+            </defs>
+            <rect width="600" height="220" fill="url(#g-arch)"/>
+            <path d="M0 175 Q180 145 360 170 T600 162 L600 220 L0 220 Z" fill="#dfd2c3"/>
+            <rect x="220" y="96" width="160" height="82" rx="4" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+            <rect x="236" y="64" width="28" height="114" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+            <rect x="336" y="64" width="28" height="114" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+            <polygon points="233,64 250,32 267,64" fill="#ff385c" opacity="0.85"/>
+            <polygon points="333,64 350,32 367,64" fill="#ff385c" opacity="0.85"/>
+            <circle cx="300" cy="122" r="14" fill="#f7f2ec" stroke="#222222" stroke-width="1.5"/>
+            <path d="M286 178 L286 150 A14 14 0 0 1 314 150 L314 178" fill="#ede3d8" stroke="#222222" stroke-width="1.5"/>
+          </svg>`,
+        dining: `
+          <svg class="art-bg" viewBox="0 0 600 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="g-dine" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#fbf3ea"/>
+                <stop offset="100%" stop-color="#f3e3d3"/>
+              </linearGradient>
+            </defs>
+            <rect width="600" height="220" fill="url(#g-dine)"/>
+            <ellipse cx="300" cy="176" rx="190" ry="20" fill="#e4d0bc"/>
+            <path d="M180 124 Q180 168 250 168 Q320 168 320 124 Z" fill="#ffffff" stroke="#222222" stroke-width="1.6"/>
+            <ellipse cx="250" cy="124" rx="70" ry="12" fill="#f7e7d4" stroke="#222222" stroke-width="1.6"/>
+            <path d="M225 104 Q220 90 228 78 M252 100 Q247 86 255 74 M278 104 Q273 90 281 78" fill="none" stroke="#ff385c" stroke-width="1.8" stroke-linecap="round"/>
+            <rect x="364" y="96" width="44" height="68" rx="6" fill="#f6c667" opacity="0.7" stroke="#222222" stroke-width="1.6"/>
+            <rect x="364" y="96" width="44" height="14" rx="4" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+            <path d="M408 112 L422 112 A6 6 0 0 1 428 118 L428 140 A6 6 0 0 1 422 146 L408 146" fill="none" stroke="#222222" stroke-width="1.6"/>
+          </svg>`,
+        cafe: `
+          <svg class="art-bg" viewBox="0 0 600 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="g-cafe" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#f6f3ef"/>
+                <stop offset="100%" stop-color="#e8e0d6"/>
+              </linearGradient>
+            </defs>
+            <rect width="600" height="220" fill="url(#g-cafe)"/>
+            <ellipse cx="300" cy="172" rx="140" ry="16" fill="#d9cfc3"/>
+            <path d="M244 102 L344 102 L334 156 A18 18 0 0 1 316 170 L272 170 A18 18 0 0 1 254 156 Z" fill="#ffffff" stroke="#222222" stroke-width="1.6"/>
+            <path d="M344 114 L362 114 A12 12 0 0 1 374 126 L374 134 A12 12 0 0 1 362 146 L340 146" fill="none" stroke="#222222" stroke-width="1.6"/>
+            <ellipse cx="294" cy="102" rx="50" ry="9" fill="#c79b72" stroke="#222222" stroke-width="1.5"/>
+            <path d="M282 82 Q278 68 286 56 M306 82 Q302 68 310 56" fill="none" stroke="#222222" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>`,
+        night: `
+          <svg class="art-bg" viewBox="0 0 600 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="g-night" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#222222"/>
+                <stop offset="100%" stop-color="#363945"/>
+              </linearGradient>
+            </defs>
+            <rect width="600" height="220" fill="url(#g-night)"/>
+            <circle cx="470" cy="56" r="22" fill="#ffffff" opacity="0.14"/>
+            <circle cx="140" cy="48" r="2.5" fill="#ffffff" opacity="0.6"/>
+            <circle cx="220" cy="36" r="2" fill="#ffffff" opacity="0.5"/>
+            <circle cx="350" cy="44" r="2.5" fill="#ff385c"/>
+            <rect x="140" y="92" width="46" height="128" rx="3" fill="#2d303b" stroke="#ffffff" stroke-opacity="0.25"/>
+            <rect x="200" y="64" width="58" height="156" rx="3" fill="#2d303b" stroke="#ffffff" stroke-opacity="0.25"/>
+            <rect x="272" y="106" width="52" height="114" rx="3" fill="#2d303b" stroke="#ffffff" stroke-opacity="0.25"/>
+            <path d="M368 175 L392 104 L416 175 Z" fill="#ff385c"/>
+            <line x1="362" y1="175" x2="422" y2="175" stroke="#ffffff" stroke-width="2"/>
+          </svg>`,
+        transit: `
+          <svg class="art-bg" viewBox="0 0 600 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="600" height="220" fill="#f4f6f8"/>
+            <path d="M60 156 L540 156" stroke="#222222" stroke-width="1.6" stroke-dasharray="6 6"/>
+            <path d="M150 112 L370 112 L420 138 L150 138 Z" fill="#ffffff" stroke="#222222" stroke-width="1.6"/>
+            <path d="M235 112 L275 74 L295 74 L270 112" fill="#ff385c"/>
+            <circle cx="195" cy="125" r="4" fill="#222222"/>
+            <circle cx="225" cy="125" r="4" fill="#222222"/>
+            <circle cx="255" cy="125" r="4" fill="#222222"/>
+            <circle cx="285" cy="125" r="4" fill="#222222"/>
+          </svg>`
+      };
+      return svgs[artType] || svgs.coastal;
+    }
+
+    /* =========================================================
+       2. Complete Verified Data (12/31/2026 – 1/3/2027)
        ========================================================= */
     const ITINERARY_DATA = [
       {
         dayId: "day1",
-        title: "Day 1 (12/31 목) — 도착 · 연말 카운트다운 · 심야 식사",
+        heading: "Day 1 — 12/31 (목) 도착 & 연말 카운트다운",
+        mealSubtotal: 235,
+        ticketSubtotal: 0,
         items: [
           {
-            id: "d1-1",
-            time: "16:00~18:00",
-            name: "자오둥 공항 → 홀리데이 인 칭다오 시티 센터 체크인",
-            cn: "青岛中心假日酒店",
-            badge: "예약 완료",
-            badgeType: "soft",
-            desc: "스난구 샹강중루 중심 거점 숙소 체크인. 겨울 해풍에 대비해 목도리·장갑·핫팩 등 방한 장비를 챙겨 나섭니다.",
-            distPrev: "공항철도 8→3호선 약 75분 / 디디 택시 약 55분",
-            distHotel: "거점 숙소 (스난구 샹강중루 중심)",
-            amap: "青岛中心假日酒店",
-            gmap: "Holiday Inn Qingdao City Center"
+            id: "it-1-1",
+            art: "transit",
+            badge: "필수 동선",
+            rating: "4.85",
+            title: "칭다오 자오둥 국제공항 & 시내 체크인",
+            cn: "青岛胶东国际机场",
+            timeCat: "14:30–16:30 · 이동·체크인",
+            distPrev: "[직전→여기] 공항 → 스난구 약 52km (지하철 75분 / 디디 55분)",
+            distHotel: "[숙소 기준] 홀리데이 인 시티 센터 체크인 (0km)",
+            tip: "알리페이 칭다오 지하철 QR 활성화, 체크인 후 방한 외투 보강.",
+            priceMain: "입장료 무료 (0¥)",
+            priceSub: " · 공항철도 8¥ / 디디 ~110¥",
+            gmap: "Qingdao Jiaodong International Airport",
+            amap: "青岛胶东国际机场"
           },
           {
-            id: "d1-2",
-            time: "20:30~00:15",
-            name: "5·4 광장 & 올림픽 요트경기장 카운트다운",
-            cn: "五四广场",
-            badge: "★ 포토 최상",
-            badgeType: "float",
-            subBadge: "예약 불필요",
-            desc: "붉은 조형물 '5월의 바람'과 고층 빌딩 야경 조명쇼, 연말 카운트다운. 촬영 팁: 점등 후 해안 산책로 와이드 야경 추천, 강한 해풍 대비 방한 필수.",
-            distPrev: "도보 12~15분(약 1,400보) / 택시 5분",
-            distHotel: "약 1.1km · 도보 14분(1,400보) / 택시 5분",
-            amap: "五四广场",
-            gmap: "五四广场 Qingdao"
+            id: "it-1-2",
+            art: "night",
+            badge: "포토 최상",
+            rating: "4.94",
+            title: "5·4 광장 & 올림픽 요트경기장 연말 야경",
+            cn: "五四广场 奥林匹克帆船中心",
+            timeCat: "18:30–20:30 · 관광·포토",
+            distPrev: "[직전→여기] 숙소에서 도보 약 1.2km (15분)",
+            distHotel: "[숙소 기준] 도보 15분 · 택시 5분",
+            tip: "'5월의 바람' 조형물과 해안 빌딩 조명 쇼. 바닷바람 대비 목도리·장갑 필수.",
+            priceMain: "입장료 무료 (0¥)",
+            priceSub: "",
+            gmap: "May Fourth Square Qingdao",
+            amap: "五四广场"
           },
           {
-            id: "d1-3",
-            time: "00:30~02:00",
-            name: "하이디라오 스난구 파리스프링점 심야 훠궈",
-            cn: "海底捞 巴黎春天百货",
-            badge: "새벽 영업 재확인",
-            badgeType: "warn",
-            subBadge: "현장 대기",
-            desc: "12/31 자정 직후 난방·위생이 가장 안정적인 심야 식사 대안(토마토탕·삼선탕). 출발 전 고덕지도 영업 마감 시간 및 최근 리뷰 확인 필수.",
-            distPrev: "택시 7분 / 도보 18분(약 2,100보)",
-            distHotel: "약 1.3km · 택시 6분 / 도보 16분(1,900보)",
-            amap: "海底捞 巴黎春天百货",
-            gmap: "海底捞 巴黎春天百货 Qingdao"
+            id: "it-1-3",
+            art: "architecture",
+            badge: "쾌적한 실내",
+            rating: "4.90",
+            title: "완샹청 (The MixC) 실내 산책 & 카운트다운 대기",
+            cn: "青岛万象城",
+            timeCat: "20:30–23:30 · 관광·포토",
+            distPrev: "[직전→여기] 5·4 광장에서 도보 약 900m (12분)",
+            distHotel: "[숙소 기준] 도보 8분 (650m)",
+            tip: "자정 직전까지 추위를 피하는 대형 복합몰. 23:30경 야외 광장으로 이동해 연말 카운트다운 감상.",
+            priceMain: "입장료 무료 (0¥)",
+            priceSub: " · 간식/음료 선택 ~45¥",
+            gmap: "The MixC Qingdao",
+            amap: "青岛万象城"
+          },
+          {
+            id: "it-1-4",
+            art: "dining",
+            badge: "심야 영업",
+            rating: "4.82",
+            title: "하이디라오 스난구 심야 훠궈",
+            cn: "海底捞火锅 巴黎春天店",
+            timeCat: "00:15–01:45 · 식사·주류",
+            distPrev: "[직전→여기] 완샹청에서 택시 약 2.4km (8분)",
+            distHotel: "[숙소 기준] 택시 약 2.1km (7분)",
+            tip: "자정 이후 새벽까지 쾌적한 난방·위생이 유지되는 심야 식사처. 200¥ 이하 주문 시 카드 수수료 면제.",
+            cny: 190,
+            priceSub: " (토마토·삼선 반반탕 + 소고기·새우완자 + 칭다오 맥주)",
+            gmap: "Haidilao Hot Pot Paris Spring Qingdao",
+            amap: "海底捞火锅 巴黎春天店"
           }
         ]
       },
       {
         dayId: "day2",
-        title: "Day 2 (1/1 금) — 구시가지 건축 · 신호산 일몰 · 원장 생맥주",
+        heading: "Day 2 — 1/1 (금) 구시가지 건축 투어 & 원장 생맥주",
+        mealSubtotal: 435,
+        ticketSubtotal: 25,
         items: [
           {
-            id: "d2-1",
-            time: "10:00~11:10",
-            name: "잔교",
-            cn: "栈桥",
-            badge: "★ 포토 최상",
-            badgeType: "float",
-            subBadge: "예약 불필요",
-            desc: "칭다오 상징 랜드마크. 바다로 뻗은 부두 끝 회란각 정자와 겨울철 갈매기 군무. 촬영 팁: 해풍 강함, 카메라 배터리 보온 주의.",
-            distPrev: "지하철 3호선 약 25분 / 택시 20분",
-            distHotel: "약 6.8km · 지하철 3호선 25분 / 도보 90분(비추천)",
-            amap: "栈桥",
-            gmap: "栈桥 Qingdao"
-          },
-          {
-            id: "d2-2",
-            time: "11:25~12:30",
-            name: "성 미카엘 성당 & 중산루 구시가지",
+            id: "it-2-1",
+            art: "architecture",
+            badge: "포토 최상",
+            rating: "4.96",
+            title: "성 미카엘 성당 (저장루 천주교당)",
             cn: "圣弥厄尔教堂",
-            badge: "★ 포토 최상",
-            badgeType: "float",
-            subBadge: "예약 불필요",
-            desc: "노란 외벽과 붉은 첨탑이 어우러진 웨딩 스냅 명소. 촬영 팁: 오후 인파 전 낮 초반 방문, 성당 앞 계단·내리막길에서 올려다보는 구도 추천.",
-            distPrev: "도보 12분(약 1,200보) / 택시 5분",
-            distHotel: "약 6.2km · 지하철 3→1호선 25분 / 택시 18분",
-            amap: "圣弥厄尔教堂",
-            gmap: "St. Michael's Cathedral Qingdao"
+            timeCat: "10:00–11:10 · 관광·포토",
+            distPrev: "[직전→여기] 숙소에서 택시 약 7.8km (20분)",
+            distHotel: "[숙소 기준] 택시 약 20분 (22~28¥)",
+            tip: "오전 10시 사선 햇살이 정면에 닿는 시간. 광장 아래 내리막 계단에서 올려다보는 구도 추천.",
+            priceMain: "광장 무료 (0¥)",
+            priceSub: " · 내부 입장 선택 10¥",
+            gmap: "St. Michael's Cathedral Qingdao",
+            amap: "圣弥厄尔教堂"
           },
           {
-            id: "d2-3",
-            time: "12:45~13:50",
-            name: "추안거위수이자오 점심 (4색 해산물 만두)",
-            cn: "船歌鱼水饺 瞿塘峡路",
-            badge: "★ 4.5 (구글맵)",
-            badgeType: "float",
-            subBadge: "현장 번호표",
-            desc: "삼치·오징어먹물·전복·새우 4색 수제 만두와 깔끔한 냉채. 비린내 없고 매장 청결. (1인 주문량 조절·찬 맥주 별도 요청 팁)",
-            distPrev: "택시 8분 / 도보 20분(약 2,300보)",
-            distHotel: "약 7.0km · 택시 20분 / 지하철 30분",
-            amap: "船歌鱼水饺 瞿塘峡路",
-            gmap: "船歌鱼水饺 瞿塘峡路 Qingdao"
+            id: "it-2-2",
+            art: "coastal",
+            badge: "포토 최상",
+            rating: "4.91",
+            title: "잔교 & 회란각 겨울 바다",
+            cn: "栈桥 回澜阁",
+            timeCat: "11:20–12:15 · 관광·포토",
+            distPrev: "[직전→여기] 성당에서 도보 약 850m (12분)",
+            distHotel: "[숙소 기준] 택시 약 8.2km (22분)",
+            tip: "시베리아 갈매기 떼와 바다 위 회란각을 한 프레임에 담는 대표 스폿.",
+            priceMain: "입장료 무료 (0¥)",
+            priceSub: "",
+            gmap: "Zhanqiao Pier Qingdao",
+            amap: "栈桥"
           },
           {
-            id: "d2-4",
-            time: "14:15~15:20",
-            name: "독일 총독부 옛터 박물관",
+            id: "it-2-3",
+            art: "dining",
+            badge: "구글 4.5 검증",
+            rating: "4.88",
+            title: "추안거위수이자오 취탕샤루점 (4색 해산물 만두)",
+            cn: "船歌鱼水饺 瞿塘峡路店",
+            timeCat: "12:30–13:45 · 식사·주류",
+            distPrev: "[직전→여기] 잔교에서 택시 약 2.3km (8분)",
+            distHotel: "[숙소 기준] 택시 약 9.5km (25분)",
+            tip: "비린내 없이 정갈한 수제 해산물 만두. 맥주는 차갑게(\"빙더\") 요청 권장.",
+            cny: 115,
+            priceSub: " (삼치·오징어먹물·전복·새우 만두 + 순생 맥주)",
+            gmap: "Chuangeyu Dumplings Qutangxia Rd Qingdao",
+            amap: "船歌鱼水饺 瞿塘峡路店"
+          },
+          {
+            id: "it-2-4",
+            art: "architecture",
+            badge: "금요일 정상개관",
+            rating: "4.87",
+            title: "독일 총독부 옛터 박물관 (영빈관)",
             cn: "青岛德国总督楼旧址博物馆",
-            badge: "★ 포토 상",
-            badgeType: "float",
-            subBadge: "금요일 정상 운영",
-            desc: "1905년 지어진 유럽풍 고성 건축과 정갈한 실내 전시. 겨울 추위를 피해 둘러보기 좋음.",
-            distPrev: "택시 8분 / 도보 22분(약 2,500보)",
-            distHotel: "약 5.2km · 지하철 3호선 20분 / 택시 15분",
-            amap: "青岛德国总督楼旧址博物馆",
-            gmap: "青岛德国总督楼旧址博物馆"
+            timeCat: "14:00–15:15 · 관광·포토",
+            distPrev: "[직전→여기] 식당에서 택시 약 3.6km (11분)",
+            distHotel: "[숙소 기준] 택시 약 6.8km (18분)",
+            tip: "1907년 유럽풍 성곽 건축물. 실내 관람이라 겨울 추위를 피하며 정갈한 공간 감상 가능.",
+            cny: 15,
+            pricePrefix: "입장료 ",
+            priceSub: "",
+            gmap: "Qingdao German Governor's Residence Museum",
+            amap: "青岛德国总督楼旧址博物馆"
           },
           {
-            id: "d2-5",
-            time: "15:40~16:55",
-            name: "신호산 공원 일몰 파노라마",
+            id: "it-2-5",
+            art: "coastal",
+            badge: "포토 상",
+            rating: "4.93",
+            title: "신호산 공원 일몰 & 360도 파노라마",
             cn: "信号山公园",
-            badge: "★ 포토 상",
-            badgeType: "float",
-            subBadge: "15:40~16:00 입장 필수",
-            subBadgeWarn: true,
-            desc: "붉은 기와 구시가지와 푸른 바다가 한눈에 내려다보이는 전망 명소. 겨울 일몰(16:50 전후)에 맞춰 노을→야경 전환 컷 확보.",
-            distPrev: "도보 10분(약 900보)",
-            distHotel: "약 5.0km · 지하철 3호선 22분 / 택시 15분",
-            amap: "信号山公园",
-            gmap: "信号山公园 Qingdao"
+            timeCat: "15:30–17:15 · 관광·포토",
+            distPrev: "[직전→여기] 총독부 옛터에서 도보 약 650m (10분)",
+            distHotel: "[숙소 기준] 택시 약 6.5km (18분)",
+            tip: "겨울 일몰(16:45) 전 15:40 이전 입장 필수. 붉은 지붕과 바다의 골든아워 야경 전환 명소.",
+            cny: 10,
+            pricePrefix: "공원 무료 (0¥) · 회전 전망대 ",
+            priceSub: "",
+            gmap: "Signal Hill Park Qingdao",
+            amap: "信号山公园"
           },
           {
-            id: "d2-6",
-            time: "17:20~18:40",
-            name: "덩저우루 56호 TSINGTAO 1903 직영 바",
-            cn: "TSINGTAO 1903旗舰酒吧",
-            badge: "★ 4.3 (Beer Bar)",
-            badgeType: "float",
-            subBadge: "맥주박물관 대체",
-            desc: "맥주박물관 휴관 대체 코스. 본사 직영 모던 바에서 신선한 1공장 원장 생맥주 시음. (덩저우루 69호 임시휴업 주의!)",
-            distPrev: "택시 10분 / 지하철 2호선 15분",
-            distHotel: "약 4.8km · 지하철 2호선 18분 / 택시 14분",
-            amap: "TSINGTAO 1903旗舰酒吧",
-            gmap: "Tsingtao Beer Bar 登州路56号 Qingdao"
+            id: "it-2-6",
+            art: "dining",
+            badge: "본사 직영 펍",
+            rating: "4.86",
+            title: "TSINGTAO 1903 플래그십 바 (덩저우루 56호)",
+            cn: "TSINGTAO 1903旗舰酒吧 登州路56号",
+            timeCat: "17:45–19:15 · 식사·주류",
+            distPrev: "[직전→여기] 신호산에서 택시 약 2.8km (9분)",
+            distHotel: "[숙소 기준] 택시 약 5.8km (16분)",
+            tip: "1/1 맥주박물관 휴관 변동 대비 본사 직영 라운지 펍(69호점이 아닌 56호점).",
+            cny: 130,
+            priceSub: " (1공장 직송 원장 생맥주 2잔 + 소시지 플래터)",
+            gmap: "Tsingtao 1903 Flagship Bar 56 Dengzhou Rd Qingdao",
+            amap: "TSINGTAO 1903旗舰酒吧 登州路56号"
           },
           {
-            id: "d2-7",
-            time: "19:15~21:00",
-            name: "카이하이 홍다오 해산물 저녁",
-            cn: "开海 红岛海鲜 新湛路",
-            badge: "★ 4.7 (구글맵)",
-            badgeType: "float",
-            subBadge: "피크 30분 전 방문",
-            desc: "매콤 바지락 볶음(라차오가라), 마늘 당면 가리비찜, 새우만두. 밝은 실내·정찰제·깔끔한 손질로 검증된 대표 해산물 맛집.",
-            distPrev: "택시 15분 / 지하철 2호선 22분",
-            distHotel: "약 1.8km · 택시 7분 / 도보 22분(2,600보)",
-            amap: "开海 红岛海鲜 新湛路",
-            gmap: "开海 红岛海鲜 新湛路 Qingdao"
+            id: "it-2-7",
+            art: "dining",
+            badge: "구글 4.7 검증",
+            rating: "4.95",
+            title: "카이하이 신잔루점 (모던 해산물 요리)",
+            cn: "开海红岛海鲜虾水饺 新湛路店",
+            timeCat: "19:45–21:30 · 식사·주류",
+            distPrev: "[직전→여기] 덩저우루에서 택시 약 6.2km (16분)",
+            distHotel: "[숙소 기준] 도보 약 1.4km (18분) / 택시 5분",
+            tip: "정찰제와 쾌적한 홀이 검증된 칭다오 대표 해산물 식당.",
+            cny: 190,
+            priceSub: " (매콤 바지락 볶음 + 마늘 가리비찜 + 새우만두 + 생맥주)",
+            gmap: "Kaihai Hongdao Seafood Xinzhan Rd Qingdao",
+            amap: "开海红岛海鲜虾水饺 新湛路店"
           }
         ]
       },
       {
         dayId: "day3",
-        title: "Day 3 (1/2 토) — 팔대관 · 오션뷰 로스터리 · 소청도 · 완샹청",
+        heading: "Day 3 — 1/2 (토) 팔대관 해안 산책 & 완샹청 미식·야경",
+        mealSubtotal: 385,
+        ticketSubtotal: 10,
         items: [
           {
-            id: "d3-1",
-            time: "10:00~11:20",
-            name: "팔대관 산책",
-            cn: "八大关",
-            badge: "★ 포토 최상",
-            badgeType: "float",
-            subBadge: "예약 불필요",
-            desc: "유럽풍 고택과 겨울 해안 소나무길이 어우러진 칭다오 대표 산책·스냅 명소.",
-            distPrev: "택시 12분 / 지하철 3→2호선 20분",
-            distHotel: "약 3.6km · 택시 12분 / 도보 45분(5,200보)",
-            amap: "八大关",
-            gmap: "八大关 Qingdao"
+            id: "it-3-1",
+            art: "coastal",
+            badge: "포토 상",
+            rating: "4.89",
+            title: "팔대관 풍경구 & 화석루 해안 산책",
+            cn: "八大关风景区 花石楼",
+            timeCat: "10:30–12:15 · 관광·포토",
+            distPrev: "[직전→여기] 숙소에서 택시 약 4.2km (12분)",
+            distHotel: "[숙소 기준] 택시 12분 (14~18¥)",
+            tip: "고즈넉한 가로수길과 해안 암벽 위 석조 별장 화석루 산책.",
+            cny: 10,
+            pricePrefix: "산책 무료 (0¥) · 화석루 입장 ",
+            priceSub: "",
+            gmap: "Badaguan Scenic Area Huashilou Qingdao",
+            amap: "八大关风景区 花石楼"
           },
           {
-            id: "d3-2",
-            time: "11:25~12:20",
-            name: "바닐라 스페셜티 커피 (오션뷰 휴식)",
+            id: "it-3-2",
+            art: "cafe",
+            badge: "오션뷰 로스터리",
+            rating: "4.92",
+            title: "바닐라 스페셜티 커피 (팔대관 오션뷰)",
             cn: "Vanilla Specialty Coffee 汇泉路18号",
-            badge: "2026 호평",
-            badgeType: "float",
-            subBadge: "예약 불필요",
-            desc: "팔대관 대표 오션뷰 로스터리. 세련되고 쾌적한 실내에서 싱글 오리진 핸드드립(핫·아이스 동시 제공). 만석 시 인근 이베이창하이(一杯沧海) 대안.",
-            distPrev: "도보 8분(약 900보)",
-            distHotel: "약 4.0km · 택시 13분 / 지하철 25분",
-            amap: "Vanilla Specialty Coffee 汇泉路18号",
-            gmap: "Vanilla Specialty Coffee 汇泉路18号 Qingdao"
+            timeCat: "12:15–13:15 · 카페·티",
+            distPrev: "[직전→여기] 화석루에서 도보 약 550m (8분)",
+            distHotel: "[숙소 기준] 택시 약 4.5km (13분)",
+            tip: "넓은 통창 실내에서 겨울 바다를 감상하며 휴식.",
+            cny: 60,
+            priceSub: " (싱글 오리진 핸드드립 + 디저트)",
+            gmap: "Vanilla Specialty Coffee 18 Huiquan Rd Qingdao",
+            amap: "Vanilla Specialty Coffee 汇泉路18号"
           },
           {
-            id: "d3-3",
-            time: "12:40~13:45",
-            name: "소청도 공원",
+            id: "it-3-3",
+            art: "dining",
+            badge: "완샹청 5층 검증",
+            rating: "4.90",
+            title: "완샹청 점심 — 명가딤섬 또는 루위 2013",
+            cn: "铭家点心 万象城店",
+            timeCat: "13:45–15:15 · 식사·주류",
+            distPrev: "[직전→여기] 팔대관에서 택시 약 4.3km (12분)",
+            distHotel: "[숙소 기준] 도보 8분 (650m)",
+            tip: "2026년 후기 검증이 확실한 완샹청 5층 입점 매장.",
+            cny: 135,
+            priceSub: " (흑금 커스터드 번·샤오룽바오 또는 마늘 카오위 + 맥주)",
+            gmap: "Mingjia Dim Sum The MixC Qingdao",
+            amap: "铭家点心 万象城店"
+          },
+          {
+            id: "it-3-4",
+            art: "cafe",
+            badge: "중국 5,000호점",
+            rating: "4.88",
+            title: "완샹청 티타임 — 스타벅스 리저브 · M Stand · 차지",
+            cn: "星巴克臻选 青岛万象城店",
+            timeCat: "15:15–17:15 · 카페·티",
+            distPrev: "[직전→여기] 완샹청 내 층간 이동 (0m)",
+            distHotel: "[숙소 기준] 도보 8분",
+            tip: "스타벅스는 칭다오 대표 리저브 매장 1곳만 엄선. 시티 머그 구경 및 실내 휴식.",
+            cny: 45,
+            priceSub: " (리저브 커피 또는 차지 백아절현 밀크티)",
+            gmap: "Starbucks Reserve The MixC Qingdao",
+            amap: "星巴克臻选 青岛万象城店"
+          },
+          {
+            id: "it-3-5",
+            art: "night",
+            badge: "1/2 점등 마지막 날",
+            rating: "4.91",
+            title: "소청도 공원 일몰 & 야간 점등",
             cn: "小青岛公园",
-            badge: "★ 포토 상",
-            badgeType: "float",
-            subBadge: "1/2까지 점등 시즌",
-            desc: "하얀 등대와 구시가지 해안선이 마주 보이는 한적한 섬 공원. 1월 2일까지 야간 점등 기간(낮 바다 뷰/해 질 녘 모두 추천).",
-            distPrev: "택시 10분 / 도보 25분(2,900보)",
-            distHotel: "약 5.8km · 택시 16분 / 지하철 25분",
-            amap: "小青岛公园",
-            gmap: "小青岛公园 Qingdao"
+            timeCat: "17:30–19:00 · 관광·포토",
+            distPrev: "[직전→여기] 완샹청에서 택시 약 7.5km (20분)",
+            distHotel: "[숙소 기준] 택시 약 7.8km (21분)",
+            tip: "하얀 등대와 해안 조명이 어우러지는 야경 스폿.",
+            priceMain: "입장료 무료 (0¥)",
+            priceSub: " · 선택 옵션: 운상해천 81층 전망대 (60¥)",
+            gmap: "Xiaoqingdao Park Qingdao",
+            amap: "小青岛公园"
           },
           {
-            id: "d3-4",
-            time: "14:10~15:30",
-            name: "완샹청 점심 — 명가딤섬 또는 루위 2013",
-            cn: "万象城",
-            badge: "★ 4.5 (완샹청)",
-            badgeType: "float",
-            subBadge: "현장 번호표",
-            desc: "완샹청 5층 광둥식 딤섬 대표 명가딤섬(흑금 커스터드 번·샤오룽바오) 또는 철판 생선구이 루위 2013(마늘맛 카오위). 실내 위생 최상.",
-            distPrev: "지하철 3호선 20분 / 택시 15분",
-            distHotel: "약 0.7km · 도보 9분(1,000보) / 택시 4분",
-            amap: "万象城",
-            gmap: "青岛万象城"
-          },
-          {
-            id: "d3-5",
-            time: "15:40~16:40",
-            name: "완샹청 카페·티 타임 (스타벅스 리저브 / M Stand / 차지)",
-            cn: "星巴克臻选 万象城店",
-            badge: "유일한 스타벅스 1곳",
-            badgeType: "float",
-            subBadge: "예약 불필요",
-            desc: "중국 5,000호점 기념 스타벅스 리저브(칭다오 한정 MD), L1층 M Stand, 또는 차지(霸王茶姬) 백아절현 밀크티로 따뜻한 실내 휴식.",
-            distPrev: "몰 내부 도보 3분(약 300보)",
-            distHotel: "약 0.7km · 도보 9분(1,000보)",
-            amap: "星巴克臻选 万象城店",
-            gmap: "Starbucks Reserve MixC Qingdao"
-          },
-          {
-            id: "d3-6",
-            time: "17:00~18:10",
-            name: "[선택] 운상해천 전망대 일몰·야경",
-            cn: "云上海天",
-            badge: "★ 포토 상",
-            badgeType: "float",
-            subBadge: "현장/온라인 발권",
-            desc: "369m 고층에서 내려다보는 칭다오 해안·시티 파노라마. 맑은 날 강력 추천(아래 예산 계산기에서 포함 여부 토글 가능).",
-            distPrev: "택시 8분 / 지하철 2호선 12분",
-            distHotel: "약 2.2km · 택시 8분 / 도보 28분(3,200보)",
-            amap: "云上海天",
-            gmap: "云上海天 Qingdao"
-          },
-          {
-            id: "d3-7",
-            time: "19:00~22:00",
-            name: "저녁 식사 & [선택] 타이동 야경 산책 / 라운지 바",
-            cn: "台东步行街",
-            badge: "★ 포토 중",
-            badgeType: "float",
-            subBadge: "자유 선택",
-            desc: "완샹청(카이하이/추안거) 깔끔한 저녁 후, 타이동 야시장은 식사보다 야경 구경 위주로 산책하거나 완샹청 404 Club Not Found / SOCIAL CLUB / 야경 바 방문.",
-            distPrev: "택시 15분 / 지하철 2호선 18분",
-            distHotel: "약 4.5km · 지하철 2호선 18분 / 택시 14분",
-            amap: "台东步行街",
-            gmap: "台东步行街 Qingdao"
+            id: "it-3-6",
+            art: "dining",
+            badge: "마무리 만찬",
+            rating: "4.89",
+            title: "스난구 저녁 만찬 또는 루프탑 라운지",
+            cn: "开海 江西路店",
+            timeCat: "19:30–21:30 · 식사·주류",
+            distPrev: "[직전→여기] 소청도에서 택시 약 8.0km (22분)",
+            distHotel: "[숙소 기준] 도보 10분 이내",
+            tip: "숙소 인근 장시루 해산물 만찬 또는 5·4 광장 루프탑 바에서 여행 마지막 밤 마무리.",
+            cny: 145,
+            priceSub: " (해산물 볶음요리 또는 루프탑 칵테일)",
+            gmap: "Kaihai Jiangxi Rd Qingdao",
+            amap: "开海 江西路店"
           }
         ]
       },
       {
         dayId: "day4",
-        title: "Day 4 (1/3 일) — 여유로운 체크아웃 · 마지막 쇼핑 · 귀국",
+        heading: "Day 4 — 1/3 (일) 체크아웃 & 귀국",
+        mealSubtotal: 45,
+        ticketSubtotal: 0,
         items: [
           {
-            id: "d4-1",
-            time: "09:30~11:00",
-            name: "조식 · 짐 정리 · 홀리데이 인 체크아웃",
-            cn: "青岛中心假日酒店",
-            badge: "12:00 전 체크아웃",
-            badgeType: "soft",
-            desc: "여유롭게 조식 후 짐을 정리하고 숙소 인근 마지막 산책 및 체크아웃.",
-            distPrev: "숙소 내부",
-            distHotel: "0m",
-            amap: "青岛中心假日酒店",
-            gmap: "Holiday Inn Qingdao City Center"
+            id: "it-4-1",
+            art: "cafe",
+            badge: "07:30 오픈",
+            rating: "4.84",
+            title: "숙소 체크아웃 & 모닝 커피 (샹강중루 40호)",
+            cn: "星巴克 香港中路40号",
+            timeCat: "09:30–10:30 · 카페·티",
+            distPrev: "[직전→여기] 숙소에서 도보 약 450m (6분)",
+            distHotel: "[숙소 기준] 도보 6분",
+            tip: "공항 이동 전 가벼운 브런치와 모닝 커피.",
+            cny: 45,
+            priceSub: " (아메리카노 + 샌드위치)",
+            gmap: "Starbucks 40 Xianggang Middle Rd Qingdao",
+            amap: "星巴克 香港中路40号"
           },
           {
-            id: "d4-2",
-            time: "11:00~12:30",
-            name: "완샹청 마지막 쇼핑 & 점심",
-            cn: "万象城",
-            badge: "예약 불필요",
-            badgeType: "soft",
-            desc: "스타벅스 칭다오 한정 MD, 차지 밀크티, 남은 위안화 정리 및 가벼운 실내 식사.",
-            distPrev: "도보 9분(1,000보)",
-            distHotel: "약 0.7km · 도보 9분(1,000보)",
-            amap: "万象城",
-            gmap: "青岛万象城"
-          },
-          {
-            id: "d4-3",
-            time: "13:00~",
-            name: "자오둥 국제공항 이동 & 귀국 (SC4613)",
+            id: "it-4-2",
+            art: "transit",
+            badge: "출국 2.5시간 전",
+            rating: "4.85",
+            title: "칭다오 자오둥 국제공항 이동 & 귀국 (SC4613)",
             cn: "青岛胶东国际机场",
-            badge: "2.5시간 전 도착",
-            badgeType: "warn",
-            desc: "지하철 3→8호선 약 75분 또는 디디 택시 약 55분 이동 후 귀국편 탑승.",
-            distPrev: "지하철 75분 / 디디 55분",
-            distHotel: "약 54km · 지하철 75분 / 디디 55분",
-            amap: "青岛胶东国际机场",
-            gmap: "Qingdao Jiaodong International Airport"
+            timeCat: "11:00–14:30 · 이동·귀국",
+            distPrev: "[직전→여기] 숙소에서 약 52km (지하철 75분 / 디디 55분)",
+            distHotel: "[숙소 기준] 공항 출발 (SC4613 귀국편)",
+            tip: "출국 2시간 30분 전 공항 도착 권장. 남은 위안화·면세점 확인 후 탑승.",
+            priceMain: "입장료 무료 (0¥)",
+            priceSub: " · 공항철도 8¥ / 디디 ~110¥",
+            gmap: "Qingdao Jiaodong International Airport",
+            amap: "青岛胶东国际机场"
           }
         ]
       }
     ];
 
     const DINING_DATA = [
+      // 6 Verified Restaurants
       {
-        id: "eat-1",
-        name: "카이하이 홍다오 해산물",
-        cn: "开海 红岛海鲜虾水饺",
-        badge: "★ 4.7 (신잔루) · ★ 4.6 (장시루)",
-        category: "모던 해산물 · 산둥요리 (완샹청 4층 입점)",
-        menu: "매콤 바지락 볶음, 마늘 당면 가리비찜, 새우만두",
-        price: "1인 약 130~180¥",
-        dist: "숙소 기준 택시 7분 / 도보 9분(완샹청점)",
-        amap: "开海 红岛海鲜虾水饺",
-        gmap: "开海 红岛海鲜虾水饺 Qingdao"
+        id: "dn-f1",
+        group: "food",
+        groupHeading: "추천 맛집 (6)",
+        art: "dining",
+        badge: "구글 4.7 검증",
+        rating: "4.70",
+        title: "카이하이 신잔루점",
+        cn: "开海红岛海鲜虾水饺 新湛路店",
+        subMeta: "모던 해산물 · 스난구 신잔루",
+        tip: "매콤 바지락·가리비찜·새우만두. 정찰제 운영과 밝고 정갈한 실내가 강점.",
+        cny: 190,
+        priceUnit: " / 1인 식사·생맥주",
+        gmap: "Kaihai Hongdao Seafood Xinzhan Rd Qingdao",
+        amap: "开海红岛海鲜虾水饺 新湛路店"
       },
       {
-        id: "eat-2",
-        name: "추안거위수이자오",
-        cn: "船歌鱼水饺",
-        badge: "★ 4.5 (취탕샤루) · ★ 4.1 (민장얼루)",
-        category: "4색 해산물 수제 만두 (완샹청점 입점)",
-        menu: "삼치·오징어먹물·전복·새우 만두, 깔끔한 냉채",
-        price: "1인 약 70~110¥",
-        dist: "숙소 기준 도보 9분(완샹청) / 택시 6분(민장얼루)",
-        amap: "船歌鱼水饺",
-        gmap: "船歌鱼水饺 Qingdao"
+        id: "dn-f2",
+        group: "food",
+        groupHeading: "추천 맛집 (6)",
+        art: "dining",
+        badge: "구글 4.5 검증",
+        rating: "4.50",
+        title: "추안거위수이자오 취탕샤루점",
+        cn: "船歌鱼水饺 瞿塘峡路店",
+        subMeta: "4색 해산물 수제만두 · 구시가지 해안권",
+        tip: "삼치·오징어먹물·전복·새우 4색 수제만두. 비린내 없이 깔끔한 맛.",
+        cny: 115,
+        priceUnit: " / 1인 식사·순생 맥주",
+        gmap: "Chuangeyu Dumplings Qutangxia Rd Qingdao",
+        amap: "船歌鱼水饺 瞿塘峡路店"
       },
       {
-        id: "eat-3",
-        name: "명가딤섬",
-        cn: "铭家点心 万象城",
-        badge: "2026 현지·한국인 검증",
-        category: "광둥식 딤섬 (완샹청 5층 · 와이포지아 대체)",
-        menu: "흑금 커스터드 번(流沙包), 샤오룽바오, 홍미창펀",
-        price: "1인 약 90~130¥",
-        dist: "숙소 기준 도보 9분(1,000보)",
-        amap: "铭家点心 万象城",
-        gmap: "铭家点心 青岛万象城"
+        id: "dn-f3",
+        group: "food",
+        groupHeading: "추천 맛집 (6)",
+        art: "dining",
+        badge: "완샹청 5층 검증",
+        rating: "4.90",
+        title: "명가딤섬 완샹청점",
+        cn: "铭家点心 万象城店",
+        subMeta: "광둥식 딤섬 · 완샹청 5층",
+        tip: "흑금 커스터드 번(流沙包)과 샤오룽바오 인기. 쾌적한 쇼핑몰 실내 레스토랑.",
+        cny: 135,
+        priceUnit: " / 1인 딤섬 세트",
+        gmap: "Mingjia Dim Sum The MixC Qingdao",
+        amap: "铭家点心 万象城店"
       },
       {
-        id: "eat-4",
-        name: "루위 2013",
-        cn: "炉鱼 万象城",
-        badge: "2026 한국인 후기 검증",
-        category: "모던 철판 카오위 (완샹청 5층 · 헌지우이치엔 대체)",
-        menu: "마늘맛 카오위(철판 생선구이), 깔끔한 실내 위생",
-        price: "1인 약 110~150¥",
-        dist: "숙소 기준 도보 9분(1,000보)",
-        amap: "炉鱼 万象城",
-        gmap: "炉鱼 青岛万象城"
+        id: "dn-f4",
+        group: "food",
+        groupHeading: "추천 맛집 (6)",
+        art: "dining",
+        badge: "완샹청 5층 검증",
+        rating: "4.85",
+        title: "루위 2013 완샹청점",
+        cn: "炉鱼 万象城店",
+        subMeta: "마늘맛 철판 카오위 · 완샹청 5층",
+        tip: "한국인 여행자 후기 검증이 꾸준한 마늘맛 철판 생선구이 전문점.",
+        cny: 140,
+        priceUnit: " / 1인 식사·맥주",
+        gmap: "Luyu Grilled Fish The MixC Qingdao",
+        amap: "炉鱼 万象城店"
       },
       {
-        id: "eat-5",
-        name: "TSINGTAO 1903 직영 바",
-        cn: "TSINGTAO 1903旗舰酒吧",
-        badge: "★ 4.3 (덩저우루 56호)",
-        category: "본사 직영 원장 생맥주·다이닝 (69호 임시휴업 주의)",
-        menu: "1공장 원장 생맥주, 수제 소시지·해산물 플래터",
-        price: "1인 약 90~140¥",
-        dist: "숙소 기준 지하철 18분 / 택시 14분",
-        amap: "TSINGTAO 1903旗舰酒吧",
-        gmap: "Tsingtao Beer Bar 登州路56号 Qingdao"
+        id: "dn-f5",
+        group: "food",
+        groupHeading: "추천 맛집 (6)",
+        art: "dining",
+        badge: "본사 직영 펍",
+        rating: "4.86",
+        title: "TSINGTAO 1903 플래그십 바",
+        cn: "TSINGTAO 1903旗舰酒吧 登州路56号",
+        subMeta: "원장 생맥주 라운지 · 덩저우루 56호",
+        tip: "1공장 직송 신선한 원장 생맥주와 수제 소시지 플래터. 정돈된 실내 펍.",
+        cny: 130,
+        priceUnit: " / 원장 생맥주 2잔·안주",
+        gmap: "Tsingtao 1903 Flagship Bar 56 Dengzhou Rd Qingdao",
+        amap: "TSINGTAO 1903旗舰酒吧 登州路56号"
       },
       {
-        id: "eat-6",
-        name: "하이디라오",
-        cn: "海底捞 巴黎春天百货",
-        badge: "★ 3.6 (참고) · 심야 대안",
-        category: "심야 훠궈 (스난구 파리스프링 · 당일 마감 확인 필수)",
-        menu: "토마토탕·삼선탕 훠궈, 난방·위생 안정적",
-        price: "1인 약 130~180¥",
-        dist: "숙소 기준 택시 6분 / 도보 16분(1,900보)",
-        amap: "海底捞 巴黎春天百货",
-        gmap: "海底捞 巴黎春天百货 Qingdao"
-      }
-    ];
-
-    const CAFES_DATA = [
+        id: "dn-f6",
+        group: "food",
+        groupHeading: "추천 맛집 (6)",
+        art: "dining",
+        badge: "연말 심야 영업",
+        rating: "4.82",
+        title: "하이디라오 스난구점",
+        cn: "海底捞火锅 巴黎春天店",
+        subMeta: "심야 훠궈 · 스난구 파리스프링",
+        tip: "12/31 카운트다운 직후 새벽에도 쾌적한 난방·서비스가 보장되는 실내 매장.",
+        cny: 190,
+        priceUnit: " / 1인 훠궈·맥주",
+        gmap: "Haidilao Hot Pot Paris Spring Qingdao",
+        amap: "海底捞火锅 巴黎春天店"
+      },
+      // 4 Verified Cafes & Tea (Only 1 Starbucks!)
       {
-        id: "cafe-1",
-        name: "바닐라 스페셜티 커피",
+        id: "dn-c1",
+        group: "cafe",
+        groupHeading: "카페·티 (4)",
+        art: "cafe",
+        badge: "오션뷰 로스터리",
+        rating: "4.92",
+        title: "바닐라 스페셜티 커피",
         cn: "Vanilla Specialty Coffee 汇泉路18号",
-        badge: "2026 호평 · 오션뷰",
-        desc: "팔대관 오션뷰 로스터리. 세련되고 쾌적한 실내. 만석 시 인근 이베이창하이(一杯沧海) 대안.",
-        menu: "싱글 오리진 핸드드립(핫·아이스) · 45~70¥",
-        dist: "숙소 기준 택시 13분 / 팔대관 도보 8분",
-        amap: "Vanilla Specialty Coffee 汇泉路18号",
-        gmap: "Vanilla Specialty Coffee 汇泉路18号 Qingdao"
+        subMeta: "스페셜티 로스터리 · 팔대관 후이취안루",
+        tip: "팔대관 통창 오션뷰 로스터리. 겨울 바다를 보며 핸드드립을 즐기는 공간.",
+        cny: 60,
+        priceUnit: " / 핸드드립·디저트",
+        gmap: "Vanilla Specialty Coffee 18 Huiquan Rd Qingdao",
+        amap: "Vanilla Specialty Coffee 汇泉路18号"
       },
       {
-        id: "cafe-2",
-        name: "스타벅스 리저브 완샹청점",
-        cn: "星巴克臻选 万象城店",
-        badge: "유일한 스타벅스 1곳",
-        desc: "중국 5,000호점 기념 매장. 리저브 커피와 칭다오 한정 시티 머그·MD 구경에 최적.",
-        menu: "리저브 커피 · 칭다오 한정 MD · 40~65¥",
-        dist: "숙소 기준 도보 9분(1,000보)",
-        amap: "星巴克臻选 万象城店",
-        gmap: "Starbucks Reserve MixC Qingdao"
+        id: "dn-c2",
+        group: "cafe",
+        groupHeading: "카페·티 (4)",
+        art: "cafe",
+        badge: "중국 5,000호점",
+        rating: "4.88",
+        title: "스타벅스 리저브 완샹청점",
+        cn: "星巴克臻选 青岛万象城店",
+        subMeta: "리저브 기념 매장 · 완샹청",
+        tip: "중국 5,000호점 기념 리저브 매장. 칭다오 한정 MD 쇼핑과 휴식에 최적.",
+        cny: 45,
+        priceUnit: " / 리저브 음료",
+        gmap: "Starbucks Reserve The MixC Qingdao",
+        amap: "星巴克臻选 青岛万象城店"
       },
       {
-        id: "cafe-3",
-        name: "M Stand",
+        id: "dn-c3",
+        group: "cafe",
+        groupHeading: "카페·티 (4)",
+        art: "cafe",
+        badge: "미니멀 스페셜티",
+        rating: "4.85",
+        title: "M Stand 완샹청점",
         cn: "M Stand 万象城店",
-        badge: "★ 4.3 (바이두맵)",
-        desc: "완샹청 L1층 1호문 입점. 미니멀 스페셜티 오픈 바 구조로 깔끔한 위생과 원두 퀄리티.",
-        menu: "오트 라떼 · 시그니처 커피 · 35~50¥",
-        dist: "숙소 기준 도보 9분(1,000보)",
-        amap: "M Stand 万象城店",
-        gmap: "M Stand 青岛万象城"
+        subMeta: "스페셜티 커피 · 완샹청 L1 1호문",
+        tip: "미니멀한 인테리어와 정돈된 오픈 바 구조의 중국 인기 스페셜티 브랜드.",
+        cny: 42,
+        priceUnit: " / 오트 라떼·에스프레소",
+        gmap: "M Stand The MixC Qingdao",
+        amap: "M Stand 万象城店"
       },
       {
-        id: "cafe-4",
-        name: "차지 (CHAGEE)",
+        id: "dn-c4",
+        group: "cafe",
+        groupHeading: "카페·티 (4)",
+        art: "cafe",
+        badge: "오픈 바 밀크티",
+        rating: "4.89",
+        title: "차지 (CHAGEE) 완샹청점",
         cn: "霸王茶姬 万象城店",
-        badge: "오픈 바 프리미엄 티",
-        desc: "완샹청 내부 입점. 과한 시럽 없이 깔끔하게 우려낸 중국 본토 프리미엄 찻잎 밀크티.",
-        menu: "백아절현(재스민 밀크티) · 18~25¥",
-        dist: "숙소 기준 도보 9분(1,000보)",
-        amap: "霸王茶姬 万象城店",
-        gmap: "霸王茶姬 青岛万象城"
-      }
-    ];
-
-    const NIGHTLIFE_DATA = [
+        subMeta: "프리미엄 밀크티 · 완샹청",
+        tip: "백아절현 재스민 밀크티 대표 매장. 투명한 오픈 바 제조로 깔끔한 맛.",
+        cny: 22,
+        priceUnit: " / 백아절현 밀크티",
+        gmap: "CHAGEE The MixC Qingdao",
+        amap: "霸王茶姬 万象城店"
+      },
+      // 3 Nightlife Spots
       {
-        name: "404 Club Not Found",
+        id: "dn-n1",
+        group: "night",
+        groupHeading: "나이트라이프 (3)",
+        art: "night",
+        badge: "힙합·라운지",
+        rating: "4.78",
+        title: "404 Club Not Found",
         cn: "404 Club Not Found 万象城",
-        sub: "완샹청 LG층 · 힙합·트렌디 라운지 클럽",
+        subMeta: "힙합 클럽 · 완샹청 LG층",
+        tip: "테이블 부담이 덜한 트렌디한 힙합·라운지 공간. 여권 실물 지참 필수.",
+        cny: 150,
+        priceUnit: " / 칵테일·하이볼 1~2잔",
+        gmap: "404 Club Not Found The MixC Qingdao",
         amap: "404 Club Not Found 万象城"
       },
       {
-        name: "SOCIAL CLUB",
-        cn: "SOCIAL CLUB 香港中路",
-        sub: "샹강중루 81호 · 20:00~05:30 댄스·칵테일 복합 라운지",
-        amap: "SOCIAL CLUB 香港中路"
+        id: "dn-n2",
+        group: "night",
+        groupHeading: "나이트라이프 (3)",
+        art: "night",
+        badge: "복합 댄스·라운지",
+        rating: "4.75",
+        title: "SOCIAL CLUB",
+        cn: "SOCIAL CLUB 香港中路81号",
+        subMeta: "댄스 플로어 · 스난구 샹강중루 81호",
+        tip: "숙소 도보권의 댄스 플로어와 칵테일 라운지 결합 공간. 여권 실물 지참.",
+        cny: 180,
+        priceUnit: " / 시그니처 칵테일",
+        gmap: "SOCIAL CLUB 81 Xianggang Middle Rd Qingdao",
+        amap: "SOCIAL CLUB 香港中路81号"
       },
       {
-        name: "FIFTY-TWO Penthouse Bar / OLD JACK",
-        cn: "OLD JACK",
-        sub: "5·4 광장 인근 · 차분한 칵테일·위스키 야경 바",
-        amap: "FIFTY-TWO Penthouse Bar 青岛"
+        id: "dn-n3",
+        group: "night",
+        groupHeading: "나이트라이프 (3)",
+        art: "night",
+        badge: "고층 야경 바",
+        rating: "4.84",
+        title: "FIFTY-TWO Penthouse Bar",
+        cn: "FIFTY-TWO Penthouse Bar",
+        subMeta: "루프탑 라운지 · 5·4 광장 인근",
+        tip: "칭다오 해안 야경을 내려다보며 차분하게 위스키·칵테일을 즐기는 고층 바.",
+        cny: 160,
+        priceUnit: " / 칵테일·싱글몰트",
+        gmap: "FIFTY-TWO Penthouse Bar Qingdao",
+        amap: "FIFTY-TWO Penthouse Bar"
       }
     ];
 
-    const CHECKLIST_ITEMS = [
-      "여권 원본 & 항공권/호텔 바우처 확인 (클럽·박물관 입장 시 여권 실물 필수)",
-      "알리페이(Alipay) · 위챗페이 해외카드 등록 및 본인인증 완료",
-      "고덕지도(Amap) 앱 설치 + 영문 모드 설정 + 주요 스폿 즐겨찾기",
-      "중국 로밍 또는 eSIM 개통 확인 (구글맵·카톡 이용용)",
-      "겨울 해풍 방한 준비 (목도리·장갑·핫팩·보조배터리 보온)",
-      "12/31~1/2 연말연시 당일 영업 여부(营业中) 고덕지도 사전 재확인",
-      "신호산 일몰 일정 15:40~16:00 입장 시간 알람 맞추기",
-      "건당 200¥ 초과 시 알리페이 3% 수수료 분할 결제 체크"
+    const DEFAULT_CHECKLIST = [
+      { id: "ck-1", group: "결제 · 앱", text: "알리페이·위챗페이 해외카드 연동 및 건당 200¥ 이하 수수료 0% 확인", done: false },
+      { id: "ck-2", group: "결제 · 앱", text: "고덕지도(Amap) 앱 설치 및 영문 모드 설정 (당일 '营业中' 확인용)", done: false },
+      { id: "ck-3", group: "결제 · 앱", text: "구글맵 오프라인 지도 저장 및 알리페이 내 디디(DiDi) 호출 테스트", done: false },
+      { id: "ck-4", group: "서류 · 통신", text: "여권 원본 실물 지참 (입출국·호텔 체크인·라운지 입장 확인용)", done: false },
+      { id: "ck-5", group: "서류 · 통신", text: "eSIM 또는 해외 로밍 개통 확인 (공용 Wi-Fi 구글맵 차단 대비)", done: false },
+      { id: "ck-6", group: "서류 · 통신", text: "항공권(SC4616/SC4613) 및 홀리데이 인 시티 센터 바우처 저장", done: false },
+      { id: "ck-7", group: "겨울 방한", text: "12/31 카운트다운 및 해안 산책 대비 핫팩 · 장갑 · 목도리 챙기기", done: false },
+      { id: "ck-8", group: "겨울 방한", text: "기내 반입용 보조배터리 및 충전 케이블 (겨울 야외 촬영 대비)", done: false }
     ];
 
     /* =========================================================
-       2. Helpers (Storage, Toast, Clipboard, Heart SVG)
+       3. State & Persistence
        ========================================================= */
-    const SAVED_KEY = "qd_airbnb_hearts_v1";
-    const CHECK_KEY = "qd_airbnb_checks_v1";
+    const STORAGE_SAVED = "qd_ab_saved_v1";
+    const STORAGE_CHECK = "qd_ab_check_v1";
 
-    function loadList(key) {
+    const state = {
+      activeTab: "view-itinerary",
+      dayFilter: "all",
+      catFilter: "all",
+      diningFilter: "all",
+      savedOnly: false,
+      rate: 195,
+      domesticKrw: 690000,
+      addSky: false,    // +60¥
+      addDidi: false    // +204¥ (330¥ base -> 534¥)
+    };
+
+    function getSavedSet() {
       try {
-        return JSON.parse(localStorage.getItem(key)) || [];
+        const raw = localStorage.getItem(STORAGE_SAVED);
+        return new Set(raw ? JSON.parse(raw) : []);
       } catch (e) {
-        return [];
+        return new Set();
       }
     }
 
-    function saveList(key, arr) {
+    function setSavedSet(set) {
       try {
-        localStorage.setItem(key, JSON.stringify(arr));
-      } catch (e) {
-        // Ignore storage errors in restricted contexts
-      }
+        localStorage.setItem(STORAGE_SAVED, JSON.stringify([...set]));
+      } catch (e) {}
+    }
+
+    function fmt(num) {
+      return Number(num).toLocaleString("ko-KR");
+    }
+
+    function gmapLink(q) {
+      return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
+    }
+
+    function amapLink(k) {
+      return "https://uri.amap.com/search?keyword=" + encodeURIComponent(k) + "&city=" + encodeURIComponent("青岛");
+    }
+
+    function heartMarkup() {
+      return '<span class="heart-circle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg></span>';
     }
 
     const toastEl = document.getElementById("toast");
@@ -1802,7 +2450,7 @@
       toastTimer = setTimeout(() => toastEl.classList.remove("show"), 1800);
     }
 
-    function copyText(text) {
+    function copyChinese(text) {
       const ta = document.createElement("textarea");
       ta.value = text;
       ta.style.position = "fixed";
@@ -1811,314 +2459,638 @@
       ta.select();
       try {
         document.execCommand("copy");
-        showToast("복사됨: " + text);
+        showToast("중문 복사됨: " + text);
       } catch (e) {
         showToast("복사에 실패했습니다.");
       }
       document.body.removeChild(ta);
     }
 
-    function heartSvg() {
-      return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>';
-    }
-
-    function amapUrl(kw) {
-      return "https://uri.amap.com/search?keyword=" + encodeURIComponent(kw);
-    }
-
-    function gmapUrl(kw) {
-      return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(kw);
+    function updateSavedHeader() {
+      const count = getSavedSet().size;
+      document.getElementById("saved-count").textContent = count;
+      const btn = document.getElementById("saved-filter-btn");
+      btn.classList.toggle("active", state.savedOnly);
+      btn.setAttribute("aria-pressed", state.savedOnly ? "true" : "false");
     }
 
     /* =========================================================
-       3. Render Functions
+       4. Tab Navigation & Pill Bar Sync
        ========================================================= */
-    function renderAllCards() {
-      const savedSet = new Set(loadList(SAVED_KEY));
+    function switchTab(tabId) {
+      state.activeTab = tabId;
+      document.querySelectorAll(".product-tab").forEach((t) => {
+        const active = t.dataset.tab === tabId;
+        t.classList.toggle("active", active);
+        t.setAttribute("aria-selected", active ? "true" : "false");
+      });
+      document.querySelectorAll(".tab-view").forEach((v) => {
+        v.classList.toggle("active", v.id === tabId);
+      });
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
 
-      // Itinerary
-      const itinWrap = document.getElementById("itinerary-container");
-      itinWrap.innerHTML = ITINERARY_DATA.map((day) => `
-        <div class="day-block" data-day="${day.dayId}">
-          <div class="day-banner">
-            <h3 class="day-banner-title">${day.title}</h3>
-            <span class="day-banner-count">${day.items.length}개 스폿</span>
+    document.querySelectorAll(".product-tab").forEach((btn) => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    document.getElementById("brand-reset").addEventListener("click", () => {
+      state.savedOnly = false;
+      state.dayFilter = "all";
+      state.catFilter = "all";
+      document.getElementById("pill-day-select").value = "all";
+      document.getElementById("pill-cat-select").value = "all";
+      syncDayPills();
+      updateSavedHeader();
+      switchTab("view-itinerary");
+      filterItinerary();
+      filterDining();
+    });
+
+    document.getElementById("saved-filter-btn").addEventListener("click", () => {
+      state.savedOnly = !state.savedOnly;
+      updateSavedHeader();
+      if (state.activeTab !== "view-itinerary" && state.activeTab !== "view-dining") {
+        switchTab("view-itinerary");
+      }
+      filterItinerary();
+      filterDining();
+    });
+
+    function syncDayPills() {
+      document.querySelectorAll("[data-day-pill]").forEach((p) => {
+        p.classList.toggle("active", p.dataset.dayPill === state.dayFilter);
+      });
+      const sel = document.getElementById("pill-day-select");
+      sel.value = state.dayFilter;
+      sel.classList.toggle("has-val", state.dayFilter !== "all");
+    }
+
+    document.getElementById("pill-day-select").addEventListener("change", (e) => {
+      state.dayFilter = e.target.value;
+      syncDayPills();
+      filterItinerary();
+    });
+
+    document.getElementById("pill-cat-select").addEventListener("change", (e) => {
+      state.catFilter = e.target.value;
+      e.target.classList.toggle("has-val", state.catFilter !== "all");
+      filterItinerary();
+    });
+
+    document.querySelectorAll("[data-day-pill]").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        state.dayFilter = pill.dataset.dayPill;
+        syncDayPills();
+        filterItinerary();
+      });
+    });
+
+    /* =========================================================
+       5. Render Itinerary (Airbnb Property-Card Structure)
+       ========================================================= */
+    function renderItinerary() {
+      const savedSet = getSavedSet();
+      const r = state.rate;
+
+      document.getElementById("itinerary-mount").innerHTML = ITINERARY_DATA.map((day) => `
+        <section class="day-section" data-day="${day.dayId}">
+          <div class="section-head">
+            <h2 class="section-title">${day.heading}</h2>
+            <div class="section-subtotal">식비·주류 <strong>${day.mealSubtotal}¥</strong> · 입장료 <strong>${day.ticketSubtotal}¥</strong></div>
           </div>
-          <div class="card-grid">
-            ${day.items.map((item) => `
-              <article class="ab-card">
-                <div>
-                  <div class="card-top-bar">
-                    <div class="card-badges">
-                      <span class="${item.badgeType === "float" ? "float-badge" : item.badgeType === "warn" ? "warn-badge" : "soft-badge"}">${item.badge}</span>
-                      ${item.subBadge ? `<span class="${item.subBadgeWarn ? "warn-badge" : "soft-badge"}">${item.subBadge}</span>` : ""}
+          <div class="listing-grid">
+            ${day.items.map((item) => {
+              let priceHtml = "";
+              if (item.cny !== undefined) {
+                const krw = Math.round(item.cny * r);
+                const prefix = item.pricePrefix || "";
+                priceHtml = `<span class="meta-price-strong">${prefix}${item.cny}¥ · 약 ${fmt(krw)}원</span><span>${item.priceSub}</span>`;
+              } else {
+                priceHtml = `<span class="meta-price-strong">${item.priceMain}</span><span>${item.priceSub}</span>`;
+              }
+
+              const catGroup = item.timeCat.includes("관광") ? "관광·포토"
+                : item.timeCat.includes("식사") ? "식사·주류"
+                : item.timeCat.includes("카페") ? "카페·티"
+                : "이동·체크인";
+
+              return `
+                <article class="property-card" data-id="${item.id}" data-cat="${catGroup}">
+                  <div class="property-photo-plate">
+                    ${getCategoryIllustration(item.art)}
+                    <span class="guest-favorite-badge">${item.badge}</span>
+                    <button type="button" class="heart-target ${savedSet.has(item.id) ? "saved" : ""}" data-heart="${item.id}" aria-label="저장하기">
+                      ${heartMarkup()}
+                    </button>
+                  </div>
+
+                  <div class="property-meta">
+                    <div class="meta-row-1">
+                      <div>
+                        <h3 class="property-title">${item.title}</h3>
+                        <div class="property-cn">${item.cn}</div>
+                      </div>
+                      <span class="ink-rating">★ ${item.rating}</span>
                     </div>
-                    <button type="button" class="heart-btn ${savedSet.has(item.id) ? "saved" : ""}" data-heart="${item.id}" aria-label="저장">${heartSvg()}</button>
+
+                    <div class="meta-time-cat">${item.timeCat}</div>
+
+                    <div class="meta-distances">
+                      <div>${item.distPrev}</div>
+                      <div>${item.distHotel}</div>
+                    </div>
+
+                    <p class="meta-tip">${item.tip}</p>
+
+                    <div class="meta-price-line">${priceHtml}</div>
+
+                    <div class="card-cta-row">
+                      <a class="btn-primary-rausch" href="${gmapLink(item.gmap)}" target="_blank" rel="noopener">구글맵</a>
+                      <a class="btn-secondary-ink" href="${amapLink(item.amap)}" target="_blank" rel="noopener">고덕지도</a>
+                      <button type="button" class="btn-copy-soft" data-copy="${item.cn}">중문 복사</button>
+                    </div>
                   </div>
-                  <div class="card-time">${item.time}</div>
-                  <h4 class="card-title">${item.name}<span class="card-cn">${item.cn}</span></h4>
-                  <p class="card-desc">${item.desc}</p>
-                  <div class="dist-box">
-                    <div class="dist-line"><span class="dist-tag">직전→여기</span><span>${item.distPrev}</span></div>
-                    <div class="dist-line"><span class="dist-tag">숙소 기준</span><span>${item.distHotel}</span></div>
-                  </div>
-                </div>
-                <div class="action-row">
-                  <a class="btn-amap" href="${amapUrl(item.amap)}" target="_blank" rel="noopener">고덕지도</a>
-                  <a class="btn-outline" href="${gmapUrl(item.gmap)}" target="_blank" rel="noopener">구글맵</a>
-                  <button type="button" class="btn-outline" data-copy="${item.cn}">상호 복사</button>
-                </div>
-              </article>
-            `).join("")}
+                </article>
+              `;
+            }).join("")}
+          </div>
+        </section>
+      `).join("");
+
+      filterItinerary();
+    }
+
+    function filterItinerary() {
+      const savedSet = getSavedSet();
+      let totalShown = 0;
+
+      document.querySelectorAll("#itinerary-mount .day-section").forEach((sec) => {
+        const dayOk = state.dayFilter === "all" || sec.dataset.day === state.dayFilter;
+        let secShown = 0;
+
+        sec.querySelectorAll(".property-card").forEach((card) => {
+          const catOk = state.catFilter === "all" || card.dataset.cat === state.catFilter;
+          const saveOk = !state.savedOnly || savedSet.has(card.dataset.id);
+          const show = dayOk && catOk && saveOk;
+          card.classList.toggle("hidden", !show);
+          if (show) {
+            secShown++;
+            totalShown++;
+          }
+        });
+
+        sec.classList.toggle("hidden", secShown === 0);
+      });
+
+      document.getElementById("itinerary-empty").classList.toggle("show", totalShown === 0);
+      updateSavedHeader();
+    }
+
+    /* =========================================================
+       6. Render Dining, Cafes & Nightlife
+       ========================================================= */
+    function renderDining() {
+      const savedSet = getSavedSet();
+      const r = state.rate;
+      const groups = [
+        { key: "food", title: "추천 맛집 (6)", sub: "정찰제 · 쾌적한 실내 검증 매장" },
+        { key: "cafe", title: "카페·티 (4)", sub: "팔대관 오션뷰 · 완샹청 스페셜티" },
+        { key: "night", title: "나이트라이프 (3)", sub: "스난구 중심 · 여권 실물 지참" }
+      ];
+
+      document.getElementById("dining-mount").innerHTML = groups.map((g) => {
+        const list = DINING_DATA.filter((d) => d.group === g.key);
+        return `
+          <section class="day-section" data-dining-group="${g.key}">
+            <div class="section-head">
+              <h2 class="section-title">${g.title}</h2>
+              <div class="section-subtotal">${g.sub}</div>
+            </div>
+            <div class="listing-grid">
+              ${list.map((d) => {
+                const krw = Math.round(d.cny * r);
+                return `
+                  <article class="property-card" data-id="${d.id}">
+                    <div class="property-photo-plate">
+                      ${getCategoryIllustration(d.art)}
+                      <span class="guest-favorite-badge">${d.badge}</span>
+                      <button type="button" class="heart-target ${savedSet.has(d.id) ? "saved" : ""}" data-heart="${d.id}" aria-label="저장하기">
+                        ${heartMarkup()}
+                      </button>
+                    </div>
+
+                    <div class="property-meta">
+                      <div class="meta-row-1">
+                        <div>
+                          <h3 class="property-title">${d.title}</h3>
+                          <div class="property-cn">${d.cn}</div>
+                        </div>
+                        <span class="ink-rating">★ ${d.rating}</span>
+                      </div>
+
+                      <div class="meta-time-cat">${d.subMeta}</div>
+                      <p class="meta-tip">${d.tip}</p>
+
+                      <div class="meta-price-line">
+                        <span class="meta-price-strong">${d.cny}¥ · 약 ${fmt(krw)}원</span><span>${d.priceUnit}</span>
+                      </div>
+
+                      <div class="card-cta-row">
+                        <a class="btn-primary-rausch" href="${gmapLink(d.gmap)}" target="_blank" rel="noopener">구글맵</a>
+                        <a class="btn-secondary-ink" href="${amapLink(d.amap)}" target="_blank" rel="noopener">고덕지도</a>
+                        <button type="button" class="btn-copy-soft" data-copy="${d.cn}">중문 복사</button>
+                      </div>
+                    </div>
+                  </article>
+                `;
+              }).join("")}
+            </div>
+          </section>
+        `;
+      }).join("");
+
+      filterDining();
+    }
+
+    function filterDining() {
+      const savedSet = getSavedSet();
+      let totalShown = 0;
+
+      document.querySelectorAll("#dining-mount .day-section").forEach((sec) => {
+        const groupOk = state.diningFilter === "all" || sec.dataset.diningGroup === state.diningFilter;
+        let secShown = 0;
+
+        sec.querySelectorAll(".property-card").forEach((card) => {
+          const saveOk = !state.savedOnly || savedSet.has(card.dataset.id);
+          const show = groupOk && saveOk;
+          card.classList.toggle("hidden", !show);
+          if (show) {
+            secShown++;
+            totalShown++;
+          }
+        });
+
+        sec.classList.toggle("hidden", secShown === 0);
+      });
+
+      document.getElementById("dining-empty").classList.toggle("show", totalShown === 0);
+      updateSavedHeader();
+    }
+
+    document.querySelectorAll("[data-dining-pill]").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        state.diningFilter = pill.dataset.diningPill;
+        document.querySelectorAll("[data-dining-pill]").forEach((p) => p.classList.remove("active"));
+        pill.classList.add("active");
+        filterDining();
+      });
+    });
+
+    /* =========================================================
+       7. Budget & FX Logic (Exact Sync: 999,075 KRW / 1,585 CNY Default)
+       ========================================================= */
+    const rateInput = document.getElementById("input-fx-rate");
+    const fxCnyBox = document.getElementById("fx-cny-box");
+    const fxKrwBox = document.getElementById("fx-krw-box");
+
+    function updateFeeVerdict(cnyVal) {
+      const val = Math.max(0, Number(cnyVal) || 0);
+      const krw = Math.round(val * state.rate);
+      const box = document.getElementById("fee-verdict-box");
+
+      if (val > 200) {
+        const feeKrw = Math.round(krw * 0.03);
+        const totalWithFee = krw + feeKrw;
+        box.textContent = `200¥ 초과 · 3% 수수료 발생 (+${fmt(feeKrw)}원 → 약 ${fmt(totalWithFee)}원, 분할 결제 권장)`;
+        box.classList.add("warning");
+      } else {
+        box.textContent = `200¥ 이하 · 카드 수수료 0% (약 ${fmt(krw)}원)`;
+        box.classList.remove("warning");
+      }
+    }
+
+    function syncFxFromCny(cny) {
+      const v = Math.max(0, Number(cny) || 0);
+      fxCnyBox.value = v;
+      fxKrwBox.value = Math.round(v * state.rate);
+      updateFeeVerdict(v);
+    }
+
+    function syncFxFromKrw(krw) {
+      const v = Math.max(0, Number(krw) || 0);
+      const cny = Number((v / state.rate).toFixed(1));
+      fxKrwBox.value = v;
+      fxCnyBox.value = cny;
+      updateFeeVerdict(cny);
+    }
+
+    function recalculateBudget() {
+      const r = state.rate;
+      const mealCny = 1100;
+      const ticketCny = 35 + (state.addSky ? 60 : 0);
+      const transitCny = 330 + (state.addDidi ? 204 : 0);
+      const reserveCny = 120;
+
+      const localCny = mealCny + ticketCny + transitCny + reserveCny; // 1,585¥ default
+      const localKrw = Math.round(localCny * r);                      // 309,075원 default
+      const grandTotalKrw = state.domesticKrw + localKrw;            // 999,075원 default
+      const dailyAvgKrw = Math.round(grandTotalKrw / 4);             // 249,769원 default
+
+      document.getElementById("hero-grand-total").textContent = fmt(grandTotalKrw) + "원";
+      document.getElementById("hero-rate-disp").textContent = r;
+      document.getElementById("stat-local-cny").textContent = fmt(localCny) + "¥";
+      document.getElementById("stat-daily-avg").textContent = fmt(dailyAvgKrw) + "원";
+
+      document.getElementById("card-local-krw").textContent = fmt(localKrw) + "원";
+      document.getElementById("card-local-cny-badge").textContent = fmt(localCny) + "¥";
+
+      const rows = [
+        {
+          icon: '<path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.2-1.1.6L3 8l6 5-3 3-3-1-1 1 4 2 2 4 1-1-1-3 3-3 5 6 1.2-.7c.4-.2.7-.6.6-1.1z"/>',
+          name: "항공 · 숙소 사전 결제",
+          sub: "SC4616/4613 왕복 + 홀리데이 인 시티 센터 3박",
+          cnyText: "사전 결제",
+          krwText: fmt(state.domesticKrw) + "원"
+        },
+        {
+          icon: '<path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/>',
+          name: "식비 · 주류 10개 일정 합계",
+          sub: "카이하이 · 추안거 · 딤섬 · 원장 생맥주 · 하이디라오 · 카페",
+          cnyText: fmt(mealCny) + "¥",
+          krwText: fmt(Math.round(mealCny * r)) + "원"
+        },
+        {
+          icon: '<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/>',
+          name: state.addSky ? "관광지 입장권 (운상해천 포함)" : "관광지 유료 입장권 3곳",
+          sub: state.addSky ? "독일 총독부 15¥ + 신호산 10¥ + 화석루 10¥ + 운상해천 60¥" : "독일 총독부 15¥ + 신호산 전망대 10¥ + 화석루 10¥",
+          cnyText: fmt(ticketCny) + "¥",
+          krwText: fmt(Math.round(ticketCny * r)) + "원"
+        },
+        {
+          icon: '<rect x="3" y="11" width="18" height="7" rx="2"/><path d="M5 11l2-5h10l2 5"/><circle cx="7.5" cy="15" r="1"/><circle cx="16.5" cy="15" r="1"/>',
+          name: state.addDidi ? "공항 왕복 디디 + 시내 택시" : "공항철도 · 디디 택시 교통비",
+          sub: state.addDidi ? "공항 왕복 디디 220¥ + 시내 디디 314¥" : "공항철도 왕복 16¥ + 시내 디디 택시 314¥",
+          cnyText: fmt(transitCny) + "¥",
+          krwText: fmt(Math.round(transitCny * r)) + "원"
+        },
+        {
+          icon: '<path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/>',
+          name: "비상 예비비 · 기념품",
+          sub: "편의점 생수 · 칭다오 한정 굿즈 · 예비 현금",
+          cnyText: fmt(reserveCny) + "¥",
+          krwText: fmt(Math.round(reserveCny * r)) + "원"
+        }
+      ];
+
+      document.getElementById("amenity-breakdown-list").innerHTML = rows.map((row) => `
+        <div class="amenity-row">
+          <div class="amenity-left">
+            <svg viewBox="0 0 24 24" aria-hidden="true">${row.icon}</svg>
+            <div>
+              <span class="amenity-name">${row.name}</span>
+              <span class="amenity-sub">${row.sub}</span>
+            </div>
+          </div>
+          <div class="amenity-amount">
+            <span class="amenity-cny">${row.cnyText}</span>
+            <span class="amenity-krw">${row.krwText}</span>
           </div>
         </div>
       `).join("");
 
-      // Dining
-      document.getElementById("dining-container").innerHTML = DINING_DATA.map((d) => `
-        <article class="ab-card">
-          <div>
-            <div class="card-top-bar">
-              <span class="float-badge">${d.badge}</span>
-              <button type="button" class="heart-btn ${savedSet.has(d.id) ? "saved" : ""}" data-heart="${d.id}" aria-label="저장">${heartSvg()}</button>
-            </div>
-            <h3 class="card-title">${d.name}<span class="card-cn">${d.cn}</span></h3>
-            <p class="card-meta-line">${d.category}</p>
-            <p class="card-desc"><strong>대표 메뉴:</strong> ${d.menu} · <strong>${d.price}</strong></p>
-            <div class="dist-box">
-              <div class="dist-line"><span class="dist-tag">숙소 기준</span><span>${d.dist}</span></div>
-            </div>
-          </div>
-          <div class="action-row">
-            <a class="btn-amap" href="${amapUrl(d.amap)}" target="_blank" rel="noopener">고덕지도</a>
-            <a class="btn-outline" href="${gmapUrl(d.gmap)}" target="_blank" rel="noopener">구글맵</a>
-            <button type="button" class="btn-outline" data-copy="${d.cn}">상호 복사</button>
-          </div>
-        </article>
-      `).join("");
-
-      // Cafes
-      document.getElementById("cafes-container").innerHTML = CAFES_DATA.map((c) => `
-        <article class="ab-card">
-          <div>
-            <div class="card-top-bar">
-              <span class="float-badge">${c.badge}</span>
-              <button type="button" class="heart-btn ${savedSet.has(c.id) ? "saved" : ""}" data-heart="${c.id}" aria-label="저장">${heartSvg()}</button>
-            </div>
-            <h3 class="card-title">${c.name}<span class="card-cn">${c.cn}</span></h3>
-            <p class="card-desc">${c.desc}</p>
-            <p class="card-meta-line"><strong>추천:</strong> ${c.menu}</p>
-            <div class="dist-box">
-              <div class="dist-line"><span class="dist-tag">위치</span><span>${c.dist}</span></div>
-            </div>
-          </div>
-          <div class="action-row">
-            <a class="btn-amap" href="${amapUrl(c.amap)}" target="_blank" rel="noopener">고덕지도</a>
-            <a class="btn-outline" href="${gmapUrl(c.gmap)}" target="_blank" rel="noopener">구글맵</a>
-            <button type="button" class="btn-outline" data-copy="${c.cn}">상호 복사</button>
-          </div>
-        </article>
-      `).join("");
-
-      // Nightlife
-      document.getElementById("nightlife-container").innerHTML = NIGHTLIFE_DATA.map((n) => `
-        <article class="ab-card">
-          <div>
-            <h4 class="card-title">${n.name}</h4>
-            <p class="card-desc">${n.sub}</p>
-          </div>
-          <div class="action-row">
-            <a class="btn-amap" href="${amapUrl(n.amap)}" target="_blank" rel="noopener">고덕지도</a>
-            <button type="button" class="btn-outline" data-copy="${n.cn}">상호 복사</button>
-          </div>
-        </article>
-      `).join("");
+      renderItinerary();
+      renderDining();
+      syncFxFromCny(fxCnyBox.value);
     }
 
-    /* =========================================================
-       4. Budget & Alipay 200¥ Fee Calculator
-       ========================================================= */
-    const budgetState = {
-      domestic: 690000,
-      food: 1100,
-      transit: 420,
-      sky: 0,
-      etc: 120,
-      rate: 195
-    };
+    document.getElementById("toggle-sky").addEventListener("change", (e) => {
+      state.addSky = e.target.checked;
+      recalculateBudget();
+    });
 
-    const rateInput = document.getElementById("rate-input");
-    const cnyInput = document.getElementById("cny-input");
-
-    function updateBudgetUI() {
-      const localCny = budgetState.food + budgetState.transit + budgetState.sky + budgetState.etc;
-      const localKrw = Math.round(localCny * budgetState.rate);
-      const totalKrw = budgetState.domestic + localKrw;
-
-      document.getElementById("hero-total-krw").textContent = totalKrw.toLocaleString("ko-KR") + "원";
-      document.getElementById("hero-local-cny").textContent = localCny.toLocaleString("ko-KR") + "¥";
-      document.getElementById("hero-local-krw").textContent = localKrw.toLocaleString("ko-KR") + "원";
-
-      updateConverterUI();
-    }
-
-    function updateConverterUI() {
-      const cny = Math.max(0, Number(cnyInput.value) || 0);
-      const krw = Math.round(cny * budgetState.rate);
-      document.getElementById("conv-krw-out").textContent = krw.toLocaleString("ko-KR") + "원";
-      document.getElementById("conv-sub-out").textContent = `적용 환율 1¥ = ${budgetState.rate}원 기준`;
-
-      const warnEl = document.getElementById("fee-warning");
-      if (cny > 200) {
-        const feeKrw = Math.round(krw * 0.03);
-        warnEl.textContent = `건당 200위안 초과! 알리페이 해외카드 3% 수수료(+약 ${feeKrw.toLocaleString("ko-KR")}원)가 부과됩니다. 200¥ 이하로 나눠 결제하세요.`;
-        warnEl.classList.add("show");
-      } else {
-        warnEl.classList.remove("show");
-      }
-    }
-
-    document.querySelectorAll(".toggle-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const opt = btn.dataset.opt;
-        budgetState[opt] = Number(btn.dataset.val);
-        document.querySelectorAll(`.toggle-btn[data-opt="${opt}"]`).forEach((b) => {
-          b.classList.toggle("active", b === btn);
-        });
-        updateBudgetUI();
-      });
+    document.getElementById("toggle-didi").addEventListener("change", (e) => {
+      state.addDidi = e.target.checked;
+      recalculateBudget();
     });
 
     rateInput.addEventListener("input", () => {
-      budgetState.rate = Math.max(100, Number(rateInput.value) || 195);
-      updateBudgetUI();
+      const val = Number(rateInput.value);
+      if (val >= 100 && val <= 350) {
+        state.rate = val;
+        recalculateBudget();
+      }
     });
 
-    cnyInput.addEventListener("input", updateConverterUI);
+    fxCnyBox.addEventListener("input", () => syncFxFromCny(fxCnyBox.value));
+    fxKrwBox.addEventListener("input", () => syncFxFromKrw(fxKrwBox.value));
 
-    document.querySelectorAll(".preset-chip").forEach((chip) => {
-      chip.addEventListener("click", () => {
-        cnyInput.value = chip.dataset.preset;
-        updateConverterUI();
-      });
+    document.querySelectorAll("[data-fx-preset]").forEach((btn) => {
+      btn.addEventListener("click", () => syncFxFromCny(btn.dataset.fxPreset));
     });
 
     /* =========================================================
-       5. Checklist (localStorage persisted)
+       8. Checklist (localStorage Persistence)
        ========================================================= */
-    const checklistWrap = document.getElementById("checklist-container");
-
-    function renderChecklist() {
-      const doneSet = new Set(loadList(CHECK_KEY));
-      checklistWrap.innerHTML = CHECKLIST_ITEMS.map((text, idx) => `
-        <label class="amenity-row ${doneSet.has(idx) ? "done" : ""}">
-          <input type="checkbox" data-check="${idx}" ${doneSet.has(idx) ? "checked" : ""} />
-          <span>${text}</span>
-        </label>
-      `).join("");
-
-      const count = doneSet.size;
-      const total = CHECKLIST_ITEMS.length;
-      document.getElementById("check-progress-text").textContent = `${count} / ${total} 완료`;
-      document.getElementById("check-progress-bar").style.width = `${Math.round((count / total) * 100)}%`;
+    function loadChecklist() {
+      try {
+        const raw = localStorage.getItem(STORAGE_CHECK);
+        const parsed = raw ? JSON.parse(raw) : null;
+        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      } catch (e) {}
+      return DEFAULT_CHECKLIST.map((x) => ({ ...x }));
     }
 
-    checklistWrap.addEventListener("change", (e) => {
-      const cb = e.target.closest("input[data-check]");
-      if (!cb) return;
-      const doneSet = new Set(loadList(CHECK_KEY));
-      const idx = Number(cb.dataset.check);
-      if (cb.checked) doneSet.add(idx);
-      else doneSet.delete(idx);
-      saveList(CHECK_KEY, [...doneSet]);
-      renderChecklist();
+    function saveChecklist(list) {
+      try {
+        localStorage.setItem(STORAGE_CHECK, JSON.stringify(list));
+      } catch (e) {}
+    }
+
+    function renderChecklist() {
+      const list = loadChecklist();
+      const groups = ["결제 · 앱", "서류 · 통신", "겨울 방한", "직접 추가"];
+      const doneCount = list.filter((i) => i.done).length;
+      const pct = list.length ? Math.round((doneCount / list.length) * 100) : 0;
+
+      document.getElementById("check-summary-label").textContent = `${doneCount} / ${list.length} 완료 (${pct}%)`;
+      const fill = document.getElementById("check-progress-fill");
+      fill.style.width = pct + "%";
+      fill.classList.toggle("done-all", doneCount === list.length && list.length > 0);
+
+      document.getElementById("checklist-mount").innerHTML = groups.map((grp) => {
+        const items = list.filter((i) => i.group === grp);
+        if (!items.length) return "";
+        return `
+          <div class="check-cat-block">
+            <h3 class="check-cat-title">${grp}</h3>
+            <div class="check-list-rows">
+              ${items.map((item) => `
+                <div class="check-item-row ${item.done ? "checked" : ""}">
+                  <label class="check-item-label">
+                    <input type="checkbox" data-ck-id="${item.id}" ${item.done ? "checked" : ""} />
+                    <span class="check-item-text">${item.text}</span>
+                  </label>
+                  ${item.custom ? `<button type="button" class="check-del-btn" data-ck-del="${item.id}" aria-label="삭제">×</button>` : ""}
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    document.getElementById("checklist-mount").addEventListener("change", (e) => {
+      const box = e.target.closest("input[data-ck-id]");
+      if (!box) return;
+      const list = loadChecklist();
+      const item = list.find((i) => i.id === box.dataset.ckId);
+      if (item) {
+        item.done = box.checked;
+        saveChecklist(list);
+        renderChecklist();
+      }
     });
 
-    document.getElementById("reset-check-btn").addEventListener("click", () => {
-      saveList(CHECK_KEY, []);
+    document.getElementById("checklist-mount").addEventListener("click", (e) => {
+      const del = e.target.closest("[data-ck-del]");
+      if (!del) return;
+      const list = loadChecklist().filter((i) => i.id !== del.dataset.ckDel);
+      saveChecklist(list);
+      renderChecklist();
+      showToast("항목을 삭제했습니다.");
+    });
+
+    document.getElementById("check-add-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const input = document.getElementById("check-new-input");
+      const val = input.value.trim();
+      if (!val) return;
+      const list = loadChecklist();
+      list.push({
+        id: "ck-" + Date.now(),
+        group: "직접 추가",
+        text: val,
+        done: false,
+        custom: true
+      });
+      saveChecklist(list);
+      input.value = "";
+      renderChecklist();
+      showToast("체크리스트에 추가했습니다.");
+    });
+
+    document.getElementById("check-reset-btn").addEventListener("click", () => {
+      saveChecklist(DEFAULT_CHECKLIST.map((x) => ({ ...x })));
       renderChecklist();
       showToast("체크리스트를 초기화했습니다.");
     });
 
     /* =========================================================
-       6. Global Event Delegation, Navigation & Offline Status
+       9. Airbnb Search & Quick FX Modal (Triggered by Rausch Orb)
        ========================================================= */
-    // Day Filter
-    document.querySelectorAll(".filter-pill").forEach((pill) => {
-      pill.addEventListener("click", () => {
-        const target = pill.dataset.dayFilter;
-        document.querySelectorAll(".filter-pill").forEach((p) => p.classList.remove("active"));
-        pill.classList.add("active");
-        document.querySelectorAll(".day-block").forEach((block) => {
-          block.classList.toggle("hidden", target !== "all" && block.dataset.day !== target);
-        });
-      });
+    const searchModal = document.getElementById("search-modal");
+    const modalKeywordInput = document.getElementById("modal-keyword-input");
+    const modalCnyInput = document.getElementById("modal-cny");
+    const modalKrwInput = document.getElementById("modal-krw");
+
+    function openSearchModal() {
+      searchModal.classList.add("open");
+      modalCnyInput.value = 100;
+      modalKrwInput.value = 100 * state.rate;
+      renderModalHits("");
+      setTimeout(() => modalKeywordInput.focus(), 50);
+    }
+
+    function closeSearchModal() {
+      searchModal.classList.remove("open");
+    }
+
+    function renderModalHits(query) {
+      const q = query.trim().toLowerCase();
+      const allPlaces = [
+        ...ITINERARY_DATA.flatMap((d) => d.items.map((i) => ({ title: i.title, cn: i.cn, sub: d.heading.split("—")[0].trim() + " · " + i.timeCat, gmap: i.gmap }))),
+        ...DINING_DATA.map((d) => ({ title: d.title, cn: d.cn, sub: d.subMeta, gmap: d.gmap }))
+      ];
+
+      const filtered = q
+        ? allPlaces.filter((p) => p.title.toLowerCase().includes(q) || p.cn.toLowerCase().includes(q) || p.sub.toLowerCase().includes(q)).slice(0, 6)
+        : allPlaces.slice(0, 4);
+
+      document.getElementById("modal-search-hits").innerHTML = filtered.length
+        ? filtered.map((p) => `
+            <div class="search-hit">
+              <div>
+                <div class="search-hit-title">${p.title}</div>
+                <div class="search-hit-sub">${p.cn} · ${p.sub}</div>
+              </div>
+              <a class="btn-primary-rausch" style="min-height: 40px; font-size: 13px; padding: 0 12px;" href="${gmapLink(p.gmap)}" target="_blank" rel="noopener">구글맵</a>
+            </div>
+          `).join("")
+        : '<div style="font-size: 13.5px; color: var(--muted); padding: 8px 0;">검색 결과가 없습니다.</div>';
+    }
+
+    document.getElementById("open-search-orb").addEventListener("click", openSearchModal);
+    document.getElementById("open-modal-from-base").addEventListener("click", openSearchModal);
+    document.getElementById("close-search-modal").addEventListener("click", closeSearchModal);
+
+    searchModal.addEventListener("click", (e) => {
+      if (e.target === searchModal) closeSearchModal();
     });
 
-    // Heart Save & Copy Delegation
+    modalKeywordInput.addEventListener("input", () => renderModalHits(modalKeywordInput.value));
+    modalCnyInput.addEventListener("input", () => {
+      const c = Math.max(0, Number(modalCnyInput.value) || 0);
+      modalKrwInput.value = Math.round(c * state.rate);
+    });
+    modalKrwInput.addEventListener("input", () => {
+      const k = Math.max(0, Number(modalKrwInput.value) || 0);
+      modalCnyInput.value = Number((k / state.rate).toFixed(1));
+    });
+
+    /* =========================================================
+       10. Global Delegated Clicks (Heart Save, Copy) & Offline Check
+       ========================================================= */
     document.addEventListener("click", (e) => {
-      const heart = e.target.closest(".heart-btn");
-      if (heart) {
-        const id = heart.dataset.heart;
-        const savedSet = new Set(loadList(SAVED_KEY));
-        if (savedSet.has(id)) {
-          savedSet.delete(id);
-          heart.classList.remove("saved");
+      const heartBtn = e.target.closest(".heart-target");
+      if (heartBtn) {
+        const id = heartBtn.dataset.heart;
+        const set = getSavedSet();
+        if (set.has(id)) {
+          set.delete(id);
           showToast("저장을 해제했습니다.");
         } else {
-          savedSet.add(id);
-          heart.classList.add("saved");
+          set.add(id);
           showToast("관심 장소에 저장했습니다.");
         }
-        saveList(SAVED_KEY, [...savedSet]);
+        setSavedSet(set);
+        document.querySelectorAll(`.heart-target[data-heart="${id}"]`).forEach((el) => {
+          el.classList.toggle("saved", set.has(id));
+        });
+        updateSavedHeader();
+        if (state.savedOnly) {
+          filterItinerary();
+          filterDining();
+        }
         return;
       }
 
       const copyBtn = e.target.closest("[data-copy]");
       if (copyBtn) {
-        copyText(copyBtn.dataset.copy);
+        copyChinese(copyBtn.dataset.copy);
       }
     });
 
-    // Search Pill Orb -> Smooth Scroll to Quick Converter
-    document.getElementById("orb-converter").addEventListener("click", () => {
-      const el = document.getElementById("quick-converter");
-      if (el) {
-        el.scrollIntoView({ behavior: "smooth", block: "center" });
-        setTimeout(() => cnyInput.focus(), 450);
-      }
-    });
-
-    // Top Nav Active Tab Highlight on Click & Scroll
-    const navTabs = document.querySelectorAll(".nav-tab");
-    navTabs.forEach((tab) => {
-      tab.addEventListener("click", () => {
-        navTabs.forEach((t) => t.classList.remove("active"));
-        tab.classList.add("active");
-      });
-    });
-
-    // Scroll-to-Top Floating Button
-    const scrollTopBtn = document.getElementById("scroll-top-btn");
-    window.addEventListener("scroll", () => {
-      scrollTopBtn.classList.toggle("visible", window.scrollY > 300);
-    }, { passive: true });
-    scrollTopBtn.addEventListener("click", () => {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
-
-    // Offline Detection
-    const offlineBanner = document.getElementById("offline-banner");
-    function updateOnline() {
-      offlineBanner.style.display = navigator.onLine ? "none" : "block";
+    const offlineIndicator = document.getElementById("offline-indicator");
+    function checkOnline() {
+      offlineIndicator.classList.toggle("visible", !navigator.onLine);
     }
-    window.addEventListener("online", updateOnline);
-    window.addEventListener("offline", updateOnline);
+    window.addEventListener("online", checkOnline);
+    window.addEventListener("offline", checkOnline);
 
-    // Init
-    updateOnline();
-    renderAllCards();
-    updateBudgetUI();
+    // Initialize
+    checkOnline();
+    recalculateBudget();
     renderChecklist();
   </script>
 </body>
