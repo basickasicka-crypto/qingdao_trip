@@ -34,4 +34,1429 @@
 
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Apple SD Gothic Neo", "Noto Sans KR", sans
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--hairline-soft);
+    }
+
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--primary);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .nav-links::-webkit-scrollbar { display: none; }
+
+    .nav-link {
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      padding: 7px 11px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-link:hover {
+      background: var(--surface-soft);
+      color: var(--ink);
+    }
+
+    .btn-print {
+      border: 1px solid var(--hairline);
+      background: var(--bg);
+      color: var(--ink);
+      border-radius: var(--radius-pill);
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-print:hover {
+      border-color: var(--ink);
+      background: var(--surface-soft);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 28px 0 18px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--primary-tint);
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 28px;
+      line-height: 1.25;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-sub {
+      margin: 0;
+      font-size: 15px;
+      color: var(--muted);
+    }
+
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .summary-item {
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      background: var(--bg);
+    }
+
+    .summary-label { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+    .summary-value { font-size: 16px; font-weight: 700; color: var(--ink); }
+    .summary-note { font-size: 12px; color: var(--muted); margin-top: 3px; }
+
+    .notice-box {
+      margin-top: 16px;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      font-size: 14px;
+      color: var(--body);
+    }
+
+    .notice-title {
+      font-weight: 700;
+      color: var(--warn-text);
+      margin-bottom: 4px;
+    }
+
+    /* Main 2-Column Layout */
+    .main-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.85fr) minmax(310px, 1fr);
+      gap: 28px;
+      align-items: start;
+      padding: 8px 0 72px;
+    }
+
+    .section {
+      padding: 24px 0;
+      border-bottom: 1px solid var(--hairline-soft);
+      scroll-margin-top: 68px;
+    }
+
+    .section:last-child { border-bottom: none; }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .section h2 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .section-sub { font-size: 13px; color: var(--muted); }
+
+    /* Chips & Buttons */
+    .map-link, .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink);
+      background: var(--surface-soft);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-pill);
+      padding: 4px 10px;
+      text-decoration: none;
+      cursor: pointer;
+      vertical-align: middle;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .map-link:hover, .copy-btn:hover {
+      background: var(--surface-strong);
+      border-color: var(--ink);
+    }
+
+    .copy-btn.copied {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-soft);
+      color: var(--body);
+      border: 1px solid var(--hairline-soft);
+    }
+
+    .tag-primary {
+      background: var(--primary-tint);
+      color: var(--primary-active);
+      border-color: #ffd0da;
+    }
+
+    .tag-alert {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border-color: var(--warn-border);
+    }
+
+    /* Info Grid & Cards */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .card {
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      background: var(--bg);
+    }
+
+    .card + .card { margin-top: 14px; }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0 0 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .card p { margin: 5px 0; font-size: 14px; color: var(--body); }
+
+    .action-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      background: var(--bg);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      min-width: 520px;
+    }
+
+    th, td {
+      padding: 11px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--hairline-soft);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-soft);
+      font-weight: 600;
+      color: var(--ink);
+      font-size: 12.5px;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .row-total td {
+      background: var(--surface-soft);
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    /* Day Filter & Static Itinerary */
+    .day-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .pill-btn {
+      border: 1px solid var(--hairline);
+      background: var(--bg);
+      color: var(--ink);
+      border-radius: var(--radius-pill);
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pill-btn:hover { border-color: var(--ink); }
+    .pill-btn.active {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+    }
+
+    .day-group {
+      margin-bottom: 20px;
+    }
+
+    .day-group.hidden { display: none; }
+
+    .day-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--hairline-soft);
+      flex-wrap: wrap;
+    }
+
+    .day-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .stop-item {
+      border: 1px solid var(--hairline-soft);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      background: var(--bg);
+    }
+
+    .stop-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+
+    .stop-time { font-size: 12px; font-weight: 700; color: var(--primary); }
+    .stop-cost { font-size: 12px; font-weight: 600; color: var(--muted); }
+    .stop-name { font-size: 15px; font-weight: 700; margin: 2px 0 4px; }
+    .stop-desc { margin: 4px 0 0; font-size: 13.5px; color: var(--body); }
+
+    /* Dining Cards */
+    .dining-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .dining-card {
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      background: var(--bg);
+    }
+
+    .dining-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .dining-name { font-size: 16px; font-weight: 700; margin: 0; }
+    .dining-cn { font-size: 13px; color: var(--muted); font-weight: 500; margin-left: 6px; }
+    .dining-meta { margin: 8px 0 6px; font-size: 13px; color: var(--muted); }
+    .dining-order {
+      margin: 6px 0 8px;
+      padding: 8px 10px;
+      background: var(--surface-soft);
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      color: var(--ink);
+    }
+    .dining-note { margin: 0 0 10px; font-size: 13.5px; color: var(--body); }
+
+    /* Converter & Transit */
+    .converter-box {
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      background: var(--surface-soft);
+      margin-top: 12px;
+    }
+
+    .converter-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .input-num {
+      width: 140px;
+      height: 40px;
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-sm);
+      padding: 0 12px;
+      font-size: 15px;
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    .fee-warn {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      font-size: 13px;
+      color: var(--warn-text);
+      font-weight: 500;
+    }
+
+    .step-list {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      font-size: 13.5px;
+      color: var(--body);
+    }
+
+    .step-list li { margin-bottom: 5px; }
+
+    /* Checklist */
+    .checklist { display: flex; flex-direction: column; gap: 8px; }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 13px;
+      border: 1px solid var(--hairline-soft);
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      cursor: pointer;
+      background: var(--bg);
+      transition: background 0.12s ease;
+    }
+
+    .check-item:hover { background: var(--surface-soft); }
+
+    .check-item input {
+      width: 17px;
+      height: 17px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .check-item.done span {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    /* Sticky Sidebar Calculator */
+    .sidebar {
+      position: sticky;
+      top: 74px;
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      background: var(--bg);
+      box-shadow: var(--shadow-float);
+    }
+
+    .budget-total {
+      font-size: 26px;
+      font-weight: 800;
+      margin: 4px 0 2px;
+      letter-spacing: -0.02em;
+    }
+
+    .budget-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin: 0 0 14px;
+    }
+
+    .calc-group {
+      margin-bottom: 12px;
+    }
+
+    .calc-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .toggle-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .toggle-btn {
+      border: 1px solid var(--hairline);
+      background: var(--bg);
+      color: var(--ink);
+      border-radius: var(--radius-sm);
+      padding: 8px 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      line-height: 1.3;
+    }
+
+    .toggle-btn.active {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+    }
+
+    .budget-list {
+      list-style: none;
+      padding: 0;
+      margin: 14px 0;
+      border-top: 1px solid var(--hairline-soft);
+    }
+
+    .budget-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--hairline-soft);
+      font-size: 13.5px;
+    }
+
+    .savings-pill {
+      display: none;
+      margin-bottom: 12px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-border);
+      color: var(--ok-text);
+      font-size: 12.5px;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .btn-primary {
+      width: 100%;
+      height: 42px;
+      border: none;
+      border-radius: var(--radius-sm);
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover { background: var(--primary-active); }
+
+    .footnote {
+      margin: 12px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    @media (max-width: 920px) {
+      .main-grid { grid-template-columns: 1fr; }
+      .sidebar { position: static; }
+      .summary-strip { grid-template-columns: repeat(2, 1fr); }
+      .info-grid { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      .topbar, .day-tabs, .btn-primary, .converter-box { display: none !important; }
+      .day-group.hidden { display: block !important; }
+      .main-grid { display: block; }
+      .sidebar { box-shadow: none; margin-top: 20px; page-break-inside: avoid; }
+      .card, .stop-item, .dining-card { page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">칭다오 3박 4일</a>
+      <nav class="nav-links" aria-label="주요 섹션">
+        <a class="nav-link" href="#logistics">항공·숙소</a>
+        <a class="nav-link" href="#budget-table">항목별 예산</a>
+        <a class="nav-link" href="#itinerary">3박 4일 일정</a>
+        <a class="nav-link" href="#dining">맛집·양꼬치</a>
+        <a class="nav-link" href="#payment">결제·교통</a>
+        <a class="nav-link" href="#checklist">체크리스트</a>
+      </nav>
+      <button type="button" class="btn-print" onclick="window.print()">인쇄 / PDF 저장</button>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <section class="hero">
+      <span class="hero-badge">2026.12.31(목) – 2027.01.03(일) · 3박 4일</span>
+      <h1>연말 칭다오 3박 4일 여행 대시보드</h1>
+      <p class="hero-sub">스난구 중심 효율 동선 · 성인 남성(178cm · 80kg) 넉넉 식비 반영 · 알리페이 QR 중심 실전 가이드</p>
+
+      <div class="summary-strip">
+        <div class="summary-item">
+          <div class="summary-label">항공 (산둥항공)</div>
+          <div class="summary-value">약 385,000원</div>
+          <div class="summary-note">SC4616 · SC4613 직항</div>
+        </div>
+        <div class="summary-item">
+          <div class="summary-label">숙소 (3박)</div>
+          <div class="summary-value">약 262,000원</div>
+          <div class="summary-note">홀리데이 인 칭다오 시티 센터</div>
+        </div>
+        <div class="summary-item">
+          <div class="summary-label">1인 총 예상 경비</div>
+          <div class="summary-value">약 970,300원</div>
+          <div class="summary-note">식비 900위안 · 디디 택시 기준</div>
+        </div>
+        <div class="summary-item">
+          <div class="summary-label">결제 · 교통</div>
+          <div class="summary-value">알리페이 QR</div>
+          <div class="summary-note">실물 교통카드 X · 비상금 200~300¥</div>
+        </div>
+      </div>
+
+      <div class="notice-box" role="note">
+        <div class="notice-title">핵심 공지 · 칭다오 맥주박물관 휴관 & 대체 동선</div>
+        칭다오 맥주박물관(青岛啤酒博物馆)은 유지보수 휴관 기간(2026.12.01~2027.06.30) 안내가 있어,
+        <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Signal+Hill+Park+Qingdao" target="_blank" rel="noopener">신호산 공원</a> 전망,
+        <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Dengzhou+Road+Beer+Street+Qingdao" target="_blank" rel="noopener">덩저우루 맥주거리</a> 산책, 현지 원장(原浆) 생맥주·양꼬치 식당으로 대체했습니다.
+      </div>
+    </section>
+
+    <div class="main-grid">
+      <div>
+        <!-- 1. 항공 & 숙소 -->
+        <section id="logistics" class="section">
+          <div class="section-head">
+            <h2>항공 및 숙소</h2>
+            <span class="section-sub">12/31 밤 도착(20:55) — 숙소 늦은 체크인 사전 메모 권장</span>
+          </div>
+
+          <div class="info-grid">
+            <div class="card">
+              <div class="card-title">
+                <span>산둥항공 왕복 직항</span>
+                <span class="tag tag-primary">약 385,000원</span>
+              </div>
+              <p><strong>가는 편 (SC4616):</strong> 12/31(목) 20:20 출발 → 20:55 도착(현지)</p>
+              <p><strong>오는 편 (SC4613):</strong> 1/03(일) 12:00 출발 → 14:25 도착(한국)</p>
+              <div class="action-row">
+                <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Incheon+International+Airport" target="_blank" rel="noopener">구글맵: 인천공항</a>
+                <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Qingdao+Jiaodong+International+Airport" target="_blank" rel="noopener">구글맵: 자오둥공항</a>
+                <button type="button" class="copy-btn" data-copy="青岛胶东国际机场">고덕지도 복사: 공항</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title">
+                <span>홀리데이 인 칭다오 시티 센터</span>
+                <span class="tag">3박 약 262,000원</span>
+              </div>
+              <p><strong>위치:</strong> 스난구 시내 중심 (5·4 광장, 완샹청 도보·짧은 택시 거리)</p>
+              <p><strong>체크인 팁:</strong> 22시 전후 도착 예정이므로 예약처에 늦은 체크인 안내를 남겨두세요.</p>
+              <div class="action-row">
+                <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Holiday+Inn+Qingdao+City+Centre" target="_blank" rel="noopener">구글맵: 숙소 보기</a>
+                <button type="button" class="copy-btn" data-copy="青岛中心假日酒店">고덕지도 복사: 青岛中心假日酒店</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. 항목별 예상 경비표 -->
+        <section id="budget-table" class="section">
+          <div class="section-head">
+            <h2>항목별 상세 예상 경비</h2>
+            <span class="section-sub">성인 남성(178cm · 80kg) 넉넉 기준 · 참고 환율 1위안 = 195원</span>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>항목</th>
+                  <th>세부 산출 기준</th>
+                  <th class="num">위안(CNY)</th>
+                  <th class="num">원화(KRW)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>항공권</strong></td>
+                  <td>산둥항공 인천↔칭다오 왕복 직항 (SC4616/SC4613)</td>
+                  <td class="num">-</td>
+                  <td class="num">385,000원</td>
+                </tr>
+                <tr>
+                  <td><strong>숙소 (3박)</strong></td>
+                  <td>홀리데이 인 칭다오 시티 센터 (1인 단독 기준 / 2인 분담 시 131,000원)</td>
+                  <td class="num">-</td>
+                  <td class="num">262,000원</td>
+                </tr>
+                <tr>
+                  <td><strong>식비 · 생맥주</strong></td>
+                  <td>건장한 성인 남성(178cm/80kg) 넉넉 식사 + 칭다오 원장 생맥주·양꼬치·야식 포함</td>
+                  <td class="num">900¥</td>
+                  <td class="num">175,500원</td>
+                </tr>
+                <tr>
+                  <td><strong>현지 교통</strong></td>
+                  <td>공항↔숙소 디디 택시 왕복(약 280~300¥) + 시내 지하철·디디 이동(약 120~140¥)</td>
+                  <td class="num">420¥</td>
+                  <td class="num">81,900원</td>
+                </tr>
+                <tr>
+                  <td><strong>입장료 · 통신 · 보험 · 예비</strong></td>
+                  <td>신호산 공원 등 소액 입장료(40¥) + 중국 eSIM/로밍 + 여행자보험 + 간식·예비비</td>
+                  <td class="num">약 338¥ 상당</td>
+                  <td class="num">65,900원</td>
+                </tr>
+                <tr class="row-total">
+                  <td colspan="2">1인 총 예상 경비 (단독 숙소 · 공항 디디 · 넉넉 식사 기준)</td>
+                  <td class="num">-</td>
+                  <td class="num">970,300원</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 3. 3박 4일 전체 일정 (정적 렌더링 + 필터) -->
+        <section id="itinerary" class="section">
+          <div class="section-head">
+            <h2>3박 4일 상세 여행계획</h2>
+            <span class="section-sub">모든 장소 개별 구글맵 링크 및 예상 지출 포함</span>
+          </div>
+
+          <div class="day-tabs" role="tablist" aria-label="일정 날짜 필터">
+            <button type="button" class="pill-btn active" data-filter="all">전체 보기</button>
+            <button type="button" class="pill-btn" data-filter="day1">Day 1 · 12/31(목)</button>
+            <button type="button" class="pill-btn" data-filter="day2">Day 2 · 1/1(금)</button>
+            <button type="button" class="pill-btn" data-filter="day3">Day 3 · 1/2(토)</button>
+            <button type="button" class="pill-btn" data-filter="day4">Day 4 · 1/3(일)</button>
+          </div>
+
+          <!-- DAY 1 -->
+          <div class="day-group" data-day="day1">
+            <div class="day-header">
+              <h3 class="day-title">Day 1 · 12/31(목) 칭다오 도착 & 새해 카운트다운</h3>
+              <span class="tag">예상 현지 지출: 약 320¥ (62,400원)</span>
+            </div>
+            <div class="timeline">
+              <div class="stop-item">
+                <div class="stop-top">
+                  <span class="stop-time">20:20 – 20:55 (현지)</span>
+                  <span class="stop-cost">공항→숙소 디디 약 140~160¥</span>
+                </div>
+                <div class="stop-name">인천 출발(SC4616) → 자오둥 공항 도착 & 숙소 이동</div>
+                <p class="stop-desc">입국 수속 및 eSIM/알리페이 연결 확인. 심야 카운트다운까지 시간이 빠듯하므로 지하철 환승(8호선→3호선)보다 <strong>알리페이 내 디디(DiDi) 택시</strong>로 바로 이동하는 것을 추천합니다(200위안 이하라 3% 수수료 부담 적음).</p>
+                <div class="action-row">
+                  <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Incheon+International+Airport" target="_blank" rel="noopener">구글맵: 인천공항</a>
+                  <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Qingdao+Jiaodong+International+Airport" target="_blank" rel="noopener">구글맵: 자오둥공항</a>
+                </div>
+              </div>
+
+              <div class="stop-item">
+                <div class="stop-top">
+                  <span class="stop-time">22:15 – 23:00</span>
+                  <span class="stop-cost">숙박 3박 결제</span>
+                </div>
+                <div class="stop-name">홀리데이 인 칭다오 시티 센터 체크인 & 방한 준비</div>
+                <p class="stop-desc">짐을 풀고 겨울 해풍 대비 패딩·장갑·모자·핫팩을 챙겨 나옵니다. 편의점에서 물이나 간단한 간식을 미리 사두어도 좋습니다.</p>
+                <div class="action-row">
+                  <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Holiday+Inn+Qingdao+City+Centre" target="_blank" rel="noopener">구글맵: 홀리데이 인</a>
+                  <button type="button" class="copy-btn" data-copy="青岛中心假日酒店">고덕지도 복사</button>
+                </div>
+              </div>
+
+              <div class="stop-item">
+                <div class="stop-top">
+                  <span class="stop-time">23:15 – 00:20</span>
+                  <span class="stop-cost">무료 관람 · 이동 약 15¥</span>
+                </div>
+                <div class="stop-name">5·4 광장 & 올림픽 요트경기장 해안 새해 카운트다운</div>
+                <p class="stop-desc">칭다오 대표 해안 야경 스폿에서 연말 조명쇼와 새해 카운트다운 분위기를 즐깁니다. 자정 직후 택시가 잘 안 잡힐 수 있으니 도보 이동 또는 인근 야식 거리로 천천히 빠져나오세요.</p>
+                <div class="action-row">
+                  <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=May+Fourth+Square+Qingdao" target="_blank" rel="noopener">구글맵: 5·4 광장</a>
+                  <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Qingdao+Olympic+Sailing+Center" target="_blank" rel="noopener">구글맵: 올림픽 요트경기장</a>
+                  <button type="button" class="copy-btn" data-copy="五四广场">고덕지도 복사: 五四广场</button>
+                </div>
+              </div>
+
+              <div class="stop-item">
+                <div class="stop-top">
+                  <span class="stop-time">00:30 – 01:30</span>
+                  <span class="stop-cost">야식·생맥주 약 150¥ (29,250원)</span>
+                </div>
+                <div class="stop-name">스난구 / 윈샤오루 심야 양꼬치 & 칭다오 생맥주</div>
+                <p class="stop-desc">건장한 성인 남성 기준 양꼬치 12~15꼬치 + 바지락 볶음(라차오가라) + 생맥주 2잔으로 첫날 밤을 든든하게 마무리합니다.</p>
+                <div class="action-row">
+                  <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Yunxiao+Road+Food+Street+Qingdao" target="_blank" rel="noopener">구글맵: 윈샤오루 미식거리</a>
+                  <button type="button" class="copy-btn" data-copy="云霄路美食街">고덕지도 복사: 云霄路美食街</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- DAY 2 -->
+          <div class="day-group" data-day="day2">
+            <div class="day-header">
+              <h3 class="day-title">Day 2 · 1/1(금) 신년 구시가지 · 신호산 · 맥주거리</h3>
+              <span class="tag">예상 현지 지출: 약 430¥ (83,850원)</span>
+            </div>
+            <div class="timeline">
+              <div class="stop-item">
+                <div class="stop-top">
+                  <span class="stop-time">10:30 – 12:30</span>
+                  <span class="stop-cost">아점 식사 약 130¥ (25,350원)</span>
+                </div>
+                <div class="stop-name">여유로운 기상 & 윈샤오루 미식거리 아점</div>
+                <p class="stop-desc">카운트다운 피로를 풀고 오전 늦게 출발해 윈샤오루 일대에서 해산물 요리나 만두(쏸라탕·샤오롱바오·새우만두)로 든든하게 식사합니다.</p>
+                <div class="action-row">
+                  <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Yunxiao+Road+Food+Street+Qingdao" target="_blank" rel="noopener">구글맵: 윈샤오루</a>
+                  <button type="button" class="copy-btn" data-copy="云霄路美食街">고덕지도 복사</button>
+                </div>
+              </div>
+
+              <div class="stop-item">
+                <div class="stop-top">
+                  <span class="stop-time">13:00 – 16:00</span>
+                  <span class="stop-cost">지하철/디디 약 25¥ · 카페 40¥</span>
+                </div>
+                <div class="stop-name">잔교 · 성 미카엘 성당 · 중산루 구시가지 도보 투어</div>
+                <p class="stop-desc">바다로 뻗은 잔교에서 겨울 갈매기와 해안을 감상한 뒤, 유럽풍 성 미카엘 성당과 중산루(다바오다오) 거리를 도보로 이어서 둘러봅니다.</p>
+                <div class="action-row">
+                  <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Zhanqiao+Pier+Qingdao" target="_blank" rel="noopener">구글맵: 잔교</a>
+                  <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=St.+Michael%27s+Cathedral+Qingdao" target="_blank" rel="noopener">구글맵: 성 미카엘 성당</a>
+                  <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Zhongshan+Road+Qingdao" target="_blank" rel="noopener">구글맵: 중산루</a>
+                  <button type="button" class="copy-btn" data-copy="栈桥">고덕지도 복사: 栈桥</button>
+                </div>
+              </div>
+
+              <div class="stop-item">
+                <div class="stop-top">
+                  <span class="stop-time">16:15 – 17:30</span>
+                  <span class="stop-cost">입장·전망대 약 15~20¥</span>
+                </div>
+                <div class="stop-name">신호산 공원 일몰 전망 (맥주박물관 휴관 대체 코스)</div>
+                <p class="stop-desc">칭다오 구시가지의 붉은 기와지붕과 푸른 바다를 360도로 내려다보는 핵심 전망 명소입니다. 해 질 녘 방문하면 노을과 야경 전환까지 함께 볼 수 있습니다.</p>
+                <div class="action-row">
+                  <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Signal+Hill+Park+Qingdao" target="_blank" rel="noopener">구글맵: 신호산 공원</a>
+                  <button type="button" class="copy-btn" data-copy="信号山公园">고덕지도 복사: 信号山公园</button>
+                </div>
+              </div>
+
+              <div class="stop-item">
+                <div class="stop-top">
+                  <span class="stop-time">18:00 – 20:30</span>
+                  <span class="stop-cost">저녁·원장 생맥주 약 220¥ (42,900원)</span>
+                </div>
+                <div class="stop-name">덩저우루 맥주거리 산책 & 양꼬치·해산물 저녁</div>
+                <p class="stop-desc">맥주박물관은 휴관이지만 덩저우루 맥주거리 특유의 분위기와 인근 로컬 식당에서 신선한 원장 생맥주, 양꼬치, 볶음 요리를 넉넉하게 즐깁니다.</p>
+                <div class="action-row">
+                  <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Dengzhou+Road+Beer+Street+Qingdao" target="_blank" rel="noopener">구글맵: 덩저우루 맥주거리</a>
+                  <button type="button" class="copy-btn" data-copy="登州路啤酒街">고덕지도 복사: 登州路啤酒街</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- DAY 3 -->
+          <div class="day-group" data-day="day3">
+            <div class="day-header">
+              <h3 class="day-title">Day 3 · 1/2(토) 완샹청 실내 쇼핑 & 타이동 야시장</h3>
+              <span class="tag">예상 현지 지출: 약 390¥ (76,050원)</span>
+            </div>
+            <div class="timeline">
+              <div class="stop-item">
+                <div class="stop-top">
+                  <span class="stop-time">11:00 – 16:30</span>
+                  <span class="stop-cost">점심·카페 약 180¥ (35,100원)</span>
+                </div>
+                <div class="stop-name">완샹청 (The MixC) 쇼핑 · 중식 다이닝 · 카페</div>
+                <p class="stop-desc">추운 겨울철 쾌적하게 보내기 좋은 대형 쇼핑몰입니다. 북경오리·딤섬·쓰촨요리 등 검증된 식당과 인기 티 브랜드(헤이티·차지 등)가 모두 모여 있습니다. (200위안 초과 결제는 분할 결제 또는 실물 카드 권장)</p>
+                <div class="action-row">
+                  <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=The+Mixc+Qingdao" target="_blank" rel="noopener">구글맵: 완샹청</a>
+                  <button type="button" class="copy-btn" data-copy="青岛万象城">고덕지도 복사: 青岛万象城</button>
+                </div>
+              </div>
+
+              <div class="stop-item">
+                <div class="stop-top">
+                  <span class="stop-time">17:30 – 21:30</span>
+                  <span class="stop-cost">길거리·저녁·택시 약 210¥ (40,950원)</span>
+                </div>
+                <div class="stop-name">타이동 야시장 먹방 투어 & 마지막 밤 맥주</div>
+                <p class="stop-desc">칭다오 최대 번화가 야시장에서 양꼬치·오징어 구이·굴 구이·마라샹궈·비닐봉지 생맥주 등 현지 먹거리를 마음껏 즐깁니다. 소지품 관리와 200위안 이하 소액 QR 결제에 딱 맞는 코스입니다.</p>
+                <div class="action-row">
+                  <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Taidong+Night+Market+Qingdao" target="_blank" rel="noopener">구글맵: 타이동 야시장</a>
+                  <button type="button" class="copy-btn" data-copy="台东夜市">고덕지도 복사: 台东夜市</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- DAY 4 -->
+          <div class="day-group" data-day="day4">
+            <div class="day-header">
+              <h3 class="day-title">Day 4 · 1/3(일) 체크아웃 & 귀국</h3>
+              <span class="tag">예상 현지 지출: 약 200¥ (39,000원)</span>
+            </div>
+            <div class="timeline">
+              <div class="stop-item">
+                <div class="stop-top">
+                  <span class="stop-time">08:30 – 10:00</span>
+                  <span class="stop-cost">아침·디디 공항 약 190~200¥</span>
+                </div>
+                <div class="stop-name">호텔 체크아웃 & 자오둥 공항 이동</div>
+                <p class="stop-desc">여권·충전기·남은 위안화 확인 후 최소 출발 2시간 30분 전(09:30 전후) 도착을 목표로 디디 택시(약 50~60분 소요)로 이동합니다.</p>
+                <div class="action-row">
+                  <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Holiday+Inn+Qingdao+City+Centre" target="_blank" rel="noopener">구글맵: 숙소</a>
+                  <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Qingdao+Jiaodong+International+Airport" target="_blank" rel="noopener">구글맵: 자오둥공항</a>
+                  <button type="button" class="copy-btn" data-copy="青岛胶东国际机场">고덕지도 복사: 공항</button>
+                </div>
+              </div>
+
+              <div class="stop-item">
+                <div class="stop-top">
+                  <span class="stop-time">12:00 – 14:25 (한국)</span>
+                  <span class="stop-cost">SC4613 직항</span>
+                </div>
+                <div class="stop-name">칭다오 자오둥 공항 출발 → 인천국제공항 도착</div>
+                <p class="stop-desc">남은 비상 위안화는 공항 내 커피·간식·기념품 구매로 깔끔하게 소진하면 좋습니다.</p>
+                <div class="action-row">
+                  <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Incheon+International+Airport" target="_blank" rel="noopener">구글맵: 인천공항</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. 맛집·양꼬치 가이드 (6개 카드) -->
+        <section id="dining" class="section">
+          <div class="section-head">
+            <h2>추천 식당 · 양꼬치 6선</h2>
+            <span class="section-sub">성인 남성(178cm/80kg) 1인 기준 주문량·예상 금액 반영 · 평시 영업시간 기준</span>
+          </div>
+
+          <div class="dining-grid">
+            <div class="dining-card">
+              <div class="dining-head">
+                <h3 class="dining-name">1. 왕제샤오카오 (양꼬치·오징어 구이)<span class="dining-cn">王姐烧烤</span></h3>
+                <span class="tag">10:00 – 22:00 · 브레이크타임 없음</span>
+              </div>
+              <div class="dining-meta">위치: 중산루 / 구시가지 일대 · 가볍게 맥주 한 잔 곁들이기 좋은 로컬 꼬치 명소</div>
+              <div class="dining-order"><strong>성인 남성 추천 구성 (약 60~80¥ / 11,700~15,600원):</strong> 대왕 오징어 꼬치 1 + 양꼬치 6~8 + 생맥주 1잔</div>
+              <p class="dining-note">구시가지 도보 투어 중간 간식이나 1차로 가볍게 들르기 좋습니다. 피크타임엔 줄이 길어 빠르게 주문하세요.</p>
+              <div class="action-row">
+                <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Wangjie+Barbecue+Zhongshan+Road+Qingdao" target="_blank" rel="noopener">구글맵 보기</a>
+                <button type="button" class="copy-btn" data-copy="王姐烧烤">고덕지도 상호 복사 (王姐烧烤)</button>
+              </div>
+            </div>
+
+            <div class="dining-card">
+              <div class="dining-head">
+                <h3 class="dining-name">2. 스난구·윈샤오루 로컬 양꼬치 전문점<span class="dining-cn">青岛羊肉串 / 烧烤</span></h3>
+                <span class="tag">16:30 – 01:00 · 심야 영업</span>
+              </div>
+              <div class="dining-meta">위치: 스난구 / 윈샤오루 미식거리 · Day 1 카운트다운 직후 야식 최적</div>
+              <div class="dining-order"><strong>성인 남성 추천 구성 (약 130~160¥ / 25,350~31,200원):</strong> 양꼬치 12~15 + 바지락 볶음 + 마늘구이/가지구이 + 원장 생맥주 2잔</div>
+              <p class="dining-note">연말(12/31) 심야 라스트오더는 당일 고덕지도 영업 상태를 한 번 확인하고 이동하는 것이 안전합니다.</p>
+              <div class="action-row">
+                <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Yunxiao+Road+Food+Street+Qingdao" target="_blank" rel="noopener">구글맵 보기</a>
+                <button type="button" class="copy-btn" data-copy="云霄路烧烤">고덕지도 상호 복사 (云霄路烧烤)</button>
+              </div>
+            </div>
+
+            <div class="dining-card">
+              <div class="dining-head">
+                <h3 class="dining-name">3. 추안거위수이자오 (삼치·오징어먹물 만두)<span class="dining-cn">船歌鱼水饺</span></h3>
+                <span class="tag tag-alert">11:00 – 21:00 · 지점별 14:30~16:30 브레이크타임 유의</span>
+              </div>
+              <div class="dining-meta">위치: 완샹청점 / 민장루점 · 칭다오 대표 해산물 수제 만두 전문점</div>
+              <div class="dining-order"><strong>성인 남성 추천 구성 (약 110~140¥ / 21,450~27,300원):</strong> 4색 해산물 만두(全家福) 1판 + 볶음 요리 1개 + 맥주 1병</div>
+              <p class="dining-note">완샹청 지점은 비교적 브레이크타임 부담이 적고 깔끔해 점심 식사로 매우 안정적입니다.</p>
+              <div class="action-row">
+                <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Chuange+Fish+Dumplings+The+Mixc+Qingdao" target="_blank" rel="noopener">구글맵 보기</a>
+                <button type="button" class="copy-btn" data-copy="船歌鱼水饺 万象城">고덕지도 상호 복사 (船歌鱼水饺)</button>
+              </div>
+            </div>
+
+            <div class="dining-card">
+              <div class="dining-head">
+                <h3 class="dining-name">4. 완샹청 북경오리 · 중식 다이닝<span class="dining-cn">万象城 烤鸭 / 鲁菜</span></h3>
+                <span class="tag">10:30 – 21:30 · 쇼핑몰 내 연휴 영업 안정</span>
+              </div>
+              <div class="dining-meta">위치: 완샹청(The MixC) 내부 · Day 3 실내 쇼핑과 함께 식사하기 좋음</div>
+              <div class="dining-order"><strong>성인 남성 추천 구성 (약 150~180¥ / 29,250~35,100원):</strong> 오리구이 반 마리 + 볶음밥/면 + 음료 또는 맥주</div>
+              <p class="dining-note">200위안 근처 금액이 나오기 쉬우니 200위안 초과 시 3% 수수료가 붙지 않도록 결제 전 금액을 확인하세요.</p>
+              <div class="action-row">
+                <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=The+Mixc+Qingdao+Restaurants" target="_blank" rel="noopener">구글맵 보기</a>
+                <button type="button" class="copy-btn" data-copy="青岛万象城">고덕지도 상호 복사 (青岛万象城)</button>
+              </div>
+            </div>
+
+            <div class="dining-card">
+              <div class="dining-head">
+                <h3 class="dining-name">5. 덩저우루 맥주거리 원장 생맥주·해산물 식당<span class="dining-cn">登州路啤酒街海鲜</span></h3>
+                <span class="tag tag-alert">11:30 – 23:00 · 오후 14:00~17:00 일부 휴식 가능</span>
+              </div>
+              <div class="dining-meta">위치: 덩저우루 맥주거리 · 맥주박물관 휴관 아쉬움을 달래는 1공장 인근 신선 생맥주</div>
+              <div class="dining-order"><strong>성인 남성 추천 구성 (약 180~220¥ / 35,100~42,900원):</strong> 원장 생맥주(原浆) 1~1.5L + 바지락 볶음 + 가리비/새우 요리 + 공기밥</div>
+              <p class="dining-note">호객이 있는 식당은 메뉴판 가격(斤·근 단위 여부)을 먼저 확인하고 주문하면 바가지 없이 깔끔하게 즐길 수 있습니다.</p>
+              <div class="action-row">
+                <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Dengzhou+Road+Beer+Street+Qingdao" target="_blank" rel="noopener">구글맵 보기</a>
+                <button type="button" class="copy-btn" data-copy="登州路啤酒街">고덕지도 상호 복사 (登州路啤酒街)</button>
+              </div>
+            </div>
+
+            <div class="dining-card">
+              <div class="dining-head">
+                <h3 class="dining-name">6. 타이동 야시장 길거리 꼬치 & 마라·굴구이<span class="dining-cn">台东夜市小吃</span></h3>
+                <span class="tag">17:00 – 23:00 · 저녁~야식 전용</span>
+              </div>
+              <div class="dining-meta">위치: 타이동 보행자 거리 · Day 3 마지막 밤 가성비 끝판왕 먹방 코스</div>
+              <div class="dining-order"><strong>성인 남성 추천 구성 (약 120~160¥ / 23,400~31,200원):</strong> 양꼬치 + 마늘 굴구이 6개 + 철판 오징어 + 비닐봉지 생맥주 + 간식</div>
+              <p class="dining-note">노점 대부분이 알리페이·위챗 QR 결제를 받으며, 단가가 15~40위안대라 200위안 수수료 걱정 없이 편하게 사 먹을 수 있습니다.</p>
+              <div class="action-row">
+                <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Taidong+Night+Market+Qingdao" target="_blank" rel="noopener">구글맵 보기</a>
+                <button type="button" class="copy-btn" data-copy="台东夜市">고덕지도 상호 복사 (台东夜市)</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. 결제 · 비상금 & 현지 교통 가이드 -->
+        <section id="payment" class="section">
+          <div class="section-head">
+            <h2>결제 · 비상금 & 현지 교통 가이드</h2>
+            <span class="section-sub">알리페이 QR 하나로 결제·지하철·택시 전부 해결</span>
+          </div>
+
+          <!-- 결제 & 환산기 -->
+          <div class="card">
+            <div class="card-title">
+              <span>QR 결제 & 비상금 규칙</span>
+              <span class="tag tag-alert">건당 200¥ 초과 시 3% 수수료</span>
+            </div>
+            <p><strong>현찰 없이 가능할까?</strong> 대부분 알리페이·위챗페이 QR로 결제하지만 해외 실물 카드 단말기가 없는 곳이 많으므로 출국 전 <strong>알리페이·위챗페이에 한국 카드 2장 이상 연동</strong>이 필수입니다.</p>
+            <p><strong>적정 비상금:</strong> <strong>200~300위안(약 4~6만 원)</strong>을 권장합니다. 12/31 심야 공항 이동·편의점·통신/앱 오류 대비용이며 100위안권 외에 <strong>20·50위안 소액권</strong>을 섞어 준비하세요.</p>
+            <p><strong>200위안 수수료 절약 팁:</strong> 해외 카드 연동 QR 결제는 건당 200위안 초과 시 3% 수수료가 부과될 수 있습니다. 식당·쇼핑몰에서 200위안을 넘기면 분할 결제하거나 대형 매장에선 실물 카드를 활용하세요.</p>
+
+            <div class="converter-box">
+              <label for="cny-input"><strong>위안(CNY) → 원화(KRW) 간편 환산기 (1위안 = 195원)</strong></label>
+              <div class="converter-row">
+                <input id="cny-input" class="input-num" type="number" min="0" step="10" value="200" />
+                <span>위안 → <strong id="krw-output">39,000원</strong></span>
+              </div>
+              <div id="cny-fee-msg" class="fee-warn" style="display:none;">
+                200위안 초과 금액입니다! 알리페이·위챗페이 해외 카드 결제 시 약 3% 수수료(약 <span id="fee-amt">0</span>원)가 추가될 수 있으니 분할 결제를 고려하세요.
+              </div>
+            </div>
+          </div>
+
+          <!-- 현지 교통 결제 가이드 -->
+          <div class="card">
+            <div class="card-title">
+              <span>현지 교통 결제 (실물 교통카드 · 해외카드 태그 불필요)</span>
+              <span class="tag tag-primary">알리페이 앱 하나로 해결</span>
+            </div>
+            <p>칭다오 지하철·버스는 해외 실물 신용카드(Visa·Master) 직접 태그가 안 되며, 현지 실물 교통카드(친다오통)는 보증금·잔액 환불이 번거로워 단기 여행엔 살 필요가 없습니다.</p>
+
+            <div class="table-wrap" style="margin: 10px 0 12px;">
+              <table style="min-width: 440px;">
+                <thead>
+                  <tr>
+                    <th>이동 수단</th>
+                    <th>추천 결제 방식</th>
+                    <th>해외 실물카드</th>
+                    <th>교통카드 구매</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>지하철</strong></td>
+                    <td>알리페이 <strong>Transport(교통) QR</strong></td>
+                    <td>불가</td>
+                    <td>불필요</td>
+                  </tr>
+                  <tr>
+                    <td><strong>택시</strong></td>
+                    <td>알리페이 내 <strong>디디(DiDi) 미니앱 자동결제</strong></td>
+                    <td>불가</td>
+                    <td>불필요</td>
+                  </tr>
+                  <tr>
+                    <td><strong>버스</strong></td>
+                    <td>알리페이 <strong>Transport(교통) QR</strong></td>
+                    <td>불가</td>
+                    <td>불필요</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <ol class="step-list">
+              <li><strong>지하철·버스 QR 세팅 (출국 전 가능):</strong> 알리페이 홈 상단 <strong>Transport(출행/교통)</strong> → 좌측 상단 도시를 <strong>Qingdao(칭다오)</strong>로 변경 → <strong>Qingdao Metro</strong>와 <strong>Bus</strong> 카드 무료 활성화. 개찰구 스캐너에 QR만 대면 자동 결제됩니다.</li>
+              <li><strong>택시(디디) 이용:</strong> 별도 앱 없이 알리페이 홈의 <strong>DiDi Travel</strong>에서 목적지 입력·호출 → 하차 시 자동 결제(언어·잔돈 걱정 없음).</li>
+              <li><strong>실전 팁:</strong> 시내 지하철은 2~4위안, 시내 디디는 15~30위안, 공항 디디도 140~160위안 수준으로 대부분 <strong>200위안 이하</strong>라 3% 수수료 부담 없이 편하게 쓸 수 있습니다.</li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- 6. 출국 전 체크리스트 (9개 · localStorage 자동 저장) -->
+        <section id="checklist" class="section">
+          <div class="section-head">
+            <h2>출국 전 9대 체크리스트</h2>
+            <span id="check-progress" class="section-sub">0 / 9 완료 (브라우저 자동 저장)</span>
+          </div>
+          <div id="checklist-container" class="checklist"></div>
+        </section>
+      </div>
+
+      <!-- 우측 스티키 실시간 예산 계산기 -->
+      <aside class="sidebar" aria-label="실시간 예산 계산기">
+        <div class="section-sub">1인 예상 경비 계산기</div>
+        <div id="budget-total" class="budget-total">970,300원</div>
+        <p id="budget-desc" class="budget-sub">성인 남성(178cm/80kg) · 단독 숙소 · 공항 디디 기준</p>
+
+        <div id="savings-pill" class="savings-pill"></div>
+
+        <div class="calc-group">
+          <span class="calc-label">숙소 분담 방식</span>
+          <div class="toggle-pair">
+            <button type="button" class="toggle-btn active" data-opt="room" data-val="solo">1인 단독<br>(262,000원)</button>
+            <button type="button" class="toggle-btn" data-opt="room" data-val="split">2인 분담<br>(131,000원)</button>
+          </div>
+        </div>
+
+        <div class="calc-group">
+          <span class="calc-label">공항 왕복 이동</span>
+          <div class="toggle-pair">
+            <button type="button" class="toggle-btn active" data-opt="transit" data-val="didi">디디 택시<br>(총 420¥)</button>
+            <button type="button" class="toggle-btn" data-opt="transit" data-val="metro">지하철 8호선<br>(총 160¥)</button>
+          </div>
+        </div>
+
+        <div class="calc-group">
+          <span class="calc-label">식사 · 생맥주 스타일</span>
+          <div class="toggle-pair">
+            <button type="button" class="toggle-btn active" data-opt="food" data-val="generous">건장·넉넉히<br>(900¥)</button>
+            <button type="button" class="toggle-btn" data-opt="food" data-val="standard">보통 식사량<br>(680¥)</button>
+          </div>
+        </div>
+
+        <ul id="budget-items" class="budget-list"></ul>
+
+        <button type="button" id="btn-reset-check" class="btn-primary">체크리스트 초기화</button>
+        <p class="footnote">
+          * 1위안 = 195원 기준 참고치입니다. 실제 지출은 환율·현지 물가·쇼핑 여부에 따라 달라질 수 있습니다.
+        </p>
+      </aside>
+    </div>
+  </main>
+
+  <script>
+    // 1. Day Filter
+    const filterBtns = document.querySelectorAll(".day-tabs .pill-btn");
+    const dayGroups = document.querySelectorAll(".day-group");
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.filter;
+        filterBtns.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        dayGroups.forEach((group) => {
+          if (target === "all" || group.dataset.day === target) {
+            group.classList.remove("hidden");
+          } else {
+            group.classList.add("hidden");
+          }
+        });
+      });
+    });
+
+    // 2. Copy Chinese Name for Amap
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest(".copy-btn");
+      if (!btn) return;
+      const text = btn.dataset.copy;
+      if (!text) return;
+
+      const done = () => {
+        const orig = btn.textContent;
+        btn.classList.add("copied");
+        btn.textContent = "복사 완료: " + text;
+        setTimeout(() => {
+          btn.classList.remove("copied");
+          btn.textContent = orig;
+        }, 1600);
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+      } else {
+        fallbackCopy(text, done);
+      }
+    });
+
+    function fallbackCopy(text, cb) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); cb(); } catch {}
+      document.body.removeChild(ta);
+    }
+
+    // 3. CNY -> KRW Converter with 200 CNY 3% Fee Alert
+    const RATE = 195;
+    const cnyInput = document.getElementById("cny-input");
+    const krwOutput = document.getElementById("krw-output");
+    const feeMsg = document.getElementById("cny-fee-msg");
+    const feeAmt = document.getElementById("fee-amt");
+
+    function updateConverter() {
+      const cny = Math.max(0, Number(cnyInput.value) || 0);
+      const krw = Math.round(cny * RATE);
+      krwOutput.textContent = krw.toLocaleString("ko-KR") + "원";
+      if (cny > 200) {
+        feeAmt.textContent = Math.round(krw * 0.03).toLocaleString("ko-KR");
+        feeMsg.style.display = "block";
+      } else {
+        feeMsg.style.display = "none";
+      }
+    }
+    cnyInput.addEventListener("input", updateConverter);
+    updateConverter();
+
+    // 4. 9-Item Checklist with localStorage Persistence
+    const CHECKLIST_ITEMS = [
+      "여권 유효기간(6개월 이상 권장) 및 항공·숙소 바우처 오프라인 저장",
+      "알리페이(Alipay) · 위챗페이(WeChat Pay) 여권 인증 및 한국 카드 2장 연동",
+      "알리페이 [Transport → 도시 Qingdao 변경 → Qingdao Metro / Bus] 교통 QR 활성화",
+      "알리페이 내 디디(DiDi Travel) 미니앱 실행 및 자동결제 연동 확인",
+      "비상금 200~300위안 환전 (100위안권 외 20·50위안 소액권 섞어 준비)",
+      "중국 데이터 로밍 / eSIM 개통 및 고덕지도(Amap)·파파고 앱 설치",
+      "겨울 해풍 대비 패딩·장갑·모자·보온내의·핫팩·보조배터리 챙기기",
+      "홀리데이 인 칭다오 시티 센터 늦은 밤 체크인(22시 이후) 사전 메모 확인",
+      "여행자보험 가입 및 대시보드 PDF 오프라인 백업 저장"
+    ];
+
+    const STORAGE_KEY = "qingdao_trip_checklist_v3";
+    const checkContainer = document.getElementById("checklist-container");
+    const checkProgress = document.getElementById("check-progress");
+
+    function loadChecked() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; }
+      catch { return []; }
+    }
+
+    function saveChecked(arr) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(arr)); }
+      catch {}
+    }
+
+    function renderChecklist() {
+      const checkedSet = new Set(loadChecked());
+      checkContainer.innerHTML = CHECKLIST_ITEMS.map((label, idx) => {
+        const checked = checkedSet.has(idx);
+        return `
+          <label class="check-item ${checked ? "done" : ""}">
+            <input type="checkbox" data-idx="${idx}" ${checked ? "checked" : ""} />
+            <span>${label}</span>
+          </label>
+        `;
+      }).join("");
+      checkProgress.textContent = `${checkedSet.size} / ${CHECKLIST_ITEMS.length} 완료 (브라우저 자동 저장)`;
+    }
+
+    checkContainer.addEventListener("change", (e) => {
+      const input = e.target.closest("input[type='checkbox']");
+      if (!input) return;
+      const idx = Number(input.dataset.idx);
+      const checkedSet = new Set(loadChecked());
+      if (input.checked) checkedSet.add(idx);
+      else checkedSet.delete(idx);
+      saveChecked([...checkedSet]);
+      renderChecklist();
+    });
+
+    document.getElementById("btn-reset-check").addEventListener("click", () => {
+      saveChecked([]);
+      renderChecklist();
+    });
+
+    renderChecklist();
+
+    // 5. Real-time Budget Calculator
+    const state = {
+      room: "solo",       // solo: 262000, split: 131000
+      transit: "didi",    // didi: 420 CNY (81900), metro: 160 CNY (31200)
+      food: "generous"    // generous: 900 CNY (175500), standard: 680 CNY (132600)
+    };
+
+    const BASE_MAX = 385000 + 262000 + 175500 + 81900 + 65900; // 970,300
+    const budgetTotalEl = document.getElementById("budget-total");
+    const budgetDescEl = document.getElementById("budget-desc");
+    const budgetListEl = document.getElementById("budget-items");
+    const savingsEl = document.getElementById("savings-pill");
+
+    function renderBudget() {
+      const flight = 385000;
+      const room = state.room === "solo" ? 262000 : 131000;
+      const foodCny = state.food === "generous" ? 900 : 680;
+      const food = foodCny * RATE;
+      const transitCny = state.transit === "didi" ? 420 : 160;
+      const transit = transitCny * RATE;
+      const etc = 65900;
+      const total = flight + room + food + transit + etc;
+      const saved = BASE_MAX - total;
+
+      budgetTotalEl.textContent = total.toLocaleString("ko-KR") + "원";
+      budgetDescEl.textContent =
+        `${state.room === "solo" ? "1인 단독 숙소" : "2인 숙소 분담"} · ` +
+        `${state.transit === "didi" ? "공항 디디 택시" : "공항 지하철 8호선"} · ` +
+        `${state.food === "generous" ? "건장·넉넉 식비" : "보통 식비"}`;
+
+      if (saved > 0) {
+        savingsEl.style.display = "block";
+        savingsEl.textContent = `기본(970,300원) 대비 ${saved.toLocaleString("ko-KR")}원 절감`;
+      } else {
+        savingsEl.style.display = "none";
+      }
+
+      const items = [
+        { label: "항공 (산둥항공 왕복)", val: flight },
+        { label: state.room === "solo" ? "숙소 (3박 단독)" : "숙소 (3박 2인 분담)", val: room },
+        { label: `식비·생맥주 (${foodCny}¥)`, val: food },
+        { label: `현지 교통 (${transitCny}¥)`, val: transit },
+        { label: "입장료·통신·보험·예비", val: etc }
+      ];
+
+      budgetListEl.innerHTML = items.map((i) => `
+        <li>
+          <span>${i.label}</span>
+          <strong>${i.val.toLocaleString("ko-KR")}원</strong>
+        </li>
+      `).join("");
+    }
+
+    document.querySelectorAll(".toggle-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const opt = btn.dataset.opt;
+        const val = btn.dataset.val;
+        state[opt] = val;
+        document.querySelectorAll(`.toggle-btn[data-opt="${opt}"]`).forEach((b) => {
+          b.classList.toggle("active", b.dataset.val === val);
+        });
+        renderBudget();
+      });
+    });
+
+    renderBudget();
+  </script>
+</body>
+</html>
