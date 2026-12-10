@@ -311,6 +311,24 @@
       color: var(--muted);
     }
 
+    .sub-group-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--s-sm);
+      margin-top: 32px;
+      margin-bottom: var(--s-base);
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--hairline-soft);
+    }
+
+    .sub-group-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
     /* Day Subtotal Strip */
     .subtotal-strip {
       display: flex;
@@ -321,7 +339,7 @@
       background-color: var(--surface-soft);
       border-radius: var(--r-md);
       padding: 12px 16px;
-      margin-bottom: var(--s-lg);
+      margin-bottom: var(--s-base);
       font-size: 14px;
       color: var(--ink);
     }
@@ -340,7 +358,7 @@
     .cards-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 32px 16px;
+      gap: 24px 16px;
     }
 
     @media (min-width: 744px) {
@@ -366,7 +384,7 @@
       position: relative;
       display: block;
       width: 100%;
-      aspect-ratio: 4 / 3;
+      aspect-ratio: 16 / 9;
       border-radius: var(--r-md);
       overflow: hidden;
       background-color: var(--surface-soft);
@@ -380,12 +398,12 @@
 
     .floating-badge {
       position: absolute;
-      top: 12px;
-      left: 12px;
+      top: 10px;
+      left: 10px;
       background-color: var(--canvas);
       color: var(--ink);
       border-radius: var(--r-full);
-      padding: 5px 10px;
+      padding: 4px 10px;
       font-size: 11px;
       font-weight: 600;
       line-height: 1.18;
@@ -396,13 +414,13 @@
 
     .blog-badge {
       position: absolute;
-      right: 12px;
-      bottom: 12px;
+      right: 10px;
+      bottom: 10px;
       background-color: rgba(255, 255, 255, 0.95);
       color: var(--ink);
       border: 1px solid var(--hairline);
       border-radius: var(--r-full);
-      padding: 5px 10px;
+      padding: 4px 10px;
       font-size: 11px;
       font-weight: 600;
       line-height: 1.2;
@@ -411,7 +429,7 @@
     }
 
     .card-body {
-      padding-top: 12px;
+      padding-top: 10px;
       display: flex;
       flex-direction: column;
       flex: 1;
@@ -485,7 +503,7 @@
 
     .card-actions {
       margin-top: auto;
-      padding-top: 12px;
+      padding-top: 10px;
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
@@ -1078,7 +1096,7 @@
       </div>
       <div class="field-group">
         <label class="field-label" for="modalSearchInput">장소명·음식·지역 검색</label>
-        <input type="search" id="modalSearchInput" class="text-input" placeholder="예: 카이하이, 팔대관, 완샹청, 하이디라오" oninput="renderModalSearch()" />
+        <input type="search" id="modalSearchInput" class="text-input" placeholder="예: 카이하이, 무예슬거, 팔대관, 완샹청" oninput="renderModalSearch()" />
       </div>
       <div id="modalSearchResults" style="margin-bottom: 18px;"></div>
 
@@ -1214,7 +1232,7 @@
     function renderIllustration(theme, label) {
       if (theme === "coast") {
         return `
-          <svg class="photo-plate-svg" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${label}">
+          <svg class="photo-plate-svg" viewBox="0 0 400 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${label}">
             <defs>
               <linearGradient id="skyCoast" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0%" stop-color="#e3f0f8" />
@@ -1225,184 +1243,154 @@
                 <stop offset="100%" stop-color="#6fa3c7" />
               </linearGradient>
             </defs>
-            <rect width="400" height="300" fill="url(#skyCoast)" />
-            <circle cx="318" cy="68" r="28" fill="#ffd97d" opacity="0.92" />
-            <path d="M128 84 Q142 74 156 84 Q170 74 184 84" fill="none" stroke="#3b5970" stroke-width="1.8" stroke-linecap="round" />
-            <path d="M214 62 Q225 54 236 62 Q247 54 258 62" fill="none" stroke="#3b5970" stroke-width="1.6" stroke-linecap="round" />
-            <path d="M0 166 Q100 152 200 166 T400 166 L400 300 L0 300 Z" fill="url(#seaCoast)" />
-            <path d="M0 202 Q90 188 180 202 T360 202 L400 202 L400 300 L0 300 Z" fill="#5a90b5" opacity="0.65" />
-            <path d="M0 238 Q100 226 200 238 T400 238 L400 300 L0 300 Z" fill="#46799c" opacity="0.55" />
-            <path d="M15 224 Q55 216 95 224" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.85" />
-            <path d="M250 254 Q295 246 340 254" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.8" />
-            <!-- Lighthouse & Pier -->
-            <rect x="64" y="166" width="136" height="8" rx="2" fill="#d9c6a5" stroke="#222222" stroke-width="1.4" />
-            <line x1="88" y1="174" x2="88" y2="215" stroke="#222222" stroke-width="1.5" />
-            <line x1="128" y1="174" x2="128" y2="215" stroke="#222222" stroke-width="1.5" />
-            <line x1="168" y1="174" x2="168" y2="215" stroke="#222222" stroke-width="1.5" />
-            <polygon points="74,166 98,166 93,102 79,102" fill="#ffffff" stroke="#222222" stroke-width="1.6" />
-            <polygon points="76.5,138 95.5,138 94.2,122 77.8,122" fill="#ff385c" />
-            <rect x="78" y="88" width="16" height="14" fill="#ffe699" stroke="#222222" stroke-width="1.5" />
-            <polygon points="74,88 86,72 98,88" fill="#ff385c" stroke="#222222" stroke-width="1.5" />
+            <rect width="400" height="225" fill="url(#skyCoast)" />
+            <circle cx="322" cy="52" r="22" fill="#ffd97d" opacity="0.92" />
+            <path d="M132 62 Q145 52 158 62 Q171 52 184 62" fill="none" stroke="#3b5970" stroke-width="1.7" stroke-linecap="round" />
+            <path d="M216 44 Q226 36 236 44 Q246 36 256 44" fill="none" stroke="#3b5970" stroke-width="1.5" stroke-linecap="round" />
+            <path d="M0 124 Q100 112 200 124 T400 124 L400 225 L0 225 Z" fill="url(#seaCoast)" />
+            <path d="M0 154 Q95 142 190 154 T380 154 L400 154 L400 225 L0 225 Z" fill="#5a90b5" opacity="0.65" />
+            <path d="M0 184 Q100 174 200 184 T400 184 L400 225 L0 225 Z" fill="#46799c" opacity="0.55" />
+            <rect x="64" y="124" width="136" height="7" rx="2" fill="#d9c6a5" stroke="#222222" stroke-width="1.4" />
+            <line x1="90" y1="131" x2="90" y2="166" stroke="#222222" stroke-width="1.4" />
+            <line x1="130" y1="131" x2="130" y2="166" stroke="#222222" stroke-width="1.4" />
+            <line x1="170" y1="131" x2="170" y2="166" stroke="#222222" stroke-width="1.4" />
+            <polygon points="74,124 98,124 93,72 79,72" fill="#ffffff" stroke="#222222" stroke-width="1.5" />
+            <polygon points="76.5,102 95.5,102 94.2,88 77.8,88" fill="#ff385c" />
+            <rect x="78" y="60" width="16" height="12" fill="#ffe699" stroke="#222222" stroke-width="1.4" />
+            <polygon points="74,60 86,46 98,60" fill="#ff385c" stroke="#222222" stroke-width="1.4" />
           </svg>
         `;
       }
       if (theme === "arch") {
         return `
-          <svg class="photo-plate-svg" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${label}">
+          <svg class="photo-plate-svg" viewBox="0 0 400 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${label}">
             <defs>
               <linearGradient id="skyArch" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0%" stop-color="#f5efe6" />
                 <stop offset="100%" stop-color="#fcfaf7" />
               </linearGradient>
             </defs>
-            <rect width="400" height="300" fill="url(#skyArch)" />
-            <path d="M0 232 L400 232 L400 300 L0 300 Z" fill="#e6ddd0" />
-            <path d="M55 256 L345 256" stroke="#c8bdb0" stroke-width="1.5" stroke-dasharray="6 5" />
-            <!-- Left & Right Gothic Twin Towers -->
-            <rect x="114" y="84" width="38" height="148" fill="#ffffff" stroke="#222222" stroke-width="1.6" />
-            <polygon points="108,84 133,34 158,84" fill="#d96b52" stroke="#222222" stroke-width="1.6" />
-            <path d="M126 132 L126 106 A7 7 0 0 1 140 106 L140 132 Z" fill="#efe6d8" stroke="#222222" stroke-width="1.3" />
-            <rect x="248" y="84" width="38" height="148" fill="#ffffff" stroke="#222222" stroke-width="1.6" />
-            <polygon points="242,84 267,34 292,84" fill="#d96b52" stroke="#222222" stroke-width="1.6" />
-            <path d="M260 132 L260 106 A7 7 0 0 1 274 106 L274 132 Z" fill="#efe6d8" stroke="#222222" stroke-width="1.3" />
-            <!-- Main Nave & Roof -->
-            <rect x="152" y="124" width="96" height="108" fill="#fffdf9" stroke="#222222" stroke-width="1.6" />
-            <polygon points="146,124 200,88 254,124" fill="#e2856e" stroke="#222222" stroke-width="1.6" />
-            <circle cx="200" cy="148" r="15" fill="#f5efe6" stroke="#222222" stroke-width="1.5" />
-            <line x1="200" y1="133" x2="200" y2="163" stroke="#222222" stroke-width="1.2" />
-            <line x1="185" y1="148" x2="215" y2="148" stroke="#222222" stroke-width="1.2" />
-            <!-- Grand Arch Portal -->
-            <path d="M180 232 L180 184 A20 20 0 0 1 220 184 L220 232 Z" fill="#ff385c" opacity="0.16" stroke="#222222" stroke-width="1.6" />
-            <path d="M190 232 L190 192 A10 10 0 0 1 210 192 L210 232 Z" fill="#ffffff" stroke="#222222" stroke-width="1.4" />
+            <rect width="400" height="225" fill="url(#skyArch)" />
+            <path d="M0 176 L400 176 L400 225 L0 225 Z" fill="#e6ddd0" />
+            <path d="M55 196 L345 196" stroke="#c8bdb0" stroke-width="1.4" stroke-dasharray="6 5" />
+            <rect x="116" y="60" width="36" height="116" fill="#ffffff" stroke="#222222" stroke-width="1.5" />
+            <polygon points="110,60 134,18 158,60" fill="#d96b52" stroke="#222222" stroke-width="1.5" />
+            <path d="M128 98 L128 76 A6 6 0 0 1 140 76 L140 98 Z" fill="#efe6d8" stroke="#222222" stroke-width="1.2" />
+            <rect x="248" y="60" width="36" height="116" fill="#ffffff" stroke="#222222" stroke-width="1.5" />
+            <polygon points="242,60 266,18 290,60" fill="#d96b52" stroke="#222222" stroke-width="1.5" />
+            <path d="M260 98 L260 76 A6 6 0 0 1 272 76 L272 98 Z" fill="#efe6d8" stroke="#222222" stroke-width="1.2" />
+            <rect x="152" y="92" width="96" height="84" fill="#fffdf9" stroke="#222222" stroke-width="1.5" />
+            <polygon points="146,92 200,62 254,92" fill="#e2856e" stroke="#222222" stroke-width="1.5" />
+            <circle cx="200" cy="112" r="12" fill="#f5efe6" stroke="#222222" stroke-width="1.4" />
+            <line x1="200" y1="100" x2="200" y2="124" stroke="#222222" stroke-width="1.1" />
+            <line x1="188" y1="112" x2="212" y2="112" stroke="#222222" stroke-width="1.1" />
+            <path d="M182 176 L182 138 A18 18 0 0 1 218 138 L218 176 Z" fill="#ff385c" opacity="0.16" stroke="#222222" stroke-width="1.5" />
+            <path d="M191 176 L191 145 A9 9 0 0 1 209 145 L209 176 Z" fill="#ffffff" stroke="#222222" stroke-width="1.3" />
           </svg>
         `;
       }
       if (theme === "food") {
         return `
-          <svg class="photo-plate-svg" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${label}">
+          <svg class="photo-plate-svg" viewBox="0 0 400 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${label}">
             <defs>
               <linearGradient id="bgFood" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0%" stop-color="#fff7f8" />
                 <stop offset="100%" stop-color="#ffffff" />
               </linearGradient>
             </defs>
-            <rect width="400" height="300" fill="url(#bgFood)" />
-            <rect x="0" y="218" width="400" height="82" fill="#f3e7e9" />
-            <!-- Steam lines -->
-            <path d="M156 122 Q148 100 158 80" fill="none" stroke="#8a8a8a" stroke-width="1.8" stroke-linecap="round" />
-            <path d="M192 114 Q184 90 194 68" fill="none" stroke="#ff385c" stroke-width="1.8" stroke-linecap="round" />
-            <path d="M228 122 Q220 100 230 80" fill="none" stroke="#8a8a8a" stroke-width="1.8" stroke-linecap="round" />
-            <!-- Serving Bowl & Broth -->
-            <ellipse cx="192" cy="154" rx="88" ry="22" fill="#ffe2e7" stroke="#222222" stroke-width="1.6" />
-            <path d="M104 154 C104 218 280 218 280 154 Z" fill="#ffffff" stroke="#222222" stroke-width="1.7" />
-            <path d="M126 168 Q192 184 258 168" fill="none" stroke="#ff385c" stroke-width="2.4" stroke-linecap="round" />
-            <!-- Garnish dots -->
-            <circle cx="156" cy="154" r="5" fill="#ff385c" />
-            <circle cx="192" cy="150" r="6" fill="#222222" opacity="0.75" />
-            <circle cx="226" cy="155" r="5" fill="#ff385c" />
-            <!-- Chopsticks -->
-            <line x1="274" y1="158" x2="338" y2="66" stroke="#222222" stroke-width="2.4" stroke-linecap="round" />
-            <line x1="288" y1="166" x2="352" y2="74" stroke="#222222" stroke-width="2.4" stroke-linecap="round" />
-            <!-- Small Saucer -->
-            <ellipse cx="102" cy="226" rx="26" ry="8" fill="#ffffff" stroke="#222222" stroke-width="1.5" />
+            <rect width="400" height="225" fill="url(#bgFood)" />
+            <rect x="0" y="164" width="400" height="61" fill="#f3e7e9" />
+            <path d="M158 92 Q150 74 160 56" fill="none" stroke="#8a8a8a" stroke-width="1.7" stroke-linecap="round" />
+            <path d="M192 86 Q184 66 194 48" fill="none" stroke="#ff385c" stroke-width="1.7" stroke-linecap="round" />
+            <path d="M226 92 Q218 74 228 56" fill="none" stroke="#8a8a8a" stroke-width="1.7" stroke-linecap="round" />
+            <ellipse cx="192" cy="116" rx="86" ry="18" fill="#ffe2e7" stroke="#222222" stroke-width="1.5" />
+            <path d="M106 116 C106 166 278 166 278 116 Z" fill="#ffffff" stroke="#222222" stroke-width="1.6" />
+            <path d="M128 128 Q192 140 256 128" fill="none" stroke="#ff385c" stroke-width="2.2" stroke-linecap="round" />
+            <circle cx="158" cy="116" r="4.5" fill="#ff385c" />
+            <circle cx="192" cy="113" r="5.5" fill="#222222" opacity="0.75" />
+            <circle cx="224" cy="117" r="4.5" fill="#ff385c" />
+            <line x1="274" y1="120" x2="338" y2="46" stroke="#222222" stroke-width="2.2" stroke-linecap="round" />
+            <line x1="288" y1="127" x2="352" y2="53" stroke="#222222" stroke-width="2.2" stroke-linecap="round" />
+            <ellipse cx="102" cy="172" rx="24" ry="7" fill="#ffffff" stroke="#222222" stroke-width="1.4" />
           </svg>
         `;
       }
       if (theme === "cafe") {
         return `
-          <svg class="photo-plate-svg" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${label}">
+          <svg class="photo-plate-svg" viewBox="0 0 400 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${label}">
             <defs>
               <linearGradient id="bgCafe" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0%" stop-color="#f7f4ef" />
                 <stop offset="100%" stop-color="#fdfcfa" />
               </linearGradient>
             </defs>
-            <rect width="400" height="300" fill="url(#bgCafe)" />
-            <rect x="0" y="224" width="400" height="76" fill="#e6dfd5" />
-            <!-- Aroma steam -->
-            <path d="M168 112 Q158 90 170 68" fill="none" stroke="#7c6a58" stroke-width="1.8" stroke-linecap="round" />
-            <path d="M196 106 Q186 82 198 58" fill="none" stroke="#ff385c" stroke-width="1.8" stroke-linecap="round" />
-            <path d="M224 112 Q214 90 226 68" fill="none" stroke="#7c6a58" stroke-width="1.8" stroke-linecap="round" />
-            <!-- Saucer -->
-            <ellipse cx="196" cy="222" rx="84" ry="13" fill="#ffffff" stroke="#222222" stroke-width="1.6" />
-            <!-- Cup -->
-            <path d="M138 130 L254 130 L244 216 L148 216 Z" fill="#ffffff" stroke="#222222" stroke-width="1.7" />
-            <ellipse cx="196" cy="130" rx="58" ry="10" fill="#8b5e3c" stroke="#222222" stroke-width="1.5" />
-            <!-- Latte art swirl -->
-            <path d="M174 130 C184 125 208 125 218 130" fill="none" stroke="#fff7eb" stroke-width="1.8" stroke-linecap="round" />
-            <!-- Handle -->
-            <path d="M250 144 C282 144 282 192 246 194" fill="none" stroke="#222222" stroke-width="2" stroke-linecap="round" />
-            <!-- Coffee Beans -->
-            <ellipse cx="94" cy="222" rx="11" ry="7" transform="rotate(-20 94 222)" fill="#6f472b" stroke="#222222" stroke-width="1.4" />
-            <path d="M87 224 Q94 221 101 220" fill="none" stroke="#222222" stroke-width="1.2" />
-            <ellipse cx="304" cy="220" rx="11" ry="7" transform="rotate(18 304 220)" fill="#6f472b" stroke="#222222" stroke-width="1.4" />
-            <path d="M297 218 Q304 221 311 222" fill="none" stroke="#222222" stroke-width="1.2" />
+            <rect width="400" height="225" fill="url(#bgCafe)" />
+            <rect x="0" y="168" width="400" height="57" fill="#e6dfd5" />
+            <path d="M170 84 Q160 66 172 48" fill="none" stroke="#7c6a58" stroke-width="1.7" stroke-linecap="round" />
+            <path d="M196 78 Q186 58 198 40" fill="none" stroke="#ff385c" stroke-width="1.7" stroke-linecap="round" />
+            <path d="M222 84 Q212 66 224 48" fill="none" stroke="#7c6a58" stroke-width="1.7" stroke-linecap="round" />
+            <ellipse cx="196" cy="168" rx="82" ry="11" fill="#ffffff" stroke="#222222" stroke-width="1.5" />
+            <path d="M140 98 L252 98 L243 163 L149 163 Z" fill="#ffffff" stroke="#222222" stroke-width="1.6" />
+            <ellipse cx="196" cy="98" rx="56" ry="8.5" fill="#8b5e3c" stroke="#222222" stroke-width="1.4" />
+            <path d="M175 98 C184 94 208 94 217 98" fill="none" stroke="#fff7eb" stroke-width="1.7" stroke-linecap="round" />
+            <path d="M248 110 C278 110 278 145 245 147" fill="none" stroke="#222222" stroke-width="1.9" stroke-linecap="round" />
+            <ellipse cx="94" cy="168" rx="10" ry="6.5" transform="rotate(-20 94 168)" fill="#6f472b" stroke="#222222" stroke-width="1.3" />
+            <ellipse cx="304" cy="166" rx="10" ry="6.5" transform="rotate(18 304 166)" fill="#6f472b" stroke="#222222" stroke-width="1.3" />
           </svg>
         `;
       }
       if (theme === "night") {
         return `
-          <svg class="photo-plate-svg" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${label}">
+          <svg class="photo-plate-svg" viewBox="0 0 400 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${label}">
             <defs>
               <linearGradient id="skyNight" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0%" stop-color="#171c2b" />
                 <stop offset="100%" stop-color="#29324d" />
               </linearGradient>
             </defs>
-            <rect width="400" height="300" fill="url(#skyNight)" />
-            <!-- Stars & New Year Sparkles -->
-            <circle cx="72" cy="64" r="2.5" fill="#ffffff" />
-            <circle cx="128" cy="48" r="2" fill="#ffd1da" />
-            <circle cx="288" cy="54" r="2.5" fill="#ffffff" />
-            <circle cx="336" cy="88" r="2" fill="#ffd97d" />
-            <path d="M96 92 L96 106 M89 99 L103 99" stroke="#ffd97d" stroke-width="1.6" stroke-linecap="round" />
-            <path d="M304 108 L304 122 M297 115 L311 115" stroke="#ff385c" stroke-width="1.8" stroke-linecap="round" />
-            <!-- Bay & Reflections -->
-            <rect x="0" y="218" width="400" height="82" fill="#121724" />
-            <line x1="175" y1="236" x2="225" y2="236" stroke="#ff385c" stroke-width="2" opacity="0.7" />
-            <line x1="184" y1="252" x2="216" y2="252" stroke="#ffd97d" stroke-width="1.8" opacity="0.6" />
-            <!-- Wind Sculpture Silhouette -->
-            <path d="M200 54 C228 102 238 148 200 218 C162 148 172 102 200 54 Z" fill="#ff385c" stroke="#ffffff" stroke-width="1.6" />
-            <path d="M200 68 C216 108 222 146 200 204" fill="none" stroke="#ffd1da" stroke-width="1.5" />
-            <!-- City Skyline Silhouettes -->
-            <rect x="44" y="172" width="26" height="46" fill="#343f5e" />
-            <rect x="76" y="156" width="22" height="62" fill="#3c496b" />
-            <rect x="298" y="162" width="24" height="56" fill="#3c496b" />
-            <rect x="328" y="176" width="28" height="42" fill="#343f5e" />
+            <rect width="400" height="225" fill="url(#skyNight)" />
+            <circle cx="72" cy="48" r="2.2" fill="#ffffff" />
+            <circle cx="128" cy="36" r="1.8" fill="#ffd1da" />
+            <circle cx="288" cy="42" r="2.2" fill="#ffffff" />
+            <circle cx="336" cy="66" r="1.8" fill="#ffd97d" />
+            <path d="M96 68 L96 80 M90 74 L102 74" stroke="#ffd97d" stroke-width="1.5" stroke-linecap="round" />
+            <path d="M304 82 L304 94 M298 88 L310 88" stroke="#ff385c" stroke-width="1.7" stroke-linecap="round" />
+            <rect x="0" y="164" width="400" height="61" fill="#121724" />
+            <line x1="175" y1="180" x2="225" y2="180" stroke="#ff385c" stroke-width="1.8" opacity="0.7" />
+            <line x1="184" y1="194" x2="216" y2="194" stroke="#ffd97d" stroke-width="1.6" opacity="0.6" />
+            <path d="M200 38 C226 76 235 112 200 166 C165 112 174 76 200 38 Z" fill="#ff385c" stroke="#ffffff" stroke-width="1.5" />
+            <path d="M200 50 C215 82 220 112 200 155" fill="none" stroke="#ffd1da" stroke-width="1.4" />
+            <rect x="44" y="128" width="26" height="36" fill="#343f5e" />
+            <rect x="76" y="116" width="22" height="48" fill="#3c496b" />
+            <rect x="298" y="120" width="24" height="44" fill="#3c496b" />
+            <rect x="328" y="132" width="28" height="32" fill="#343f5e" />
           </svg>
         `;
       }
       return `
-        <svg class="photo-plate-svg" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${label}">
+        <svg class="photo-plate-svg" viewBox="0 0 400 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${label}">
           <defs>
             <linearGradient id="bgHotel" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stop-color="#eef2f6" />
               <stop offset="100%" stop-color="#f9fbfd" />
             </linearGradient>
           </defs>
-          <rect width="400" height="300" fill="url(#bgHotel)" />
-          <rect x="0" y="232" width="400" height="68" fill="#dfe5ec" />
-          <path d="M40 254 L360 254" stroke="#b8c2cc" stroke-width="1.5" />
-          <!-- Hotel Tower -->
-          <rect x="122" y="56" width="156" height="176" rx="6" fill="#ffffff" stroke="#222222" stroke-width="1.7" />
-          <rect x="122" y="56" width="156" height="14" rx="4" fill="#222222" />
-          <!-- Windows Grid -->
-          <rect x="142" y="86" width="26" height="20" rx="3" fill="#e8eff5" stroke="#222222" stroke-width="1.3" />
-          <rect x="187" y="86" width="26" height="20" rx="3" fill="#e8eff5" stroke="#222222" stroke-width="1.3" />
-          <rect x="232" y="86" width="26" height="20" rx="3" fill="#e8eff5" stroke="#222222" stroke-width="1.3" />
-
-          <rect x="142" y="120" width="26" height="20" rx="3" fill="#e8eff5" stroke="#222222" stroke-width="1.3" />
-          <rect x="187" y="120" width="26" height="20" rx="3" fill="#ffd1da" stroke="#222222" stroke-width="1.3" />
-          <rect x="232" y="120" width="26" height="20" rx="3" fill="#e8eff5" stroke="#222222" stroke-width="1.3" />
-
-          <rect x="142" y="154" width="26" height="20" rx="3" fill="#e8eff5" stroke="#222222" stroke-width="1.3" />
-          <rect x="187" y="154" width="26" height="20" rx="3" fill="#e8eff5" stroke="#222222" stroke-width="1.3" />
-          <rect x="232" y="154" width="26" height="20" rx="3" fill="#e8eff5" stroke="#222222" stroke-width="1.3" />
-
-          <!-- Canopy & Entrance -->
-          <polygon points="166,192 234,192 242,202 158,202" fill="#ff385c" stroke="#222222" stroke-width="1.4" />
-          <rect x="182" y="202" width="36" height="30" fill="#222222" />
-          <line x1="200" y1="202" x2="200" y2="232" stroke="#ffffff" stroke-width="1.2" />
+          <rect width="400" height="225" fill="url(#bgHotel)" />
+          <rect x="0" y="176" width="400" height="49" fill="#dfe5ec" />
+          <path d="M40 194 L360 194" stroke="#b8c2cc" stroke-width="1.4" />
+          <rect x="124" y="38" width="152" height="138" rx="5" fill="#ffffff" stroke="#222222" stroke-width="1.6" />
+          <rect x="124" y="38" width="152" height="12" rx="3" fill="#222222" />
+          <rect x="144" y="62" width="24" height="16" rx="2.5" fill="#e8eff5" stroke="#222222" stroke-width="1.2" />
+          <rect x="188" y="62" width="24" height="16" rx="2.5" fill="#e8eff5" stroke="#222222" stroke-width="1.2" />
+          <rect x="232" y="62" width="24" height="16" rx="2.5" fill="#e8eff5" stroke="#222222" stroke-width="1.2" />
+          <rect x="144" y="90" width="24" height="16" rx="2.5" fill="#e8eff5" stroke="#222222" stroke-width="1.2" />
+          <rect x="188" y="90" width="24" height="16" rx="2.5" fill="#ffd1da" stroke="#222222" stroke-width="1.2" />
+          <rect x="232" y="90" width="24" height="16" rx="2.5" fill="#e8eff5" stroke="#222222" stroke-width="1.2" />
+          <rect x="144" y="118" width="24" height="16" rx="2.5" fill="#e8eff5" stroke="#222222" stroke-width="1.2" />
+          <rect x="188" y="118" width="24" height="16" rx="2.5" fill="#e8eff5" stroke="#222222" stroke-width="1.2" />
+          <rect x="232" y="118" width="24" height="16" rx="2.5" fill="#e8eff5" stroke="#222222" stroke-width="1.2" />
+          <polygon points="168,146 232,146 240,154 160,154" fill="#ff385c" stroke="#222222" stroke-width="1.3" />
+          <rect x="184" y="154" width="32" height="22" fill="#222222" />
         </svg>
       `;
     }
@@ -1691,11 +1679,12 @@
       }
     ];
 
-    // Dataset: 맛집 6선 + 카페/티 4선 (스타벅스 리저브 1곳)
+    // Dataset: 메인 맛집 7선 + 예비 맛집 + 메인 카페·티 4선 + 예비 카페·티
     const PLACES_LIST = [
       {
         id: "p-food-1",
         cat: "food",
+        tier: "main",
         badge: "맛집 · 해산물",
         rating: "4.8",
         theme: "food",
@@ -1710,6 +1699,7 @@
       {
         id: "p-food-2",
         cat: "food",
+        tier: "main",
         badge: "맛집 · 물만두",
         rating: "4.7",
         theme: "food",
@@ -1724,6 +1714,7 @@
       {
         id: "p-food-3",
         cat: "food",
+        tier: "main",
         badge: "맛집 · 펍/맥주",
         rating: "4.8",
         theme: "food",
@@ -1738,6 +1729,7 @@
       {
         id: "p-food-4",
         cat: "food",
+        tier: "main",
         badge: "맛집 · 딤섬",
         rating: "4.8",
         theme: "food",
@@ -1752,6 +1744,7 @@
       {
         id: "p-food-5",
         cat: "food",
+        tier: "main",
         badge: "맛집 · 훠궈",
         rating: "4.9",
         theme: "food",
@@ -1766,6 +1759,7 @@
       {
         id: "p-food-6",
         cat: "food",
+        tier: "main",
         badge: "맛집 · 칭다오 요리",
         rating: "4.7",
         theme: "food",
@@ -1778,8 +1772,54 @@
         amapQuery: "青岛万象城"
       },
       {
+        id: "p-food-7",
+        cat: "food",
+        tier: "main",
+        badge: "맛집 · 양꼬치",
+        rating: "4.7",
+        theme: "food",
+        title: "무예슬거 (牧野牧歌)",
+        cnName: "牧野牧歌",
+        sub: "시내 동선 · 양꼬치·양갈비 & 맥주",
+        desc: "시내 중심 동선과 연계하기 무난한 양꼬치 선택지로, 맥주와 함께 곁들이기 좋습니다.",
+        costText: "예상 식비·주류: 150¥ (약 29,250원)",
+        gmapQuery: "牧野牧歌 青岛",
+        amapQuery: "牧野牧歌 青岛"
+      },
+      {
+        id: "p-food-sub-1",
+        cat: "food",
+        tier: "sub",
+        badge: "예비 맛집 · 로스트덕",
+        rating: "4.7",
+        theme: "food",
+        title: "완샹청 베이징덕·모던 중식",
+        cnName: "万象城 烤鸭 中餐",
+        sub: "쇼핑몰 내 대기·동선 대안",
+        desc: "메인 식당 대기가 길거나 실내 동선을 넓게 잡고 싶을 때 활용할 수 있는 쇼핑몰 내 예비 다이닝입니다.",
+        costText: "예상 식비·주류: 150¥ (약 29,250원)",
+        gmapQuery: "The Mixc Qingdao",
+        amapQuery: "青岛万象城 烤鸭"
+      },
+      {
+        id: "p-food-sub-2",
+        cat: "food",
+        tier: "sub",
+        badge: "예비 맛집 · 양꼬치",
+        rating: "4.6",
+        theme: "food",
+        title: "강뚝양꼬치 (시내 지점 확인)",
+        cnName: "江坝烤串",
+        sub: "자동 회전 구이 스타일 대안",
+        desc: "시내 접근 지점 영업을 확인한 뒤 활용할 수 있는 예비 양꼬치 옵션입니다.",
+        costText: "예상 식비·주류: 140¥ (약 27,300원)",
+        gmapQuery: "江坝烤串 青岛",
+        amapQuery: "江坝烤串 青岛"
+      },
+      {
         id: "p-cafe-1",
         cat: "cafe",
+        tier: "main",
         badge: "카페 · 오션뷰",
         rating: "4.8",
         theme: "cafe",
@@ -1794,6 +1834,7 @@
       {
         id: "p-cafe-2",
         cat: "cafe",
+        tier: "main",
         badge: "카페 · 모던",
         rating: "4.7",
         theme: "cafe",
@@ -1808,6 +1849,7 @@
       {
         id: "p-cafe-3",
         cat: "cafe",
+        tier: "main",
         badge: "티 · 밀크티",
         rating: "4.8",
         theme: "cafe",
@@ -1822,6 +1864,7 @@
       {
         id: "p-cafe-4",
         cat: "cafe",
+        tier: "main",
         badge: "카페 · 리저브",
         rating: "4.8",
         theme: "cafe",
@@ -1832,6 +1875,36 @@
         costText: "예상 음료비: 48¥ (약 9,360원)",
         gmapQuery: "Starbucks Reserve The Mixc Qingdao",
         amapQuery: "星巴克臻选 青岛万象城店"
+      },
+      {
+        id: "p-cafe-sub-1",
+        cat: "cafe",
+        tier: "sub",
+        badge: "예비 카페 · 티",
+        rating: "4.6",
+        theme: "cafe",
+        title: "헤이티 (喜茶) · 시내 매장",
+        cnName: "喜茶 青岛",
+        sub: "과일티·치즈티 예비 옵션",
+        desc: "완샹청이나 시난 상권 이동 중 가볍게 들를 수 있는 예비 음료 선택지입니다.",
+        costText: "예상 음료비: 25¥ (약 4,875원)",
+        gmapQuery: "HEYTEA Qingdao",
+        amapQuery: "喜茶 青岛"
+      },
+      {
+        id: "p-cafe-sub-2",
+        cat: "cafe",
+        tier: "sub",
+        badge: "예비 카페 · 로스터리",
+        rating: "4.7",
+        theme: "cafe",
+        title: "시난·팔대관 로컬 스페셜티 카페",
+        cnName: "青岛 精品咖啡 八大关",
+        sub: "산책 동선 중간 휴식 대안",
+        desc: "팔대관·시난구 산책 중 바닐라 커피가 만석일 때 들를 수 있는 예비 카페 옵션입니다.",
+        costText: "예상 음료비: 45¥ (약 8,775원)",
+        gmapQuery: "Specialty Coffee Badaguan Qingdao",
+        amapQuery: "八大关 咖啡"
       }
     ];
 
@@ -1865,9 +1938,9 @@
       } else if (state.tab === "places") {
         strip.style.display = "block";
         const cats = [
-          { key: "all", text: "전체 10곳" },
-          { key: "food", text: "추천 맛집 6선" },
-          { key: "cafe", text: "카페·티 4선" }
+          { key: "all", text: "전체 보기" },
+          { key: "food", text: "맛집 (메인·예비)" },
+          { key: "cafe", text: "카페·티 (메인·예비)" }
         ];
         segs.innerHTML = cats
           .map((c, idx) => {
@@ -1963,27 +2036,52 @@
     }
 
     function renderPlacesTab() {
-      const filtered = state.placeFilter === "all"
-        ? PLACES_LIST
-        : PLACES_LIST.filter((p) => p.cat === state.placeFilter);
+      const mainFood = PLACES_LIST.filter((p) => p.cat === "food" && p.tier === "main");
+      const subFood = PLACES_LIST.filter((p) => p.cat === "food" && p.tier === "sub");
+      const mainCafe = PLACES_LIST.filter((p) => p.cat === "cafe" && p.tier === "main");
+      const subCafe = PLACES_LIST.filter((p) => p.cat === "cafe" && p.tier === "sub");
 
-      const titleText = state.placeFilter === "food"
-        ? "추천 맛집 6선"
-        : state.placeFilter === "cafe"
-          ? "카페·티 4선 (스타벅스 리저브 1곳)"
-          : "추천 맛집 6선 · 카페·티 4선";
-
-      return `
-        <section aria-label="${titleText}">
-          <div class="section-head">
-            <h2 class="section-title">${titleText}</h2>
-            <span class="section-meta">쾌적한 실내 · 쇼핑몰·로컬 선별</span>
-          </div>
-          <div class="cards-grid">
-            ${filtered.map((p) => renderPlaceCard(p, false)).join("")}
-          </div>
-        </section>
+      const foodBlock = `
+        <div class="section-head">
+          <h2 class="section-title">메인 추천 맛집 (${mainFood.length}선)</h2>
+          <span class="section-meta">쾌적한 실내 · 쇼핑몰·로컬 선별</span>
+        </div>
+        <div class="cards-grid">
+          ${mainFood.map((p) => renderPlaceCard(p, false)).join("")}
+        </div>
+        <div class="sub-group-head">
+          <h3 class="sub-group-title">예비 맛집 (${subFood.length}곳)</h3>
+          <span class="section-meta">대기·동선 변경 시 대안</span>
+        </div>
+        <div class="cards-grid">
+          ${subFood.map((p) => renderPlaceCard(p, false)).join("")}
+        </div>
       `;
+
+      const cafeBlock = `
+        <div class="section-head">
+          <h2 class="section-title">메인 카페·티 (${mainCafe.length}선)</h2>
+          <span class="section-meta">스타벅스 리저브 1곳 포함</span>
+        </div>
+        <div class="cards-grid">
+          ${mainCafe.map((p) => renderPlaceCard(p, false)).join("")}
+        </div>
+        <div class="sub-group-head">
+          <h3 class="sub-group-title">예비 카페·티 (${subCafe.length}곳)</h3>
+          <span class="section-meta">산책·쇼핑 동선 내 추가 옵션</span>
+        </div>
+        <div class="cards-grid">
+          ${subCafe.map((p) => renderPlaceCard(p, false)).join("")}
+        </div>
+      `;
+
+      if (state.placeFilter === "food") {
+        return `<section aria-label="맛집 리스트">${foodBlock}</section>`;
+      }
+      if (state.placeFilter === "cafe") {
+        return `<section aria-label="카페·티 리스트">${cafeBlock}</section>`;
+      }
+      return `<section aria-label="맛집 및 카페·티 리스트">${foodBlock}${cafeBlock}</section>`;
     }
 
     function renderFlightHotelTab() {
@@ -2391,3 +2489,5 @@
   </script>
 </body>
 </html>
+
+
