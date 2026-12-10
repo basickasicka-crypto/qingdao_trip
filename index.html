@@ -31,6 +31,9 @@
       --info-bg: #f4f8fd;
       --info-border: #c5dcf5;
       --info-text: #175496;
+      --cafe-bg: #faf6f2;
+      --cafe-border: #e5d5c5;
+      --cafe-text: #7a4b26;
       --radius-sm: 8px;
       --radius-md: 14px;
       --radius-pill: 9999px;
@@ -362,6 +365,12 @@
       border-color: var(--info-border);
     }
 
+    .tag-cafe {
+      background: var(--cafe-bg);
+      color: var(--cafe-text);
+      border-color: var(--cafe-border);
+    }
+
     .action-row {
       display: flex;
       align-items: center;
@@ -536,7 +545,7 @@
     .stop-name { font-size: 15px; font-weight: 700; margin: 2px 0 4px; }
     .stop-desc { margin: 4px 0 0; font-size: 13.5px; color: var(--body); }
 
-    /* 2. 맛집 카드 */
+    /* 2. 맛집 & 카페 카드 */
     .dining-grid {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
@@ -548,6 +557,11 @@
       border-radius: var(--radius-md);
       padding: 15px;
       background: var(--bg);
+    }
+
+    .dining-card.cafe-card {
+      border-color: var(--cafe-border);
+      background: linear-gradient(180deg, var(--cafe-bg) 0%, #ffffff 38%);
     }
 
     .dining-head {
@@ -955,7 +969,8 @@
       <a class="brand" href="#top">칭다오 3박 4일</a>
       <nav class="nav-links" aria-label="주요 섹션">
         <a class="nav-link" href="#itinerary">일정</a>
-        <a class="nav-link" href="#dining">맛집·예약</a>
+        <a class="nav-link" href="#dining">식당 6선</a>
+        <a class="nav-link" href="#cafes">카페·티</a>
         <a class="nav-link" href="#payment">결제·교통</a>
         <a class="nav-link" href="#logistics">항공·체크리스트</a>
         <a class="nav-link" href="#budget">예산계산기</a>
@@ -968,7 +983,7 @@
     <section class="hero">
       <span class="hero-badge">2026.12.31(목) – 2027.01.03(일) · 3박 4일</span>
       <h1>연말 칭다오 3박 4일 여행 대시보드</h1>
-      <p class="hero-sub">스난구 중심 효율 동선 · 성인 남성 넉넉 식비 반영 · 알리페이 QR 중심 실전 가이드</p>
+      <p class="hero-sub">스난구 중심 효율 동선 · 해산물·산둥요리·딤섬·감성 카페 균형 식단 · 성인 남성 넉넉 식비 반영</p>
 
       <div class="summary-strip">
         <div class="summary-item">
@@ -998,15 +1013,16 @@
           <div class="notice-title">핵심 공지 · 칭다오 맥주박물관 휴관 &amp; 대체 동선</div>
           칭다오 맥주박물관(青岛啤酒博物馆) 유지보수 휴관 기간(2026.12.01~2027.06.30) 안내에 따라
           <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=%E4%BF%A1%E5%8F%B7%E5%B1%B1%E5%85%AC%E5%9B%AD+Qingdao" target="_blank" rel="noopener">신호산 공원</a> 전망,
-          <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=%E7%99%BB%E5%B7%9E%E8%B7%AF%E5%95%A4%E9%85%92%E8%A1%97+Qingdao" target="_blank" rel="noopener">덩저우루 맥주거리</a> 산책, 현지 원장(原浆) 생맥주·양꼬치 식당으로 대체했습니다.
+          <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E5%AD%A6%E8%B7%AF+%E9%BE%99%E6%B1%9F%E8%B7%AF+Qingdao" target="_blank" rel="noopener">다쉐루·롱장루 카페거리</a>,
+          <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=%E7%99%BB%E5%B7%9E%E8%B7%AF%E5%95%A4%E9%85%92%E8%A1%97+Qingdao" target="_blank" rel="noopener">덩저우루 맥주거리</a> 원장(原浆) 생맥주·해산물 요리로 대체했습니다.
         </div>
 
         <div class="res-summary-box" role="note">
           <div class="res-summary-title">예약 · 웨이팅 필요 장소 한눈에 보기</div>
           <ul class="res-list">
             <li><strong>추안거위수이자오·완샹청 식당:</strong> 위챗·다중뎬핑 온라인 대기는 중국 번호(+86) 인증이 필요한 경우가 많아 피크(12:00 / 18:30) 30분 전 방문해 입구 종이 번호표 수령 권장</li>
+            <li><strong>춘허러우(산둥요리 노포):</strong> 점심 피크 전(11:30 이전) 방문 권장 · <strong>헤이티·차지:</strong> 알리페이 미니앱 사전 주문 시 대기 단축</li>
             <li><strong>신호산 공원 전망대:</strong> 현장 QR/매표(15~20¥) · <strong>성 미카엘 성당 내부:</strong> 현장 매표(10¥, 외관 무료)</li>
-            <li><strong>5·4 광장·타이동 야시장·로컬 꼬치:</strong> 사전 예약 불필요</li>
           </ul>
         </div>
       </div>
@@ -1118,7 +1134,7 @@
                     <div class="dist-line">🚶 걸음 기준: 약 1.3km · 도보 약 18분 (약 1,850보)</div>
                   </div>
                 </div>
-                <p class="stop-desc">칭다오 대표 해안 야경 스폿에서 연말 조명쇼와 새해 카운트다운 분위기를 즐깁니다. 자정 직후 택시가 잘 안 잡힐 수 있으니 도보 이동 또는 인근 야식 거리로 천천히 빠져나오세요.</p>
+                <p class="stop-desc">칭다오 대표 해안 야경 스폿에서 연말 조명쇼와 새해 카운트다운 분위기를 즐깁니다. 자정 직후 택시가 잘 안 잡힐 수 있으니 도보 이동 또는 인근 미식 거리로 천천히 빠져나오세요.</p>
                 <div class="action-row">
                   <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=%E4%BA%94%E5%9B%9B%E5%B9%BF%E5%9C%BA+Qingdao" target="_blank" rel="noopener">구글맵: 5·4 광장</a>
                   <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=%E9%9D%92%E5%B2%9B%E5%A5%A5%E6%9E%97%E5%8C%B9%E5%85%8B%E5%B8%86%E8%88%B9%E4%B8%AD%E5%BF%83+Qingdao" target="_blank" rel="noopener">구글맵: 요트경기장</a>
@@ -1132,10 +1148,10 @@
                   <span class="stop-time">00:30 – 01:30</span>
                   <div class="stop-badges">
                     <span class="tag tag-ok">예약 불필요 · 심야 영업 확인</span>
-                    <span class="stop-cost">야식·생맥주 약 150¥ (29,250원)</span>
+                    <span class="stop-cost">해산물 야식·생맥주 약 150¥ (29,250원)</span>
                   </div>
                 </div>
-                <div class="stop-name">스난구·윈샤오루 심야 양꼬치 &amp; 생맥주</div>
+                <div class="stop-name">윈샤오루 해산물 포장마차 거리 (바지락 볶음 · 가리비찜 &amp; 생맥주)</div>
                 <div class="distance-panel">
                   <div class="dist-box">
                     <div class="dist-title">직전 장소(5·4 광장) → 윈샤오루 구간 (약 1.1km)</div>
@@ -1148,10 +1164,10 @@
                     <div class="dist-line">🚶 걸음 기준: 약 900m · 도보 약 12분 (약 1,300보)</div>
                   </div>
                 </div>
-                <p class="stop-desc">성인 남성 기준 양꼬치 12~15꼬치 + 바지락 볶음(라차오가라) + 원장 생맥주 2잔으로 첫날 밤을 든든하게 마무리합니다.</p>
+                <p class="stop-desc">칭다오의 밤을 여는 첫 로컬 식사로 <strong>매콤 바지락 볶음(辣炒蛤蜊) + 마늘 당면 가리비찜 + 해산물 볶음밥 + 원장 생맥주 2잔</strong>으로 속을 든든하게 채웁니다.</p>
                 <div class="action-row">
                   <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=%E4%BA%91%E9%9C%84%E8%B7%AF%E7%BE%8E%E9%A3%9F%E8%A1%97+Qingdao" target="_blank" rel="noopener">구글맵: 윈샤오루 미식거리</a>
-                  <a class="amap-link" href="https://uri.amap.com/search?keyword=%E4%BA%91%E9%9C%84%E8%B7%AF%E7%83%A7%E7%83%A4" target="_blank" rel="noopener">고덕지도 열기</a>
+                  <a class="amap-link" href="https://uri.amap.com/search?keyword=%E4%BA%91%E9%9C%84%E8%B7%AF%E6%B5%B7%E9%B2%9C%E5%A4%A7%E6%8E%92%E6%A1%A3" target="_blank" rel="noopener">고덕지도 열기</a>
                   <button type="button" class="copy-btn" data-copy="云霄路美食街">상호 복사</button>
                 </div>
               </div>
@@ -1162,7 +1178,7 @@
           <div class="day-group" data-day="day2">
             <button type="button" class="day-header" aria-expanded="true">
               <div class="day-title-wrap">
-                <h3 class="day-title">Day 2 · 1/1(금) 신년 구시가지 · 신호산 · 맥주거리</h3>
+                <h3 class="day-title">Day 2 · 1/1(금) 구시가지 산둥요리 · 감성 카페 · 신호산 · 맥주거리</h3>
                 <span class="day-toggle-label">접기/펼치기</span>
               </div>
               <span class="tag">예상 현지 지출: 약 435¥ (84,825원)</span>
@@ -1170,67 +1186,66 @@
             <div class="timeline">
               <div class="stop-item">
                 <div class="stop-top">
-                  <span class="stop-time">10:30 – 12:30</span>
+                  <span class="stop-time">11:00 – 13:30</span>
                   <div class="stop-badges">
-                    <span class="tag tag-ok">예약 불필요</span>
-                    <span class="stop-cost">아점 식사 약 130¥ (25,350원)</span>
+                    <span class="tag tag-info">성당 내부 현장 매표(10¥) · 식당 11:30 이전 권장</span>
+                    <span class="stop-cost">교통 약 20¥ · 산둥요리 점심 약 130¥</span>
                   </div>
                 </div>
-                <div class="stop-name">윈샤오루 미식거리 해산물·만두 아점</div>
+                <div class="stop-name">잔교 · 성 미카엘 성당 &amp; 중산루 노포 산둥요리(춘허러우) 점심</div>
                 <div class="distance-panel">
                   <div class="dist-box">
-                    <div class="dist-title">직전 장소(숙소) → 윈샤오루 구간 (약 900m)</div>
-                    <div class="dist-line">🚇 대중교통: 도보 이동 권장 (택시 약 5분, 10~13¥)</div>
-                    <div class="dist-line">🚶 걸음 기준: 약 900m · 도보 약 12분 (약 1,300보)</div>
-                  </div>
-                  <div class="dist-box hotel">
-                    <div class="dist-title">🏨 숙소(홀리데이 인) 기준 거리 (약 900m)</div>
-                    <div class="dist-line">🚇 대중교통: 택시 약 5분</div>
-                    <div class="dist-line">🚶 걸음 기준: 약 900m · 도보 약 12분 (약 1,300보)</div>
-                  </div>
-                </div>
-                <p class="stop-desc">카운트다운 피로를 풀고 오전 늦게 출발해 윈샤오루 일대에서 해산물 요리나 만두(쏸라탕·샤오롱바오·새우만두)로 든든하게 식사합니다.</p>
-                <div class="action-row">
-                  <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=%E4%BA%91%E9%9C%84%E8%B7%AF%E7%BE%8E%E9%A3%9F%E8%A1%97+Qingdao" target="_blank" rel="noopener">구글맵: 윈샤오루</a>
-                  <a class="amap-link" href="https://uri.amap.com/search?keyword=%E4%BA%91%E9%9C%84%E8%B7%AF%E7%BE%8E%E9%A3%9F%E8%A1%97" target="_blank" rel="noopener">고덕지도 열기</a>
-                  <button type="button" class="copy-btn" data-copy="云霄路美食街">상호 복사</button>
-                </div>
-              </div>
-
-              <div class="stop-item">
-                <div class="stop-top">
-                  <span class="stop-time">13:00 – 16:00</span>
-                  <div class="stop-badges">
-                    <span class="tag tag-info">성당 내부 현장 매표(10¥) · 외관 무료</span>
-                    <span class="stop-cost">지하철/디디 약 25¥ · 카페 40¥</span>
-                  </div>
-                </div>
-                <div class="stop-name">잔교 · 성 미카엘 성당 · 중산루 구시가지 투어</div>
-                <div class="distance-panel">
-                  <div class="dist-box">
-                    <div class="dist-title">직전 장소(윈샤오루) → 잔교 · 구시가지 (약 7.5km)</div>
-                    <div class="dist-line">🚇 대중교통: 지하철 3호선 약 22분(3¥) / 택시 약 18분(20~25¥)</div>
-                    <div class="dist-line">🚶 걸음 기준: 약 7.5km · 1시간 45분(10,700보 · 구시가지 내부는 도보 10분씩 연결)</div>
+                    <div class="dist-title">직전 장소(숙소) → 잔교 · 중산루 구간 (약 7.8km)</div>
+                    <div class="dist-line">🚇 대중교통: 지하철 3호선 우쓰광장역→칭다오역 약 25분(3¥) / 택시 약 20분(20~25¥)</div>
+                    <div class="dist-line">🚶 걸음 기준: 약 7.8km · 도보 약 1시간 50분 (약 11,100보 · 구시가지 내부는 도보 10분씩 연결)</div>
                   </div>
                   <div class="dist-box hotel">
                     <div class="dist-title">🏨 숙소(홀리데이 인) 기준 거리 (약 7.8km)</div>
-                    <div class="dist-line">🚇 대중교통: 지하철 3호선 우쓰광장역→칭다오역 약 25분(3¥) / 택시 약 20분</div>
+                    <div class="dist-line">🚇 대중교통: 지하철 3호선 약 25분(3¥) / 택시 약 20분</div>
                     <div class="dist-line">🚶 걸음 기준: 약 7.8km · 도보 약 1시간 50분 (약 11,100보)</div>
                   </div>
                 </div>
-                <p class="stop-desc">바다로 뻗은 잔교에서 겨울 갈매기와 해안을 감상한 뒤, 유럽풍 성 미카엘 성당과 중산루(다바오다오) 거리를 도보로 이어서 둘러봅니다.</p>
+                <p class="stop-desc">잔교의 겨울 갈매기와 유럽풍 성 미카엘 성당을 둘러본 뒤, 1891년 개업한 칭다오 전통 산둥요리(루차이) 노포 <strong>춘허러우(春和楼)</strong>에서 바삭한 닭튀김(香酥鸡)·탕수육(糖醋里脊)·삼치만두로 정통 중식을 맛봅니다.</p>
                 <div class="action-row">
                   <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=%E6%A0%88%E6%A1%A5+Qingdao" target="_blank" rel="noopener">구글맵: 잔교</a>
-                  <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=%E6%B5%99%E6%B1%9F%E8%B7%AF%E5%A4%A9%E4%B8%BB%E6%95%99%E5%A0%82+Qingdao" target="_blank" rel="noopener">구글맵: 성 미카엘 성당</a>
-                  <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=%E4%B8%AD%E5%B1%B1%E8%B7%AF+Qingdao" target="_blank" rel="noopener">구글맵: 중산루</a>
-                  <a class="amap-link" href="https://uri.amap.com/search?keyword=%E6%A0%88%E6%A1%A5" target="_blank" rel="noopener">고덕지도: 잔교</a>
-                  <button type="button" class="copy-btn" data-copy="栈桥">상호 복사</button>
+                  <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=%E6%98%A5%E5%92%8C%E6%A5%BC+%E4%B8%AD%E5%B1%B1%E8%B7%AF+Qingdao" target="_blank" rel="noopener">구글맵: 춘허러우</a>
+                  <a class="amap-link" href="https://uri.amap.com/search?keyword=%E6%98%A5%E5%92%8C%E6%A5%BC" target="_blank" rel="noopener">고덕지도: 춘허러우</a>
+                  <button type="button" class="copy-btn" data-copy="春和楼">상호 복사</button>
                 </div>
               </div>
 
               <div class="stop-item">
                 <div class="stop-top">
-                  <span class="stop-time">16:15 – 17:30</span>
+                  <span class="stop-time">13:45 – 15:45</span>
+                  <div class="stop-badges">
+                    <span class="tag tag-cafe">카페 투어 · 예약 불필요</span>
+                    <span class="stop-cost">커피·디저트 약 55¥ (10,725원)</span>
+                  </div>
+                </div>
+                <div class="stop-name">다쉐루 · 롱장루(大学路·龙江路) 붉은 담벼락 &amp; 감성 카페 티타임</div>
+                <div class="distance-panel">
+                  <div class="dist-box">
+                    <div class="dist-title">직전 장소(중산루) → 다쉐루·롱장루 구간 (약 1.5km)</div>
+                    <div class="dist-line">🚇 대중교통: 지하철 3호선 1정거장(인민회당역) 약 8분(2¥) / 디디 약 6분(10¥)</div>
+                    <div class="dist-line">🚶 걸음 기준: 약 1.5km · 도보 약 21분 (약 2,150보)</div>
+                  </div>
+                  <div class="dist-box hotel">
+                    <div class="dist-title">🏨 숙소(홀리데이 인) 기준 거리 (약 7.1km)</div>
+                    <div class="dist-line">🚇 대중교통: 지하철 3호선 인민회당역 약 22분(3¥) / 디디 약 18분</div>
+                    <div class="dist-line">🚶 걸음 기준: 약 7.1km · 도보 약 1시간 40분 (약 10,100보)</div>
+                  </div>
+                </div>
+                <p class="stop-desc">칭다오에서 가장 힙한 구시가지 카페 골목입니다. 붉은 담벼락 포토스폿을 지나 <strong>롱장루·황시엔루의 독립 스페셜티 카페</strong>(드립 커피·치즈케이크·루프톱 전망)에서 겨울 바람을 피해 여유롭게 휴식합니다.</p>
+                <div class="action-row">
+                  <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E5%AD%A6%E8%B7%AF+%E9%BE%99%E6%B1%9F%E8%B7%AF+Qingdao" target="_blank" rel="noopener">구글맵: 다쉐루·롱장루</a>
+                  <a class="amap-link" href="https://uri.amap.com/search?keyword=%E5%A4%A7%E5%AD%A6%E8%B7%AF%E5%92%96%E5%95%A1%E9%A6%86" target="_blank" rel="noopener">고덕지도 열기</a>
+                  <button type="button" class="copy-btn" data-copy="大学路网红墙">상호 복사</button>
+                </div>
+              </div>
+
+              <div class="stop-item">
+                <div class="stop-top">
+                  <span class="stop-time">16:00 – 17:20</span>
                   <div class="stop-badges">
                     <span class="tag tag-info">전망대 현장 QR/매표(15~20¥)</span>
                     <span class="stop-cost">입장·전망대 약 20¥</span>
@@ -1239,9 +1254,9 @@
                 <div class="stop-name">신호산 공원 일몰 전망 (맥주박물관 휴관 대체 코스)</div>
                 <div class="distance-panel">
                   <div class="dist-box">
-                    <div class="dist-title">직전 장소(중산루) → 신호산 공원 구간 (약 1.4km)</div>
-                    <div class="dist-line">🚇 대중교통: 버스 약 10분(1¥) 또는 디디 약 6분(10~13¥)</div>
-                    <div class="dist-line">🚶 걸음 기준: 약 1.4km · 도보 약 20분 (약 2,000보)</div>
+                    <div class="dist-title">직전 장소(다쉐루·롱장루) → 신호산 공원 구간 (약 900m)</div>
+                    <div class="dist-line">🚇 대중교통: 도보 이동 권장 (디디 약 4분, 10¥)</div>
+                    <div class="dist-line">🚶 걸음 기준: 약 900m · 도보 약 13분 (약 1,300보)</div>
                   </div>
                   <div class="dist-box hotel">
                     <div class="dist-title">🏨 숙소(홀리데이 인) 기준 거리 (약 6.8km)</div>
@@ -1249,7 +1264,7 @@
                     <div class="dist-line">🚶 걸음 기준: 약 6.8km · 도보 약 1시간 35분 (약 9,700보)</div>
                   </div>
                 </div>
-                <p class="stop-desc">칭다오 구시가지의 붉은 기와지붕과 푸른 바다를 360도로 내려다보는 핵심 전망 명소입니다. 해 질 녘 방문하면 노을과 야경 전환까지 함께 볼 수 있습니다.</p>
+                <p class="stop-desc">칭다오 구시가지의 붉은 기와지붕과 푸른 바다를 360도로 내려다보는 핵심 전망 명소입니다. 카페 거리에서 걸어서 바로 이어집니다.</p>
                 <div class="action-row">
                   <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=%E4%BF%A1%E5%8F%B7%E5%B1%B1%E5%85%AC%E5%9B%AD+Qingdao" target="_blank" rel="noopener">구글맵: 신호산 공원</a>
                   <a class="amap-link" href="https://uri.amap.com/search?keyword=%E4%BF%A1%E5%8F%B7%E5%B1%B1%E5%85%AC%E5%9B%AD" target="_blank" rel="noopener">고덕지도 열기</a>
@@ -1259,13 +1274,13 @@
 
               <div class="stop-item">
                 <div class="stop-top">
-                  <span class="stop-time">18:00 – 20:30</span>
+                  <span class="stop-time">17:50 – 20:30</span>
                   <div class="stop-badges">
                     <span class="tag tag-ok">예약 불필요 · 피크 웨이팅 유의</span>
-                    <span class="stop-cost">저녁·원장 생맥주 약 220¥ (42,900원)</span>
+                    <span class="stop-cost">원장 생맥주·해산물 저녁 약 210¥ (40,950원)</span>
                   </div>
                 </div>
-                <div class="stop-name">덩저우루 맥주거리 산책 &amp; 원장 생맥주·양꼬치 저녁</div>
+                <div class="stop-name">덩저우루 맥주거리 원장 생맥주 &amp; 제철 조개·새우 해산물 저녁</div>
                 <div class="distance-panel">
                   <div class="dist-box">
                     <div class="dist-title">직전 장소(신호산 공원) → 덩저우루 맥주거리 (약 1.6km)</div>
@@ -1278,7 +1293,7 @@
                     <div class="dist-line">🚶 걸음 기준: 약 6.2km · 도보 약 1시간 25분 (약 8,850보)</div>
                   </div>
                 </div>
-                <p class="stop-desc">맥주박물관은 휴관이지만 덩저우루 맥주거리 특유의 분위기와 인근 로컬 식당에서 신선한 원장 생맥주, 양꼬치, 볶음 요리를 넉넉하게 즐깁니다.</p>
+                <p class="stop-desc">칭다오 맥주 1공장 인근 거리에서 갓 출고된 <strong>원장(原浆) 생맥주</strong>와 <strong>소금후추 대하(椒盐大虾) · 조개찜 · 오징어 철판볶음</strong>으로 풍성한 해산물 저녁을 즐깁니다.</p>
                 <div class="action-row">
                   <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=%E7%99%BB%E5%B7%9E%E8%B7%AF%E5%95%A4%E9%85%92%E8%A1%97+Qingdao" target="_blank" rel="noopener">구글맵: 덩저우루 맥주거리</a>
                   <a class="amap-link" href="https://uri.amap.com/search?keyword=%E7%99%BB%E5%B7%9E%E8%B7%AF%E5%95%A4%E9%85%92%E8%A1%97" target="_blank" rel="noopener">고덕지도 열기</a>
@@ -1292,7 +1307,7 @@
           <div class="day-group" data-day="day3">
             <button type="button" class="day-header" aria-expanded="true">
               <div class="day-title-wrap">
-                <h3 class="day-title">Day 3 · 1/2(토) 완샹청 실내 쇼핑 &amp; 타이동 야시장</h3>
+                <h3 class="day-title">Day 3 · 1/2(토) 완샹청 딤섬·티 · 해안 카페 · 타이동 야시장</h3>
                 <span class="day-toggle-label">접기/펼치기</span>
               </div>
               <span class="tag">예상 현지 지출: 약 395¥ (77,025원)</span>
@@ -1300,13 +1315,13 @@
             <div class="timeline">
               <div class="stop-item">
                 <div class="stop-top">
-                  <span class="stop-time">11:00 – 16:30</span>
+                  <span class="stop-time">11:00 – 15:00</span>
                   <div class="stop-badges">
                     <span class="tag tag-primary">인기 식당 현장 번호표 권장</span>
-                    <span class="stop-cost">점심·카페 약 185¥ (36,075원)</span>
+                    <span class="stop-cost">딤섬/만두 점심·티 약 165¥ (32,175원)</span>
                   </div>
                 </div>
-                <div class="stop-name">완샹청(The MixC) 실내 쇼핑 &amp; 중식 다이닝</div>
+                <div class="stop-name">완샹청(The MixC) 딤섬·해산물 만두 점심 &amp; 헤이티·차지 티타임</div>
                 <div class="distance-panel">
                   <div class="dist-box">
                     <div class="dist-title">직전 장소(숙소) → 완샹청 구간 (약 1.1km)</div>
@@ -1319,7 +1334,7 @@
                     <div class="dist-line">🚶 걸음 기준: 약 1.1km · 도보 약 15분 (약 1,550보)</div>
                   </div>
                 </div>
-                <p class="stop-desc">추운 겨울철 쾌적하게 보내기 좋은 대형 쇼핑몰입니다. 북경오리·딤섬·쓰촨요리 등 검증된 식당과 인기 티 브랜드(헤이티·차지 등)가 모두 모여 있습니다. (200위안 초과 결제는 분할 결제 또는 실물 카드 권장)</p>
+                <p class="stop-desc">추운 겨울철 쾌적한 대형 쇼핑몰에서 <strong>추안거위수이자오(삼치·오징어먹물 만두)</strong> 또는 <strong>광둥식 딤섬·북경오리</strong>로 식사하고, <strong>헤이티(喜茶)·차지(霸王茶姬)</strong> 시그니처 음료를 즐깁니다.</p>
                 <div class="action-row">
                   <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=%E9%9D%92%E5%B2%9B%E4%B8%87%E8%B1%A1%E5%9F%8E+Qingdao" target="_blank" rel="noopener">구글맵: 완샹청</a>
                   <a class="amap-link" href="https://uri.amap.com/search?keyword=%E9%9D%92%E5%B2%9B%E4%B8%87%E8%B1%A1%E5%9F%8E" target="_blank" rel="noopener">고덕지도 열기</a>
@@ -1329,18 +1344,47 @@
 
               <div class="stop-item">
                 <div class="stop-top">
+                  <span class="stop-time">15:15 – 17:00</span>
+                  <div class="stop-badges">
+                    <span class="tag tag-cafe">오션뷰 카페 휴식</span>
+                    <span class="stop-cost">커피·디저트 약 50¥ (9,750원)</span>
+                  </div>
+                </div>
+                <div class="stop-name">올림픽 요트경기장 · 하이신 광장 해안 오션뷰 카페</div>
+                <div class="distance-panel">
+                  <div class="dist-box">
+                    <div class="dist-title">직전 장소(완샹청) → 올림픽 요트경기장 해안 (약 1.8km)</div>
+                    <div class="dist-line">🚇 대중교통: 디디 약 7분(10~13¥) 또는 해안 산책로 도보 연결</div>
+                    <div class="dist-line">🚶 걸음 기준: 약 1.8km · 도보 약 24분 (약 2,550보)</div>
+                  </div>
+                  <div class="dist-box hotel">
+                    <div class="dist-title">🏨 숙소(홀리데이 인) 기준 거리 (약 1.4km)</div>
+                    <div class="dist-line">🚇 대중교통: 디디 약 6분(10~13¥)</div>
+                    <div class="dist-line">🚶 걸음 기준: 약 1.4km · 도보 약 19분 (약 2,000보)</div>
+                  </div>
+                </div>
+                <p class="stop-desc">야시장 이동 전, 요트 정박지와 겨울 바다를 통창으로 바라볼 수 있는 요트경기장·연인댐(情人坝) 일대 카페에서 해 질 녘 바다 풍경을 감상하며 재충전합니다.</p>
+                <div class="action-row">
+                  <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=%E9%9D%92%E5%B2%9B%E5%A5%A5%E6%9E%97%E5%8C%B9%E5%85%8B%E5%B8%86%E8%88%B9%E4%B8%AD%E5%BF%83+%E6%83%85%E4%BA%BA%E5%9D%9D+Qingdao" target="_blank" rel="noopener">구글맵: 연인댐·요트경기장</a>
+                  <a class="amap-link" href="https://uri.amap.com/search?keyword=%E9%9D%92%E5%B2%9B%E6%83%85%E4%BA%BA%E5%9D%9D%E5%92%96%E5%95%A1" target="_blank" rel="noopener">고덕지도 열기</a>
+                  <button type="button" class="copy-btn" data-copy="青岛情人坝">상호 복사</button>
+                </div>
+              </div>
+
+              <div class="stop-item">
+                <div class="stop-top">
                   <span class="stop-time">17:30 – 21:30</span>
                   <div class="stop-badges">
                     <span class="tag tag-ok">예약 불필요</span>
-                    <span class="stop-cost">길거리·저녁·택시 약 210¥ (40,950원)</span>
+                    <span class="stop-cost">야시장 먹방·양꼬치·택시 약 180¥ (35,100원)</span>
                   </div>
                 </div>
-                <div class="stop-name">타이동 야시장 먹방 투어 &amp; 마지막 밤 맥주</div>
+                <div class="stop-name">타이동 야시장 먹방 &amp; 정통 양꼬치로 마지막 밤 마무리</div>
                 <div class="distance-panel">
                   <div class="dist-box">
-                    <div class="dist-title">직전 장소(완샹청) → 타이동 야시장 구간 (약 3.6km)</div>
-                    <div class="dist-line">🚇 대중교통: 지하철 2호선 3정거장 약 12분(2¥) / 디디 약 11분(14~17¥)</div>
-                    <div class="dist-line">🚶 걸음 기준: 약 3.6km · 도보 약 50분 (약 5,150보 · 지하철 2호선 권장)</div>
+                    <div class="dist-title">직전 장소(요트경기장) → 타이동 야시장 구간 (약 5.2km)</div>
+                    <div class="dist-line">🚇 대중교통: 디디 약 15분(16~20¥) / 지하철 2호선 약 18분(3¥)</div>
+                    <div class="dist-line">🚶 걸음 기준: 약 5.2km · 도보 약 1시간 12분 (약 7,400보 · 택시/지하철 권장)</div>
                   </div>
                   <div class="dist-box hotel">
                     <div class="dist-title">🏨 숙소(홀리데이 인) 기준 거리 (약 4.5km)</div>
@@ -1348,7 +1392,7 @@
                     <div class="dist-line">🚶 걸음 기준: 약 4.5km · 도보 약 1시간 2분 (약 6,400보)</div>
                   </div>
                 </div>
-                <p class="stop-desc">칭다오 최대 번화가 야시장에서 양꼬치·오징어 구이·굴 구이·마라샹궈·비닐봉지 생맥주 등 현지 먹거리를 마음껏 즐깁니다. 소지품 관리와 200위안 이하 소액 QR 결제에 딱 맞는 코스입니다.</p>
+                <p class="stop-desc">타이동 야시장에서 <strong>정통 양꼬치 + 마늘 굴구이 + 철판 오징어 + 비닐봉지 생맥주 + 탕후루</strong> 등 칭다오 대표 길거리 음식을 한 번에 즐기며 마지막 밤을 장식합니다.</p>
                 <div class="action-row">
                   <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E4%B8%9C%E5%A4%9C%E5%B8%82+Qingdao" target="_blank" rel="noopener">구글맵: 타이동 야시장</a>
                   <a class="amap-link" href="https://uri.amap.com/search?keyword=%E5%8F%B0%E4%B8%9C%E5%A4%9C%E5%B8%82" target="_blank" rel="noopener">고덕지도 열기</a>
@@ -1416,70 +1460,70 @@
           </div>
         </section>
 
-        <!-- 2. 추천 식당 · 양꼬치 6선 -->
+        <!-- 2. 추천 식당 6선 (해산물 · 산둥요리 · 딤섬 · 만두 · 양꼬치 균형 구성) -->
         <section id="dining" class="section">
           <div class="section-head">
-            <h2>추천 식당 · 양꼬치 6선</h2>
-            <span class="section-sub">성인 남성 1인 기준 주문량·예상 금액 · 예약/웨이팅 팁 · 숙소 기준 거리 반영</span>
+            <h2>추천 식당 6선 (해산물 · 산둥요리 · 딤섬 · 꼬치)</h2>
+            <span class="section-sub">성인 남성 1인 기준 넉넉 주문량 · 예약/웨이팅 팁 · 숙소 기준 거리</span>
           </div>
 
           <div class="dining-grid">
             <div class="dining-card">
               <div class="dining-head">
-                <h3 class="dining-name">1. 왕제샤오카오 (양꼬치·오징어 구이)<span class="dining-cn">王姐烧烤</span></h3>
+                <h3 class="dining-name">1. 춘허러우 (1891년 개업 정통 산둥요리 노포)<span class="dining-cn">春和楼</span></h3>
               </div>
               <div class="dining-tags">
-                <span class="tag">10:00 – 22:00</span>
-                <span class="tag tag-ok">예약 불필요 (줄서기 테이크아웃 위주)</span>
+                <span class="tag">11:00 – 14:00 / 17:00 – 21:00</span>
+                <span class="tag tag-primary">11:30 이전 방문 권장 (점심 피크 웨이팅)</span>
               </div>
               <div class="dist-box hotel" style="margin-top:8px;">
                 <div class="dist-title">🏨 숙소(홀리데이 인) 기준 거리 (약 7.8km)</div>
                 <div class="dist-line">🚇 대중교통: 지하철 3호선 칭다오역 방면 약 25분(3¥) &nbsp;|&nbsp; 🚶 걸음 기준: 도보 약 1시간 50분(약 11,100보)</div>
               </div>
-              <div class="dining-order"><strong>성인 남성 추천 구성 (약 60~80¥ / 11,700~15,600원):</strong> 대왕 오징어 꼬치 1 + 양꼬치 6~8 + 생맥주 1잔</div>
-              <p class="dining-note">구시가지 도보 투어 중간 간식이나 1차로 가볍게 들르기 좋습니다. 피크타임엔 줄이 길어 빠르게 주문하세요.</p>
+              <div class="dining-order"><strong>성인 남성 추천 구성 (약 120~140¥ / 23,400~27,300원):</strong> 향수오지(바삭한 통닭튀김 반 마리) + 탕추리지(산둥식 탕수육) + 공기밥·맥주</div>
+              <p class="dining-note">칭다오 구시가지 중산루의 대표 유서 깊은 식당입니다. 겉은 바삭하고 속은 촉촉한 향수오지(香酥鸡)가 시그니처입니다.</p>
               <div class="action-row">
-                <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=%E7%8E%8B%E5%A7%90%E7%83%A7%E7%83%A4+Qingdao" target="_blank" rel="noopener">구글맵 보기</a>
-                <a class="amap-link" href="https://uri.amap.com/search?keyword=%E7%8E%8B%E5%A7%90%E7%83%A7%E7%83%A4" target="_blank" rel="noopener">고덕지도 열기</a>
-                <button type="button" class="copy-btn" data-copy="王姐烧烤">상호 복사 (王姐烧烤)</button>
+                <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=%E6%98%A5%E5%92%8C%E6%A5%BC+%E4%B8%AD%E5%B1%B1%E8%B7%AF+Qingdao" target="_blank" rel="noopener">구글맵 보기</a>
+                <a class="amap-link" href="https://uri.amap.com/search?keyword=%E6%98%A5%E5%92%8C%E6%A5%BC" target="_blank" rel="noopener">고덕지도 열기</a>
+                <button type="button" class="copy-btn" data-copy="春和楼">상호 복사 (春和楼)</button>
               </div>
             </div>
 
             <div class="dining-card">
               <div class="dining-head">
-                <h3 class="dining-name">2. 스난구·윈샤오루 심야 양꼬치<span class="dining-cn">云霄路烧烤</span></h3>
+                <h3 class="dining-name">2. 윈샤오루 해산물 포장마차 거리 (바지락 볶음 · 가리비찜)<span class="dining-cn">云霄路海鲜大排档</span></h3>
               </div>
               <div class="dining-tags">
-                <span class="tag tag-primary">17:00 – 02:30 · 심야 영업</span>
+                <span class="tag tag-primary">16:30 – 02:30 · 심야 영업</span>
                 <span class="tag tag-ok">예약 불필요</span>
               </div>
               <div class="dist-box hotel" style="margin-top:8px;">
                 <div class="dist-title">🏨 숙소(홀리데이 인) 기준 거리 (약 900m)</div>
                 <div class="dist-line">🚶 걸음 기준: 도보 약 12분(약 1,300보) &nbsp;|&nbsp; 🚇 대중교통: 버스·택시 약 5분(10~13¥)</div>
               </div>
-              <div class="dining-order"><strong>성인 남성 추천 구성 (약 130~160¥ / 25,350~31,200원):</strong> 양꼬치 12~15 + 바지락 볶음 + 마늘구이/가지구이 + 원장 생맥주 2잔</div>
-              <p class="dining-note">Day 1 자정 카운트다운 직후 식사에 맞춘 새벽 02:30 마감 권역입니다. 연말 당일 고덕지도 영업 상태를 확인하고 방문하세요.</p>
+              <div class="dining-order"><strong>성인 남성 추천 구성 (약 140~160¥ / 27,300~31,200원):</strong> 매콤 바지락 볶음(辣炒蛤蜊) + 마늘 당면 가리비찜 4개 + 해산물 볶음밥 + 원장 생맥주 2잔</div>
+              <p class="dining-note">칭다오 여행에서 빠질 수 없는 바지락 볶음과 가리비찜 성지입니다. Day 1 심야 도착 후 도보로 다녀오기 가장 편합니다.</p>
               <div class="action-row">
-                <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=%E4%BA%91%E9%9C%84%E8%B7%AF%E7%83%A7%E7%83%A4+Qingdao" target="_blank" rel="noopener">구글맵 보기</a>
-                <a class="amap-link" href="https://uri.amap.com/search?keyword=%E4%BA%91%E9%9C%84%E8%B7%AF%E7%83%A7%E7%83%A4" target="_blank" rel="noopener">고덕지도 열기</a>
-                <button type="button" class="copy-btn" data-copy="云霄路烧烤">상호 복사 (云霄路烧烤)</button>
+                <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=%E4%BA%91%E9%9C%84%E8%B7%AF%E7%BE%8E%E9%A3%9F%E8%A1%97+Qingdao" target="_blank" rel="noopener">구글맵 보기</a>
+                <a class="amap-link" href="https://uri.amap.com/search?keyword=%E4%BA%91%E9%9C%84%E8%B7%AF%E6%B5%B7%E9%B2%9C%E5%A4%A7%E6%8E%92%E6%A1%A3" target="_blank" rel="noopener">고덕지도 열기</a>
+                <button type="button" class="copy-btn" data-copy="云霄路美食街">상호 복사 (云霄路美食街)</button>
               </div>
             </div>
 
             <div class="dining-card">
               <div class="dining-head">
-                <h3 class="dining-name">3. 추안거위수이자오 (완샹청점 · 해산물 만두)<span class="dining-cn">船歌鱼水饺</span></h3>
+                <h3 class="dining-name">3. 추안거위수이자오 (완샹청점 · 4색 해산물 수제 만두)<span class="dining-cn">船歌鱼水饺</span></h3>
               </div>
               <div class="dining-tags">
                 <span class="tag tag-alert">11:00 – 21:00 · 14:30~16:30 브레이크타임 안내</span>
-                <span class="tag tag-primary">현장 번호표 권장 (피크 30분 전 도착)</span>
+                <span class="tag tag-primary">입구 현장 번호표 권장 (피크 30분 전 도착)</span>
               </div>
               <div class="dist-box hotel" style="margin-top:8px;">
                 <div class="dist-title">🏨 숙소(홀리데이 인) 기준 거리 (약 1.1km)</div>
                 <div class="dist-line">🚶 걸음 기준: 도보 약 15분(약 1,550보) &nbsp;|&nbsp; 🚇 대중교통: 지하철 2·3호선 5·4광장역 1정거장 약 8분(2¥)</div>
               </div>
-              <div class="dining-order"><strong>성인 남성 추천 구성 (약 110~140¥ / 21,450~27,300원):</strong> 4색 해산물 만두(全家福) 1판 + 볶음 요리 1개 + 맥주 1병</div>
-              <p class="dining-note">중국 온라인 대기표는 현지 번호(+86) 인증이 필요한 경우가 많으므로 식사 피크(12:00 / 18:30) 30분 전 방문해 매장 입구 현장 번호표를 수령하세요.</p>
+              <div class="dining-order"><strong>성인 남성 추천 구성 (약 110~140¥ / 21,450~27,300원):</strong> 4색 해산물 만두(全家福: 삼치·오징어먹물·전복·새우) 1판 + 볶음 요리 1개</div>
+              <p class="dining-note">중국 온라인 대기표는 현지 번호(+86) 인증이 필요한 경우가 많으므로 식사 피크(12:00 / 18:30) 30분 전 방문해 입구 종이 번호표를 수령하세요.</p>
               <div class="action-row">
                 <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=%E8%88%B9%E6%AD%8C%E9%B1%BC%E6%B0%B4%E9%A5%BA+%E4%B8%87%E8%B1%A1%E5%9F%8E+Qingdao" target="_blank" rel="noopener">구글맵 보기</a>
                 <a class="amap-link" href="https://uri.amap.com/search?keyword=%E8%88%B9%E6%AD%8C%E9%B1%BC%E6%B0%B4%E9%A5%BA+%E4%B8%87%E8%B1%A1%E5%9F%8E" target="_blank" rel="noopener">고덕지도 열기</a>
@@ -1489,7 +1533,7 @@
 
             <div class="dining-card">
               <div class="dining-head">
-                <h3 class="dining-name">4. 완샹청 북경오리 · 중식 다이닝<span class="dining-cn">万象城烤鸭</span></h3>
+                <h3 class="dining-name">4. 완샹청 광둥식 딤섬 · 북경오리 다이닝<span class="dining-cn">万象城点心 / 烤鸭</span></h3>
               </div>
               <div class="dining-tags">
                 <span class="tag">10:30 – 21:30 · 쇼핑몰 내 연휴 영업 안정</span>
@@ -1499,18 +1543,18 @@
                 <div class="dist-title">🏨 숙소(홀리데이 인) 기준 거리 (약 1.1km)</div>
                 <div class="dist-line">🚶 걸음 기준: 도보 약 15분(약 1,550보) &nbsp;|&nbsp; 🚇 대중교통: 지하철 2·3호선 5·4광장역 1정거장 약 8분(2¥)</div>
               </div>
-              <div class="dining-order"><strong>성인 남성 추천 구성 (약 150~185¥ / 29,250~36,075원):</strong> 오리구이 반 마리 + 볶음밥/면 + 음료 또는 맥주</div>
-              <p class="dining-note">200위안 근처 금액이 나오기 쉬우니 200위안 초과 시 3% 수수료가 붙지 않도록 결제 전 금액을 확인하세요.</p>
+              <div class="dining-order"><strong>성인 남성 추천 구성 (약 140~175¥ / 27,300~34,125원):</strong> 홍미창펀 + 하가우·샤오마이 딤섬 3종 + 완탕면(또는 북경오리 반 마리)</div>
+              <p class="dining-note">완샹청(The MixC) 4~5층 식당가에는 깔끔한 딤섬(点都德 등)·북경오리 전문점이 모여 있어 위생적이고 쾌적하게 식사할 수 있습니다.</p>
               <div class="action-row">
-                <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=%E4%B8%87%E8%B1%A1%E5%9F%8E%E7%83%A4%E9%B8%AD+Qingdao" target="_blank" rel="noopener">구글맵 보기</a>
-                <a class="amap-link" href="https://uri.amap.com/search?keyword=%E4%B8%87%E8%B1%A1%E5%9F%8E%E7%83%A4%E9%B8%AD" target="_blank" rel="noopener">고덕지도 열기</a>
+                <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=%E9%9D%92%E5%B2%9B%E4%B8%87%E8%B1%A1%E5%9F%8E+%E7%82%B9%E9%83%BD%E5%BE%B7+Qingdao" target="_blank" rel="noopener">구글맵 보기</a>
+                <a class="amap-link" href="https://uri.amap.com/search?keyword=%E9%9D%92%E5%B2%9B%E4%B8%87%E8%B1%A1%E5%9F%8E+%E7%82%B9%E9%83%BD%E5%BE%B7" target="_blank" rel="noopener">고덕지도 열기</a>
                 <button type="button" class="copy-btn" data-copy="青岛万象城">상호 복사 (青岛万象城)</button>
               </div>
             </div>
 
             <div class="dining-card">
               <div class="dining-head">
-                <h3 class="dining-name">5. 덩저우루 맥주거리 원장 생맥주·해산물<span class="dining-cn">登州路啤酒街海鲜</span></h3>
+                <h3 class="dining-name">5. 덩저우루 맥주거리 원장 생맥주 · 제철 해산물<span class="dining-cn">登州路啤酒街海鲜</span></h3>
               </div>
               <div class="dining-tags">
                 <span class="tag tag-alert">11:30 – 23:00 · 14:00~17:00 일부 휴식 유의</span>
@@ -1520,8 +1564,8 @@
                 <div class="dist-title">🏨 숙소(홀리데이 인) 기준 거리 (약 6.2km)</div>
                 <div class="dist-line">🚇 대중교통: 지하철 2호선 리춘공원역 하차 도보 약 25분(3¥) / 디디 약 17분(18~23¥) &nbsp;|&nbsp; 🚶 걸음 기준: 도보 약 1시간 25분(약 8,850보)</div>
               </div>
-              <div class="dining-order"><strong>성인 남성 추천 구성 (약 180~220¥ / 35,100~42,900원):</strong> 원장 생맥주(原浆) 1~1.5L + 바지락 볶음 + 가리비/새우 요리 + 공기밥</div>
-              <p class="dining-note">호객이 있는 식당은 메뉴판 가격(斤·근 단위 여부)을 먼저 확인하고 주문하면 바가지 없이 깔끔하게 즐길 수 있습니다.</p>
+              <div class="dining-order"><strong>성인 남성 추천 구성 (약 180~210¥ / 35,100~40,950원):</strong> 원장 생맥주(原浆) 1~1.5L + 소금후추 대하 + 조개찜 + 볶음밥</div>
+              <p class="dining-note">호객이 있는 식당은 메뉴판 가격(斤·근 단위 여부)을 먼저 확인하고 주문하면 바가지 없이 신선한 생맥주와 해산물을 즐길 수 있습니다.</p>
               <div class="action-row">
                 <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=%E7%99%BB%E5%B7%9E%E8%B7%AF%E5%95%A4%E9%85%92%E8%A1%97%E6%B5%B7%E9%B2%9C+Qingdao" target="_blank" rel="noopener">구글맵 보기</a>
                 <a class="amap-link" href="https://uri.amap.com/search?keyword=%E7%99%BB%E5%B7%9E%E8%B7%AF%E5%95%A4%E9%85%92%E8%A1%97" target="_blank" rel="noopener">고덕지도 열기</a>
@@ -1531,7 +1575,7 @@
 
             <div class="dining-card">
               <div class="dining-head">
-                <h3 class="dining-name">6. 타이동 야시장 길거리 꼬치·굴구이<span class="dining-cn">台东夜市小吃</span></h3>
+                <h3 class="dining-name">6. 타이동 야시장 길거리 음식 &amp; 정통 양꼬치<span class="dining-cn">台东夜市 · 青岛羊肉串</span></h3>
               </div>
               <div class="dining-tags">
                 <span class="tag">17:00 – 23:00 · 저녁~야식 전용</span>
@@ -1541,8 +1585,8 @@
                 <div class="dist-title">🏨 숙소(홀리데이 인) 기준 거리 (약 4.5km)</div>
                 <div class="dist-line">🚇 대중교통: 지하철 2호선 약 16분(3¥) / 디디 약 14분(15~19¥) &nbsp;|&nbsp; 🚶 걸음 기준: 도보 약 1시간 2분(약 6,400보)</div>
               </div>
-              <div class="dining-order"><strong>성인 남성 추천 구성 (약 120~160¥ / 23,400~31,200원):</strong> 양꼬치 + 마늘 굴구이 6개 + 철판 오징어 + 비닐봉지 생맥주 + 간식</div>
-              <p class="dining-note">노점 대부분이 알리페이·위챗 QR 결제를 받으며, 단가가 15~40위안대라 200위안 수수료 걱정 없이 편하게 사 먹을 수 있습니다.</p>
+              <div class="dining-order"><strong>성인 남성 추천 구성 (약 120~160¥ / 23,400~31,200원):</strong> 정통 양꼬치 8~10꼬치 + 마늘 굴구이 6개 + 철판 오징어 + 비닐봉지 생맥주</div>
+              <p class="dining-note">노점 대부분이 알리페이·위챗 QR 결제를 받으며, 단가가 15~40위안대라 200위안 수수료 걱정 없이 다양한 먹거리를 맛볼 수 있습니다.</p>
               <div class="action-row">
                 <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E4%B8%9C%E5%A4%9C%E5%B8%82%E5%B0%8F%E5%90%83+Qingdao" target="_blank" rel="noopener">구글맵 보기</a>
                 <a class="amap-link" href="https://uri.amap.com/search?keyword=%E5%8F%B0%E4%B8%9C%E5%A4%9C%E5%B8%82" target="_blank" rel="noopener">고덕지도 열기</a>
@@ -1552,7 +1596,80 @@
           </div>
         </section>
 
-        <!-- 3. 결제 · 비상금 & 현지 교통 가이드 -->
+        <!-- 3. 추천 감성 카페 & 프리미엄 티 3선 -->
+        <section id="cafes" class="section">
+          <div class="section-head">
+            <h2>추천 감성 카페 · 프리미엄 티 3선</h2>
+            <span class="section-sub">구시가지 감성 · 오션뷰 · 쇼핑몰 티 브랜드 · 1인 30~60¥ 내외</span>
+          </div>
+
+          <div class="dining-grid">
+            <div class="dining-card cafe-card">
+              <div class="dining-head">
+                <h3 class="dining-name">1. 다쉐루 · 롱장루 구시가지 감성 카페거리<span class="dining-cn">大学路 · 龙江路网红咖啡馆</span></h3>
+              </div>
+              <div class="dining-tags">
+                <span class="tag tag-cafe">09:30 – 20:30</span>
+                <span class="tag tag-ok">예약 불필요 · Day 2 오후 코스</span>
+              </div>
+              <div class="dist-box hotel" style="margin-top:8px;">
+                <div class="dist-title">🏨 숙소(홀리데이 인) 기준 거리 (약 7.1km)</div>
+                <div class="dist-line">🚇 대중교통: 지하철 3호선 인민회당역 약 22분(3¥) / 디디 약 18분(18~22¥) &nbsp;|&nbsp; 🚶 걸음 기준: 도보 약 1시간 40분(약 10,100보)</div>
+              </div>
+              <div class="dining-order"><strong>추천 메뉴 (약 45~60¥ / 8,775~11,700원):</strong> 핸드드립 스페셜티 커피 또는 더티커피 + 바스크 치즈케이크</div>
+              <p class="dining-note">유럽풍 오래된 주택을 개조한 독립 로스터리 카페들이 골목마다 자리해 있습니다. 붉은 담벼락 포토스폿에서 도보 2~5분 거리라 함께 들르기 좋습니다.</p>
+              <div class="action-row">
+                <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E5%AD%A6%E8%B7%AF+%E9%BE%99%E6%B1%9F%E8%B7%AF+%E5%92%96%E5%95%A1+Qingdao" target="_blank" rel="noopener">구글맵 보기</a>
+                <a class="amap-link" href="https://uri.amap.com/search?keyword=%E9%BE%99%E6%B1%9F%E8%B7%AF%E5%92%96%E5%95%A1%E9%A6%86" target="_blank" rel="noopener">고덕지도 열기</a>
+                <button type="button" class="copy-btn" data-copy="龙江路咖啡馆">상호 복사 (龙江路咖啡馆)</button>
+              </div>
+            </div>
+
+            <div class="dining-card cafe-card">
+              <div class="dining-head">
+                <h3 class="dining-name">2. 올림픽 요트경기장 · 연인댐(情人坝) 오션뷰 카페<span class="dining-cn">情人坝海景咖啡</span></h3>
+              </div>
+              <div class="dining-tags">
+                <span class="tag tag-cafe">10:00 – 22:00</span>
+                <span class="tag tag-ok">예약 불필요 · Day 3 일몰 추천</span>
+              </div>
+              <div class="dist-box hotel" style="margin-top:8px;">
+                <div class="dist-title">🏨 숙소(홀리데이 인) 기준 거리 (약 1.4km)</div>
+                <div class="dist-line">🚶 걸음 기준: 도보 약 19분(약 2,000보) &nbsp;|&nbsp; 🚇 대중교통: 디디 약 6분(10~13¥)</div>
+              </div>
+              <div class="dining-order"><strong>추천 메뉴 (약 40~55¥ / 7,800~10,725원):</strong> 따뜻한 아메리카노 / 카페라떼 + 크루아상·디저트</div>
+              <p class="dining-note">바다 위로 길게 뻗은 방파제 산책로(연인댐)를 따라 요트 마리나와 겨울 바다를 통창으로 감상할 수 있는 카페들이 모여 있습니다.</p>
+              <div class="action-row">
+                <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=%E9%9D%92%E5%B2%9B%E6%83%85%E4%BA%BA%E5%9D%9D%E5%92%96%E5%95%A1+Qingdao" target="_blank" rel="noopener">구글맵 보기</a>
+                <a class="amap-link" href="https://uri.amap.com/search?keyword=%E9%9D%92%E5%B2%9B%E6%83%85%E4%BA%BA%E5%9D%9D%E5%92%96%E5%95%A1" target="_blank" rel="noopener">고덕지도 열기</a>
+                <button type="button" class="copy-btn" data-copy="青岛情人坝">상호 복사 (青岛情人坝)</button>
+              </div>
+            </div>
+
+            <div class="dining-card cafe-card">
+              <div class="dining-head">
+                <h3 class="dining-name">3. 완샹청 헤이티(喜茶) · 차지(霸王茶姬) 프리미엄 티<span class="dining-cn">万象城 喜茶 / 霸王茶姬</span></h3>
+              </div>
+              <div class="dining-tags">
+                <span class="tag tag-cafe">10:00 – 22:00 · 실내 쾌적</span>
+                <span class="tag tag-info">알리페이 미니앱 사전 주문 시 대기 단축</span>
+              </div>
+              <div class="dist-box hotel" style="margin-top:8px;">
+                <div class="dist-title">🏨 숙소(홀리데이 인) 기준 거리 (약 1.1km)</div>
+                <div class="dist-line">🚶 걸음 기준: 도보 약 15분(약 1,550보) &nbsp;|&nbsp; 🚇 대중교통: 지하철 2·3호선 5·4광장역 1정거장 약 8분(2¥)</div>
+              </div>
+              <div class="dining-order"><strong>추천 메뉴 (약 20~35¥ / 3,900~6,825원):</strong> 차지 백아절현(우롱 밀크티) / 헤이티 포도 치즈폼티</div>
+              <p class="dining-note">중국 여행에서 꼭 마셔볼 인기 티 브랜드가 완샹청 1층·지하에 나란히 입점해 있습니다. 당도(少糖·50%)와 얼음(去冰/少冰)을 선택할 수 있습니다.</p>
+              <div class="action-row">
+                <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=%E9%9D%92%E5%B2%9B%E4%B8%87%E8%B1%A1%E5%9F%8E+%E9%9C%B8%E7%8E%8B%E8%8C%B6%E5%A7%AC+Qingdao" target="_blank" rel="noopener">구글맵 보기</a>
+                <a class="amap-link" href="https://uri.amap.com/search?keyword=%E9%9D%92%E5%B2%9B%E4%B8%87%E8%B1%A1%E5%9F%8E+%E9%9C%B8%E7%8E%8B%E8%8C%B6%E5%A7%AC" target="_blank" rel="noopener">고덕지도 열기</a>
+                <button type="button" class="copy-btn" data-copy="霸王茶姬 青岛万象城">상호 복사 (霸王茶姬)</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. 결제 · 비상금 & 현지 교통 가이드 -->
         <section id="payment" class="section">
           <div class="section-head">
             <h2>결제 · 비상금 &amp; 현지 교통 가이드</h2>
@@ -1628,7 +1745,7 @@
           </div>
         </section>
 
-        <!-- 4. 항공 · 숙소 & 출국 전 9대 체크리스트 -->
+        <!-- 5. 항공 · 숙소 & 출국 전 9대 체크리스트 -->
         <section id="logistics" class="section">
           <div class="section-head">
             <h2>항공 · 숙소 &amp; 출국 전 9대 체크리스트</h2>
@@ -1702,7 +1819,7 @@
         </div>
 
         <div class="calc-group">
-          <span class="calc-label">식사 · 생맥주 스타일</span>
+          <span class="calc-label">식사 · 카페 · 생맥주 스타일</span>
           <div class="toggle-pair">
             <button type="button" class="toggle-btn active" data-opt="food" data-val="generous">넉넉 식사량<br>(900¥)</button>
             <button type="button" class="toggle-btn" data-opt="food" data-val="standard">보통 식사량<br>(680¥)</button>
@@ -1971,7 +2088,7 @@
               <td class="num">${localKrwTotal.toLocaleString("ko-KR")}원</td>
             </tr>
             <tr>
-              <td>식비·생맥주</td>
+              <td>식비·카페·생맥주</td>
               <td class="num">${foodCny}¥</td>
               <td class="num">${(foodCny * RATE).toLocaleString("ko-KR")}원</td>
             </tr>
