@@ -602,6 +602,23 @@
       background-color: var(--surface-strong);
     }
 
+    .badge-muted-note {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 38px;
+      padding: 6px 10px;
+      border-radius: var(--r-sm);
+      background-color: var(--surface-soft);
+      color: var(--muted);
+      border: 1px dashed var(--hairline);
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.2;
+      cursor: default;
+      user-select: none;
+    }
+
     .btn-block-primary {
       width: 100%;
       min-height: 46px;
@@ -1240,8 +1257,9 @@
       return `https://search.naver.com/search.naver?where=nexearch&query=${encodeURIComponent(blogQuery)}`;
     }
 
-    function gmapUrl(query) {
-      return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+    function gmapUrl(query, placeId) {
+      const base = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+      return placeId ? `${base}&query_place_id=${encodeURIComponent(placeId)}` : base;
     }
 
     function amapUrl(query) {
@@ -1623,8 +1641,10 @@
     }
 
     /* =========================================================
-       Verified Trip Data (Pure Korean blogQuery on Every Item)
+       Verified Trip Data (Exact Google Maps Place IDs + Korean blogQuery)
        ========================================================= */
+    const MIXC_PLACE_ID = "ChIJkQtRRVsQljURYcnAzjOtRcc";
+
     const SCHEDULE_DAYS = [
       {
         day: "day1",
@@ -1649,6 +1669,7 @@
             hotelDist: "약 52km · 차 55분",
             costText: "교통 이동 구간 (예산 교통 항목 반영)",
             gmapQuery: "Qingdao Jiaodong International Airport",
+            gmapPlaceId: "ChIJ8bwuVEXZlTUR8dGZg9vL000",
             amapQuery: "青岛胶东国际机场"
           },
           {
@@ -1657,16 +1678,17 @@
             badge: "저녁·해물",
             rating: "4.8",
             theme: "seafood",
-            title: "카이하이 (개해)",
+            title: "카이하이 (개해 · 신잔루점)",
             blogQuery: "칭다오 카이하이 후기",
-            cnName: "开海",
+            cnName: "开海 新湛路2号",
             sub: "정갈한 해산물 요리 · 칭다오 맥주",
             desc: "깔끔한 실내 매장에서 해산물 요리와 볶음·탕 메뉴를 칭다오 맥주와 함께 곁들이는 저녁 식사입니다.",
             prevDist: "숙소서 차 10분",
             hotelDist: "약 3.1km · 차 10분",
             costText: "예상 식비·주류: 135¥~ (약 26,325원~) · 게·새우 추가 시 180~230¥",
-            gmapQuery: "Kaihai Seafood Qingdao",
-            amapQuery: "开海 青岛"
+            gmapQuery: "开海红岛海鲜虾水饺",
+            gmapPlaceId: "ChIJSeA7e2sQljURrQHHAqlVG7k",
+            amapQuery: "开海 新湛路2号"
           },
           {
             id: "d1-3",
@@ -1682,7 +1704,8 @@
             prevDist: "카이하이서 차 8분",
             hotelDist: "약 1.8km · 도보 20분",
             costText: "입장료: 무료 (0¥) · 한밤 해풍 대비 방풍 필수",
-            gmapQuery: "May Fourth Square Qingdao",
+            gmapQuery: "五四广场",
+            gmapPlaceId: "ChIJdzmp_mgQljUR5UIziIYzMpk",
             amapQuery: "五四广场"
           }
         ]
@@ -1709,7 +1732,8 @@
             prevDist: "숙소서 차 18분",
             hotelDist: "약 6.2km · 차 18분",
             costText: "입장료: 무료 (0¥, 외관·광장 기준)",
-            gmapQuery: "St. Michael's Cathedral Qingdao",
+            gmapQuery: "St. Michael's Cathedral, Qingdao",
+            gmapPlaceId: "ChIJsTdUTO0PljURG6nD34Y7r9U",
             amapQuery: "浙江路天主教堂"
           },
           {
@@ -1726,7 +1750,8 @@
             prevDist: "도보 15~20분 / 차 5분",
             hotelDist: "약 5.8km · 차 17분",
             costText: "입장료: 유료 약 25¥ (약 4,875원)",
-            gmapQuery: "Qingdao Governor's Hall Museum",
+            gmapQuery: "Qingdao German Zongdulou Former Site",
+            gmapPlaceId: "ChIJQdDnbuUPljURj-WPQkR4ocA",
             amapQuery: "青岛德国总督楼旧址博物馆"
           },
           {
@@ -1735,16 +1760,17 @@
             badge: "점심·만두",
             rating: "4.7",
             theme: "dumpling",
-            title: "추안거위수이자오",
+            title: "추안거위수이자오 (민장얼루점)",
             blogQuery: "칭다오 추안거위수이자오 후기",
-            cnName: "船歌鱼水饺",
+            cnName: "船歌鱼水饺 闽江二路57号",
             sub: "해물 물만두 전문점 · 깔끔한 식사",
             desc: "새우·고등어·오징어 등 해산물 소가 들어간 물만두를 깔끔한 매장에서 즐기는 점심 코스입니다.",
             prevDist: "총독부서 차 8분",
             hotelDist: "약 4.5km · 차 14분",
             costText: "예상 식비: 95¥ (약 18,525원)",
-            gmapQuery: "Chuange Fish Dumplings Qingdao",
-            amapQuery: "船歌鱼水饺"
+            gmapQuery: "Chuangeyu Dumplings",
+            gmapPlaceId: "ChIJwb1HjfwQljURY9pxJ1HnrMc",
+            amapQuery: "船歌鱼水饺 闽江二路57号"
           },
           {
             id: "d2-4",
@@ -1760,7 +1786,8 @@
             prevDist: "만두집서 차 7분",
             hotelDist: "약 4.9km · 차 15분",
             costText: "공원 무료(0¥) · 선택: 꼭대기 회전관 약 10¥",
-            gmapQuery: "Signal Hill Park Qingdao",
+            gmapQuery: "Signal Mountain Park",
+            gmapPlaceId: "ChIJUWXepO8PljURMNNqVfvS4tk",
             amapQuery: "信号山公园"
           },
           {
@@ -1770,15 +1797,16 @@
             rating: "4.8",
             theme: "beer",
             title: "TSINGTAO 1903 (덩저우루 56호)",
-            blogQuery: "칭다오 TSINGTAO 1903 덩저우루 후기",
-            cnName: "TSINGTAO 1903 啤酒吧 登州路56号",
+            blogQuery: "칭다오 칭다오1903 덩저우루 후기",
+            cnName: "TSINGTAO 1903 登州路56号",
             sub: "생맥주·안주 · 쾌적한 펍 코스",
             desc: "맥주박물관 인근에서 신선한 생맥주와 펍 안주를 쾌적하게 즐길 수 있는 저녁 일정입니다.",
             prevDist: "신호산서 차 12분",
             hotelDist: "약 5.1km · 차 16분",
             costText: "예상 식비·주류: 185¥ (약 36,075원)",
-            gmapQuery: "TSINGTAO 1903 Dengzhou Road Qingdao",
-            amapQuery: "TSINGTAO 1903 啤酒吧 登州路56号"
+            gmapQuery: "Tsingtao 1903旗舰酒吧",
+            gmapPlaceId: "ChIJxVw5yygQljURUEQVeX1uYEU",
+            amapQuery: "TSINGTAO 1903 登州路56号"
           }
         ]
       },
@@ -1797,15 +1825,16 @@
             rating: "4.8",
             theme: "seaview_cafe",
             title: "바닐라 스페셜티 커피 (팔대관)",
-            blogQuery: "칭다오 팔대관 바닐라 커피 후기",
-            cnName: "Vanilla Specialty Coffee 汇泉路18号",
+            blogQuery: "칭다오 바닐라 스페셜티 커피 후기",
+            cnName: "Vanilla Specialty Coffee 汇泉路",
             sub: "팔대관 해안 산책 연계 · 핸드드립",
             desc: "넓고 쾌적한 실내에서 바다를 바라보며 스페셜티 커피로 하루를 시작하기 좋습니다.",
             prevDist: "숙소서 차 10분",
             hotelDist: "약 3.2km · 차 10분",
             costText: "예상 카페비: 55¥ (약 10,725원)",
-            gmapQuery: "Vanilla Specialty Coffee Qingdao",
-            amapQuery: "Vanilla Specialty Coffee 汇泉路18号"
+            gmapQuery: "Vanilla Specialty Coffee",
+            gmapPlaceId: "ChIJSxErYQAQljURQYRjjTmenqQ",
+            amapQuery: "Vanilla Specialty Coffee 汇泉路"
           },
           {
             id: "d3-2",
@@ -1821,7 +1850,8 @@
             prevDist: "카페서 도보 5분",
             hotelDist: "약 3.5km · 차 11분",
             costText: "입장료: 무료 (0¥)",
-            gmapQuery: "Badaguan Scenic Area Qingdao",
+            gmapQuery: "Badaguan",
+            gmapPlaceId: "ChIJz_6oMwYQljURhgtSlMtju7Q",
             amapQuery: "八大关"
           },
           {
@@ -1830,15 +1860,17 @@
             badge: "점심·딤섬",
             rating: "4.8",
             theme: "dimsum",
-            title: "명가딤섬 (완샹청)",
-            blogQuery: "칭다오 명가딤섬 완샹청 후기",
-            cnName: "名家点心 万象城",
+            title: "완샹청 명가딤섬",
+            blogQuery: "칭다오 완샹청 명가딤섬 후기",
+            cnName: "青岛万象城 名家点心",
             sub: "깔끔한 딤섬 · 광둥식 중식",
             desc: "쾌적한 실내에서 하가우·샤오롱바오 등 딤섬과 중식 메뉴를 편하게 즐깁니다.",
             prevDist: "팔대관서 차 12분",
             hotelDist: "약 2.2km · 차 7분",
             costText: "예상 식비: 135¥ (약 26,325원)",
-            gmapQuery: "The Mixc Qingdao",
+            gmapQuery: "万象城",
+            gmapPlaceId: MIXC_PLACE_ID,
+            gmapLabel: "구글맵(완샹청)",
             amapQuery: "青岛万象城 名家点心"
           },
           {
@@ -1848,14 +1880,16 @@
             rating: "4.8",
             theme: "cafe",
             title: "완샹청 · 스타벅스 리저브 & 차지",
-            blogQuery: "칭다오 스타벅스 리저브 완샹청 후기",
+            blogQuery: "칭다오 완샹청 스타벅스 리저브 후기",
             cnName: "星巴克臻选 青岛万象城店",
             sub: "실내 휴식 · 리저브 원두 & 밀크티",
             desc: "중국 5,000호점 기념 스타벅스 리저브 매장과 차지·M Stand 중 취향에 맞게 들릅니다.",
             prevDist: "쇼핑몰 내 도보",
             hotelDist: "약 2.2km · 차 7분",
             costText: "예상 카페비: 45¥ (약 8,775원)",
-            gmapQuery: "Starbucks Reserve The Mixc Qingdao",
+            gmapQuery: "万象城",
+            gmapPlaceId: MIXC_PLACE_ID,
+            gmapLabel: "구글맵(완샹청)",
             amapQuery: "星巴克臻选 青岛万象城店"
           },
           {
@@ -1865,14 +1899,16 @@
             rating: "4.9",
             theme: "hotpot",
             title: "하이디라오 (완샹청점)",
-            blogQuery: "칭다오 하이디라오 완샹청 후기",
+            blogQuery: "칭다오 완샹청 하이디라오 후기",
             cnName: "海底捞火锅 青岛万象城店",
             sub: "쾌적한 서비스 · 훠궈 & 주류",
             desc: "위생과 서비스 응대가 안정적인 하이디라오에서 훠궈 재료와 맥주·음료를 곁들이는 저녁입니다.",
             prevDist: "쇼핑몰 내 도보",
             hotelDist: "약 2.2km · 차 7분",
             costText: "예상 식비·주류: 185¥ (약 36,075원)",
-            gmapQuery: "Haidilao Hot Pot Qingdao Mixc",
+            gmapQuery: "万象城",
+            gmapPlaceId: MIXC_PLACE_ID,
+            gmapLabel: "구글맵(완샹청)",
             amapQuery: "海底捞火锅 青岛万象城店"
           }
         ]
@@ -1899,7 +1935,8 @@
             prevDist: "숙소서 차 18분",
             hotelDist: "약 6.6km · 차 18분",
             costText: "산책 무료(0¥) · 선택: 회란각 상층 약 10¥",
-            gmapQuery: "Zhanqiao Pier Qingdao",
+            gmapQuery: "Zhanqiao Pier",
+            gmapPlaceId: "ChIJa3aYWYsPljURmWfiJ9p_T1Y",
             amapQuery: "栈桥"
           },
           {
@@ -1917,6 +1954,7 @@
             hotelDist: "숙소서 약 52km",
             costText: "출국 전 간식·커피 여유 예산: 65¥ (약 12,675원)",
             gmapQuery: "Qingdao Jiaodong International Airport",
+            gmapPlaceId: "ChIJ8bwuVEXZlTUR8dGZg9vL000",
             amapQuery: "青岛胶东国际机场"
           }
         ]
@@ -1933,14 +1971,15 @@
         badge: "맛집 · 해산물",
         rating: "4.8",
         theme: "seafood",
-        title: "카이하이 (开海 · 민장루/완샹청)",
+        title: "카이하이 (개해 · 신잔루점)",
         blogQuery: "칭다오 카이하이 후기",
-        cnName: "开海",
+        cnName: "开海 新湛路2号",
         sub: "정갈한 해산물 요리 · 칭다오 맥주",
         desc: "매장이 깔끔하고 해산물 조리 완성도가 높아 첫날 저녁이나 해물 식사로 추천합니다.",
         costText: "예상 식비·주류: 135~230¥ (약 26,325~44,850원)",
-        gmapQuery: "Kaihai Seafood Qingdao",
-        amapQuery: "开海 青岛"
+        gmapQuery: "开海红岛海鲜虾水饺",
+        gmapPlaceId: "ChIJSeA7e2sQljURrQHHAqlVG7k",
+        amapQuery: "开海 新湛路2号"
       },
       {
         id: "p-food-2",
@@ -1949,14 +1988,15 @@
         badge: "맛집 · 물만두",
         rating: "4.7",
         theme: "dumpling",
-        title: "추안거위수이자오 (船歌鱼水饺)",
+        title: "추안거위수이자오 (민장얼루점)",
         blogQuery: "칭다오 추안거위수이자오 후기",
-        cnName: "船歌鱼水饺",
+        cnName: "船歌鱼水饺 闽江二路57号",
         sub: "해물 물만두 전문 · 깔끔한 매장",
         desc: "새우·고등어·오징어 등 해산물 소가 들어간 물만두를 깔끔한 좌석에서 편하게 맛볼 수 있습니다.",
         costText: "예상 식비: 95¥ (약 18,525원)",
-        gmapQuery: "Chuange Fish Dumplings Qingdao",
-        amapQuery: "船歌鱼水饺"
+        gmapQuery: "Chuangeyu Dumplings",
+        gmapPlaceId: "ChIJwb1HjfwQljURY9pxJ1HnrMc",
+        amapQuery: "船歌鱼水饺 闽江二路57号"
       },
       {
         id: "p-food-3",
@@ -1966,13 +2006,14 @@
         rating: "4.8",
         theme: "beer",
         title: "TSINGTAO 1903 (덩저우루 56호)",
-        blogQuery: "칭다오 TSINGTAO 1903 덩저우루 후기",
-        cnName: "TSINGTAO 1903 啤酒吧 登州路56号",
+        blogQuery: "칭다오 칭다오1903 덩저우루 후기",
+        cnName: "TSINGTAO 1903 登州路56号",
         sub: "생맥주 · 펍 다이닝 · 쾌적한 공간",
         desc: "신선한 칭다오 생맥주와 펍 메뉴를 깔끔한 공간에서 즐기기 좋은 코스입니다.",
         costText: "예상 식비·주류: 185¥ (약 36,075원)",
-        gmapQuery: "TSINGTAO 1903 Dengzhou Road Qingdao",
-        amapQuery: "TSINGTAO 1903 啤酒吧 登州路56号"
+        gmapQuery: "Tsingtao 1903旗舰酒吧",
+        gmapPlaceId: "ChIJxVw5yygQljURUEQVeX1uYEU",
+        amapQuery: "TSINGTAO 1903 登州路56号"
       },
       {
         id: "p-food-4",
@@ -1981,13 +2022,15 @@
         badge: "맛집 · 딤섬",
         rating: "4.8",
         theme: "dimsum",
-        title: "명가딤섬 (名家点心)",
-        blogQuery: "칭다오 명가딤섬 완샹청 후기",
-        cnName: "名家点心 万象城",
+        title: "완샹청 명가딤섬",
+        blogQuery: "칭다오 완샹청 명가딤섬 후기",
+        cnName: "青岛万象城 名家点心",
         sub: "깔끔한 딤섬 · 광둥식 중식",
         desc: "동선과 실내 쾌적도가 뛰어나며 하가우·샤오롱바오 등 딤섬 위주로 즐기기 좋습니다.",
         costText: "예상 식비: 135¥ (약 26,325원)",
-        gmapQuery: "The Mixc Qingdao",
+        gmapQuery: "万象城",
+        gmapPlaceId: MIXC_PLACE_ID,
+        gmapLabel: "구글맵(완샹청)",
         amapQuery: "青岛万象城 名家点心"
       },
       {
@@ -1997,13 +2040,15 @@
         badge: "맛집 · 훠궈",
         rating: "4.9",
         theme: "hotpot",
-        title: "하이디라오 (海底捞火锅)",
-        blogQuery: "칭다오 하이디라오 완샹청 후기",
+        title: "하이디라오 (완샹청점)",
+        blogQuery: "칭다오 완샹청 하이디라오 후기",
         cnName: "海底捞火锅 青岛万象城店",
         sub: "훠궈 · 최상급 서비스와 위생",
         desc: "안정적인 위생 관리와 응대 덕분에 저녁 식사 및 주류 곁들이기에 부담이 적습니다.",
         costText: "예상 식비·주류: 185¥ (약 36,075원)",
-        gmapQuery: "Haidilao Hot Pot Qingdao Mixc",
+        gmapQuery: "万象城",
+        gmapPlaceId: MIXC_PLACE_ID,
+        gmapLabel: "구글맵(완샹청)",
         amapQuery: "海底捞火锅 青岛万象城店"
       },
       {
@@ -2017,9 +2062,11 @@
         blogQuery: "칭다오 헌지우이치엔 양꼬치 후기",
         cnName: "很久以前羊肉串 青岛",
         sub: "자동회전 양꼬치 · 쾌적한 실내 환기",
-        desc: "연기·위생 부담이 적은 대형 브랜드 자동회전 양꼬치 매장으로, 깔끔한 환경에서 양꼬치와 맥주를 즐깁니다.",
+        desc: "연기·위생 부담이 적은 대형 브랜드 자동회전 양꼬치 매장으로, 고덕지도 검색으로 바로 찾아가세요.",
         costText: "예상 식비·주류: 150¥ (약 29,250원)",
-        gmapQuery: "很久以前羊肉串 青岛",
+        gmapQuery: "",
+        gmapPlaceId: null,
+        gmapUnavailable: true,
         amapQuery: "很久以前羊肉串 青岛"
       },
       {
@@ -2029,14 +2076,15 @@
         badge: "맛집 · 산둥·해물",
         rating: "4.7",
         theme: "seafood",
-        title: "솽허위안 (双合园 · 시난구)",
+        title: "솽허위안 (시난구 다야오산루점)",
         blogQuery: "칭다오 솽허위안 후기",
-        cnName: "双合园 青岛市南",
+        cnName: "双合园饺子 大尧三路19号",
         sub: "현지 인기 · 깔끔한 산둥·해물 요리",
         desc: "현지 가족 외식 명소로 밝고 정갈한 홀에서 바지락 볶음·새우 요리·만두를 합리적으로 즐깁니다.",
         costText: "예상 식비·주류: 120¥ (약 23,400원)",
-        gmapQuery: "Shuangheyuan Qingdao",
-        amapQuery: "双合园 青岛"
+        gmapQuery: "双合园饺子",
+        gmapPlaceId: "ChIJs9SZNR0RljURiepYTSGlycE",
+        amapQuery: "双合园饺子 大尧三路19号"
       },
 
       /* Backup Food (4) */
@@ -2047,13 +2095,15 @@
         badge: "예비 맛집 · 베이징덕",
         rating: "4.8",
         theme: "chinese",
-        title: "시허야위안 (羲和雅苑)",
+        title: "시허야위안 (완샹청)",
         blogQuery: "칭다오 시허야위안 베이징덕 후기",
         cnName: "羲和雅苑 青岛万象城店",
         sub: "모던 베이징덕 · 격식 있는 실내",
         desc: "메인 식당 대기가 길거나 격식 있는 실내 식사를 원할 때 활용하기 좋은 베이징덕 전문점입니다.",
         costText: "예상 식비·주류: 170¥ (약 33,150원)",
-        gmapQuery: "Xihe Yayuan Mixc Qingdao",
+        gmapQuery: "万象城",
+        gmapPlaceId: MIXC_PLACE_ID,
+        gmapLabel: "구글맵(완샹청)",
         amapQuery: "羲和雅苑 青岛万象城店"
       },
       {
@@ -2063,13 +2113,15 @@
         badge: "예비 맛집 · 카오위",
         rating: "4.8",
         theme: "fishpot",
-        title: "루위 (炉鱼)",
+        title: "루위 (완샹청 카오위)",
         blogQuery: "칭다오 루위 카오위 후기",
         cnName: "炉鱼 青岛万象城店",
         sub: "카오위 · 생선 철판구이 전문",
         desc: "세련된 실내 매장에서 마늘·마라 소스의 카오위(생선구이 찜)를 쾌적하게 즐기기 좋습니다.",
         costText: "예상 식비·주류: 130¥ (약 25,350원)",
-        gmapQuery: "Luyu The Mixc Qingdao",
+        gmapQuery: "万象城",
+        gmapPlaceId: MIXC_PLACE_ID,
+        gmapLabel: "구글맵(완샹청)",
         amapQuery: "炉鱼 青岛万象城店"
       },
       {
@@ -2079,14 +2131,15 @@
         badge: "예비 맛집 · 정통 산둥요리",
         rating: "4.7",
         theme: "chinese",
-        title: "춘허러우 (春和楼 · 중산루)",
+        title: "춘허러우 (중산루 146호 본점)",
         blogQuery: "칭다오 춘허러우 후기",
-        cnName: "春和楼 中山路",
+        cnName: "春和楼 中山路146号",
         sub: "100년 전통 산둥요리 · 향수계",
         desc: "성 미카엘 성당 인근의 정돈된 다층 건물에서 바삭한 향수계와 정통 산둥 요리를 맛볼 수 있습니다.",
         costText: "예상 식비·주류: 125¥ (약 24,375원)",
-        gmapQuery: "Chunhelou Qingdao",
-        amapQuery: "春和楼 中山路"
+        gmapQuery: "春和楼",
+        gmapPlaceId: "ChIJma74EZMPljURHt94d_Y6mf0",
+        amapQuery: "春和楼 中山路146号"
       },
       {
         id: "p-food-sub-4",
@@ -2099,9 +2152,11 @@
         blogQuery: "칭다오 무예슬거 양꼬치 후기",
         cnName: "牧野牧歌 青岛",
         sub: "시내 동선 · 양꼬치·양갈비 대안",
-        desc: "헌지우이치엔 대기가 길거나 시내 동선에서 양갈비를 곁들이고 싶을 때 선택하는 예비 양꼬치집입니다.",
+        desc: "헌지우이치엔 대기가 길거나 시내 동선에서 양갈비를 곁들이고 싶을 때 고덕지도로 찾아가는 대안입니다.",
         costText: "예상 식비·주류: 150¥ (약 29,250원)",
-        gmapQuery: "牧野牧歌 青岛",
+        gmapQuery: "",
+        gmapPlaceId: null,
+        gmapUnavailable: true,
         amapQuery: "牧野牧歌 青岛"
       },
 
@@ -2114,13 +2169,14 @@
         rating: "4.8",
         theme: "seaview_cafe",
         title: "바닐라 스페셜티 커피 (팔대관)",
-        blogQuery: "칭다오 팔대관 바닐라 커피 후기",
-        cnName: "Vanilla Specialty Coffee 汇泉路18号",
+        blogQuery: "칭다오 바닐라 스페셜티 커피 후기",
+        cnName: "Vanilla Specialty Coffee 汇泉路",
         sub: "오션뷰 스페셜티 로스터리",
         desc: "팔대관 바다 풍경과 함께 깔끔한 실내에서 핸드드립과 라떼를 즐길 수 있는 로스터리입니다.",
         costText: "예상 음료비: 55¥ (약 10,725원)",
-        gmapQuery: "Vanilla Specialty Coffee Qingdao",
-        amapQuery: "Vanilla Specialty Coffee 汇泉路18号"
+        gmapQuery: "Vanilla Specialty Coffee",
+        gmapPlaceId: "ChIJSxErYQAQljURQYRjjTmenqQ",
+        amapQuery: "Vanilla Specialty Coffee 汇泉路"
       },
       {
         id: "p-cafe-2",
@@ -2129,14 +2185,15 @@
         badge: "카페 · 해안 통창",
         rating: "4.8",
         theme: "seaview_cafe",
-        title: "이베이창하이 (一杯沧海 · 타이핑자오)",
-        blogQuery: "칭다오 타이핑자오 이베이창하이 후기",
-        cnName: "一杯沧海 太平角",
+        title: "이베이창하이 (타이핑자오 27호)",
+        blogQuery: "칭다오 이베이창하이 후기",
+        cnName: "一杯沧海 太平角一路27号",
         sub: "해안 통창 오션뷰 · 별장 개조 카페",
         desc: "팔대관 옆 타이핑자오 해안가에서 통창 너머 겨울 바다를 감상하며 쉬어가기 좋은 오션뷰 카페입니다.",
         costText: "예상 음료비: 58¥ (약 11,310원)",
-        gmapQuery: "Taipingjiao Park Qingdao Cafe",
-        amapQuery: "一杯沧海 青岛"
+        gmapQuery: "Yibei Canghai",
+        gmapPlaceId: "ChIJU56USgkQljURO9Y_BRyfxOM",
+        amapQuery: "一杯沧海 太平角一路27号"
       },
       {
         id: "p-cafe-3",
@@ -2145,14 +2202,16 @@
         badge: "티 · 밀크티",
         rating: "4.8",
         theme: "tea",
-        title: "차지 (霸王茶姬)",
-        blogQuery: "칭다오 차지 밀크티 후기",
-        cnName: "霸王茶姬 万象城店",
+        title: "차지 (霸王茶姬 · 완샹청)",
+        blogQuery: "칭다오 차지 바왕차지 후기",
+        cnName: "霸王茶姬 青岛万象城店",
         sub: "프리미엄 티 · 깔끔한 오픈 바",
         desc: "커피 대신 향긋한 찻잎 베이스 밀크티를 가볍게 마시기 좋은 인기 티 브랜드입니다.",
         costText: "예상 음료비: 22¥ (약 4,290원)",
-        gmapQuery: "CHAGEE Mixc Qingdao",
-        amapQuery: "霸王茶姬 万象城店"
+        gmapQuery: "万象城",
+        gmapPlaceId: MIXC_PLACE_ID,
+        gmapLabel: "구글맵(완샹청)",
+        amapQuery: "霸王茶姬 青岛万象城店"
       },
       {
         id: "p-cafe-4",
@@ -2161,13 +2220,15 @@
         badge: "카페 · 리저브",
         rating: "4.8",
         theme: "cafe",
-        title: "스타벅스 리저브 완샹청점 (星巴克臻选)",
-        blogQuery: "칭다오 스타벅스 리저브 완샹청 후기",
+        title: "스타벅스 리저브 완샹청점",
+        blogQuery: "칭다오 완샹청 스타벅스 리저브 후기",
         cnName: "星巴克臻选 青岛万象城店",
         sub: "중국 5,000호점 기념 리저브 매장",
         desc: "스타벅스는 완샹청 리저브 매장 한 곳만 선별해 쾌적한 실내 휴식과 원두 커피를 즐기도록 구성했습니다.",
         costText: "예상 음료비: 48¥ (약 9,360원)",
-        gmapQuery: "Starbucks Reserve The Mixc Qingdao",
+        gmapQuery: "万象城",
+        gmapPlaceId: MIXC_PLACE_ID,
+        gmapLabel: "구글맵(완샹청)",
         amapQuery: "星巴克臻选 青岛万象城店"
       },
 
@@ -2179,14 +2240,16 @@
         badge: "예비 카페 · 모던",
         rating: "4.7",
         theme: "cafe",
-        title: "M Stand",
+        title: "M Stand (완샹청)",
         blogQuery: "칭다오 M Stand 카페 후기",
-        cnName: "M Stand 万象城店",
+        cnName: "M Stand 青岛万象城店",
         sub: "모던 스페셜티 커피 · 오트 라떼",
         desc: "미니멀한 인테리어와 깔끔한 오픈 바를 갖춘 인기 스페셜티 커피 체인입니다.",
         costText: "예상 음료비: 42¥ (약 8,190원)",
-        gmapQuery: "M Stand Mixc Qingdao",
-        amapQuery: "M Stand 万象城店"
+        gmapQuery: "万象城",
+        gmapPlaceId: MIXC_PLACE_ID,
+        gmapLabel: "구글맵(완샹청)",
+        amapQuery: "M Stand 青岛万象城店"
       },
       {
         id: "p-cafe-sub-2",
@@ -2195,14 +2258,15 @@
         badge: "예비 카페 · 근대건축",
         rating: "4.7",
         theme: "historic_cafe",
-        title: "1907 광잉클럽 (1907光影俱乐部)",
+        title: "1907 광잉클럽 (후베이루 17호)",
         blogQuery: "칭다오 1907 광잉클럽 후기",
-        cnName: "1907光影俱乐部 青岛",
+        cnName: "1907光影俱乐部 湖北路17号",
         sub: "독일 근대 건축물 카페 · 구시가지 동선",
         desc: "구시가지 관광 중 고풍스러운 독일 건축물 실내에서 차분하게 커피를 마시기 좋은 공간입니다.",
         costText: "예상 음료비: 52¥ (약 10,140원)",
-        gmapQuery: "1907 Cinema Club Qingdao",
-        amapQuery: "1907光影俱乐部"
+        gmapQuery: "17 Hubei Rd, Shinan District, Qingdao",
+        gmapPlaceId: "ChIJJVzVRY0PljURU_wgcgxbp8U",
+        amapQuery: "1907光影俱乐部 湖北路17号"
       },
       {
         id: "p-cafe-sub-3",
@@ -2211,13 +2275,15 @@
         badge: "예비 티 · 과일티",
         rating: "4.6",
         theme: "tea",
-        title: "헤이티 (喜茶)",
-        blogQuery: "칭다오 헤이티 후기",
+        title: "헤이티 (喜茶 · 완샹청)",
+        blogQuery: "칭다오 완샹청 헤이티 후기",
         cnName: "喜茶 青岛万象城店",
         sub: "과일티 · 치즈티 예비 옵션",
         desc: "시내 이동 중 상큼한 과일티나 치즈폼 티를 가볍게 즐기기 좋은 선택지입니다.",
         costText: "예상 음료비: 25¥ (약 4,875원)",
-        gmapQuery: "HEYTEA Mixc Qingdao",
+        gmapQuery: "万象城",
+        gmapPlaceId: MIXC_PLACE_ID,
+        gmapLabel: "구글맵(완샹청)",
         amapQuery: "喜茶 青岛万象城店"
       },
       {
@@ -2227,13 +2293,15 @@
         badge: "예비 디저트 · 베이커리",
         rating: "4.8",
         theme: "dessert",
-        title: "홀리랜드 (好利来 · Holiland)",
-        blogQuery: "칭다오 홀리랜드 반숙 치즈케이크 후기",
+        title: "홀리랜드 (好利来 · 완샹청)",
+        blogQuery: "칭다오 홀리랜드 반숙치즈케이크 후기",
         cnName: "好利来 青岛万象城店",
         sub: "반숙 치즈케이크 · 디저트 선물",
         desc: "부드러운 반숙 치즈케이크와 깔끔한 패키지로 간식이나 선물용으로 인기 높은 베이커리입니다.",
         costText: "예상 디저트비: 45¥ (약 8,775원)",
-        gmapQuery: "Holiland The Mixc Qingdao",
+        gmapQuery: "万象城",
+        gmapPlaceId: MIXC_PLACE_ID,
+        gmapLabel: "구글맵(완샹청)",
         amapQuery: "好利来 青岛万象城店"
       }
     ];
@@ -2320,6 +2388,18 @@
         `
         : "";
 
+      const actionButtons = item.gmapUnavailable
+        ? `
+            <a href="${amapUrl(item.amapQuery)}" target="_blank" rel="noopener noreferrer" class="btn-primary">고덕지도 (권장)</a>
+            <button type="button" class="btn-subtle" onclick="copyText('${item.cnName.replace(/'/g, "\\'")}')">복사</button>
+            <span class="badge-muted-note" title="칭다오 구글맵 미등록 장소">구글맵 미등록</span>
+          `
+        : `
+            <a href="${gmapUrl(item.gmapQuery, item.gmapPlaceId)}" target="_blank" rel="noopener noreferrer" class="btn-primary">${item.gmapLabel || "구글맵"}</a>
+            <a href="${amapUrl(item.amapQuery)}" target="_blank" rel="noopener noreferrer" class="btn-secondary">고덕지도</a>
+            <button type="button" class="btn-subtle" onclick="copyText('${item.cnName.replace(/'/g, "\\'")}')">복사</button>
+          `;
+
       return `
         <article class="place-card">
           <a href="${blogHref}" target="_blank" rel="noopener noreferrer" class="photo-plate-wrap" title="${item.title} 한국인 후기 보기">
@@ -2337,9 +2417,7 @@
             ${metaBlock}
             <div class="card-price-row">${item.costText}</div>
             <div class="card-actions">
-              <a href="${gmapUrl(item.gmapQuery)}" target="_blank" rel="noopener noreferrer" class="btn-primary">구글맵</a>
-              <a href="${amapUrl(item.amapQuery)}" target="_blank" rel="noopener noreferrer" class="btn-secondary">고덕지도</a>
-              <button type="button" class="btn-subtle" onclick="copyText('${item.cnName.replace(/'/g, "\\'")}')">복사</button>
+              ${actionButtons}
             </div>
           </div>
         </article>
@@ -2474,7 +2552,7 @@
                   </div>
                 </div>
                 <div class="card-actions" style="margin-top: 12px;">
-                  <a href="${gmapUrl("Holiday Inn Qingdao City Centre")}" target="_blank" rel="noopener noreferrer" class="btn-primary">구글맵</a>
+                  <a href="${gmapUrl("Holiday Inn Qingdao City Centre", "ChIJwR_5E1gQljURj9jW0w6CIZQ")}" target="_blank" rel="noopener noreferrer" class="btn-primary">구글맵</a>
                   <a href="${amapUrl("青岛中心假日酒店")}" target="_blank" rel="noopener noreferrer" class="btn-secondary">고덕지도</a>
                   <a href="${hotelBlog}" target="_blank" rel="noopener noreferrer" class="btn-subtle">블로그 후기 ↗</a>
                 </div>
@@ -2831,20 +2909,23 @@
 
       box.innerHTML = matches
         .slice(0, 6)
-        .map(
-          (m) => `
+        .map((m) => {
+          const mapBtn = m.gmapUnavailable
+            ? `<a href="${amapUrl(m.amapQuery)}" target="_blank" rel="noopener noreferrer" class="btn-primary" style="min-height:34px; padding:5px 10px;">고덕지도</a>`
+            : `<a href="${gmapUrl(m.gmapQuery, m.gmapPlaceId)}" target="_blank" rel="noopener noreferrer" class="btn-primary" style="min-height:34px; padding:5px 10px;">${m.gmapLabel || "구글맵"}</a>`;
+          return `
         <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding:9px 0; border-bottom:1px solid var(--hairline-soft);">
           <div style="min-width:0;">
             <div style="font-size:14px; font-weight:600; color:var(--ink);">${m.title}</div>
-            <div style="font-size:12px; color:var(--muted);">${m.sub}</div>
+            <div style="font-size:12px; color:var(--muted);">${m.sub}${m.gmapUnavailable ? " · 구글맵 미등록" : ""}</div>
           </div>
           <div style="display:flex; gap:6px; flex-shrink:0;">
-            <a href="${gmapUrl(m.gmapQuery)}" target="_blank" rel="noopener noreferrer" class="btn-primary" style="min-height:34px; padding:5px 10px;">구글맵</a>
+            ${mapBtn}
             <a href="${blogUrl(m.blogQuery)}" target="_blank" rel="noopener noreferrer" class="btn-subtle" style="min-height:34px; padding:5px 10px;">후기</a>
           </div>
         </div>
-      `
-        )
+      `;
+        })
         .join("");
     }
 
